@@ -1,17 +1,6 @@
 import { ArrowUpRight, CalendarDays, MapPin } from "lucide-react";
 
-const GOOGLE_FORM_URL =
-  "https://forms.gle/XcL8NZwyct7FGVZg8";
-
-function FinalCTA() {
-  const handleRegister = () => {
-    window.open(
-      GOOGLE_FORM_URL,
-      "_blank",
-      "noopener,noreferrer"
-    );
-  };
-
+function FinalCTA({ onRegister }) {
   return (
     <section className="final-cta-section" id="register">
       <div className="final-cta-glow final-cta-glow-left" />
@@ -63,7 +52,7 @@ function FinalCTA() {
           <button
             type="button"
             className="final-register-button"
-            onClick={handleRegister}
+            onClick={onRegister}
           >
             REGISTER NOW
 

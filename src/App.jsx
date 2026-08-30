@@ -1,3 +1,5 @@
+import { useState } from "react";
+
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
 import Stats from "./components/Stats";
@@ -11,14 +13,25 @@ import Mentors from "./components/Mentors";
 import FAQ from "./components/FAQ";
 import FinalCTA from "./components/FinalCTA";
 import Footer from "./components/Footer";
+import RegistrationModal from "./components/RegistrationModal";
 
 function App() {
+  const [registrationOpen, setRegistrationOpen] = useState(false);
+
+  const openRegistration = () => {
+    setRegistrationOpen(true);
+  };
+
+  const closeRegistration = () => {
+    setRegistrationOpen(false);
+  };
+
   return (
     <div className="app">
-      <Navbar />
+      <Navbar onRegister={openRegistration} />
 
       <main>
-        <Hero />
+        <Hero onRegister={openRegistration} />
 
         <Stats />
 
@@ -38,10 +51,15 @@ function App() {
 
         <FAQ />
 
-        <FinalCTA />
+        <FinalCTA onRegister={openRegistration} />
       </main>
 
       <Footer />
+
+      <RegistrationModal
+        isOpen={registrationOpen}
+        onClose={closeRegistration}
+      />
     </div>
   );
 }

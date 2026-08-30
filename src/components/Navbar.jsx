@@ -1,8 +1,5 @@
 import { useState } from "react";
 
-const REGISTER_URL =
-  "https://forms.gle/XcL8NZwyct7FGVZg8";
-
 const navItems = [
   { label: "Home", href: "#home" },
   { label: "About", href: "#about" },
@@ -15,19 +12,16 @@ const navItems = [
   { label: "Contact", href: "#contact" },
 ];
 
-function Navbar() {
+function Navbar({ onRegister }) {
   const [menuOpen, setMenuOpen] = useState(false);
-
-  const handleRegister = () => {
-    window.open(
-      REGISTER_URL,
-      "_blank",
-      "noopener,noreferrer"
-    );
-  };
 
   const handleNavClick = () => {
     setMenuOpen(false);
+  };
+
+  const handleRegister = () => {
+    setMenuOpen(false);
+    onRegister();
   };
 
   return (
@@ -103,10 +97,7 @@ function Navbar() {
 
           <button
             type="button"
-            onClick={() => {
-              handleNavClick();
-              handleRegister();
-            }}
+            onClick={handleRegister}
           >
             Register Now →
           </button>

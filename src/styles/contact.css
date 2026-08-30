@@ -1,0 +1,145 @@
+/* =========================================
+   SYNAPSE FOOTER CONTACT / COORDINATORS
+   ========================================= */
+
+.footer-coordinators {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 70px;
+  margin-top: 55px;
+  padding-top: 35px;
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.footer-coordinator-block h4 {
+  margin: 0 0 22px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.4px;
+  color: #ffffff;
+}
+
+.faculty-coordinator {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 380px;
+}
+
+.faculty-coordinator h5 {
+  margin: 0 0 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.faculty-coordinator p {
+  margin: 0;
+  font-size: 10px;
+  font-weight: 400;
+  letter-spacing: 0.2px;
+  color: rgba(255, 255, 255, 0.45);
+}
+
+.coordinator-social {
+  width: 34px;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(255, 20, 110, 0.35);
+  color: #ff1470;
+  text-decoration: none;
+  transition: all 0.25s ease;
+}
+
+.coordinator-social:hover {
+  color: #ffffff;
+  border-color: #ff1470;
+  background: rgba(255, 20, 110, 0.12);
+}
+
+.event-coordinators {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.event-coordinator {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 500px;
+  padding: 0 0 13px;
+  margin-bottom: 13px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.event-coordinator span {
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.2px;
+  color: rgba(255, 255, 255, 0.68);
+}
+
+.whatsapp-contact {
+  display: inline-flex !important;
+  align-items: center;
+  gap: 7px;
+  color: rgba(255, 255, 255, 0.55) !important;
+  font-size: 10px !important;
+  font-weight: 500;
+  letter-spacing: 0.7px;
+  text-decoration: none;
+  transition: color 0.25s ease;
+}
+
+.whatsapp-contact:hover {
+  color: #ff1470 !important;
+}
+
+.footer-contact-column a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.footer-contact-column svg {
+  flex-shrink: 0;
+}
+
+/* =========================================
+   RESPONSIVE
+   ========================================= */
+
+@media (max-width: 900px) {
+  .footer-coordinators {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+}
+
+@media (max-width: 600px) {
+  .footer-coordinators {
+    margin-top: 40px;
+    padding-top: 28px;
+    gap: 35px;
+  }
+
+  .faculty-coordinator {
+    max-width: 100%;
+  }
+
+  .event-coordinator {
+    align-items: center;
+    gap: 15px;
+  }
+
+  .event-coordinator span {
+    font-size: 11px;
+  }
+
+  .whatsapp-contact {
+    white-space: nowrap;
+  }
+}

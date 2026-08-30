@@ -1,11 +1,30 @@
+import {
+  Mail,
+  Instagram,
+  MessageCircle,
+  Linkedin,
+} from "lucide-react";
+
+import "../styles/contact.css";
+
 function Footer() {
+  const whatsappGroup =
+    "https://chat.whatsapp.com/F6seXvDO7b21g2Mt2gRQJi?s=cl&p=a&ilr=0";
+
+  const coordinator1WhatsApp =
+    "https://wa.me/917736053914";
+
+  const coordinator2WhatsApp =
+    "https://wa.me/917356328522";
+
   return (
-    <footer className="footer">
+    <footer className="footer" id="contact">
       <div className="footer-container">
 
-        {/* BRAND */}
+        {/* MAIN FOOTER */}
         <div className="footer-main">
 
+          {/* BRAND */}
           <div className="footer-brand">
             <div className="footer-logo">
               <img
@@ -50,32 +69,98 @@ function Footer() {
             </a>
           </div>
 
-          {/* CONNECT */}
-          <div className="footer-column">
-            <h4>CONNECT</h4>
+          {/* CONTACT US */}
+          <div className="footer-column footer-contact-column">
+            <h4>CONTACT US</h4>
 
-            <a href="mailto:synapse@example.com">
-              <span>✉</span>
+            <a href="mailto:cep.synapse.2026@gmail.com">
+              <Mail size={13} />
               EMAIL
             </a>
 
             <a
-              href="#"
+              href={whatsappGroup}
               target="_blank"
               rel="noreferrer"
             >
-              <span>◎</span>
-              INSTAGRAM
+              <MessageCircle size={13} />
+              WHATSAPP
             </a>
 
             <a
-              href="#"
+              href="https://www.instagram.com/cep.synapse/?igsi=MWR5bHhsemw4a2p1Zg=="
               target="_blank"
               rel="noreferrer"
             >
-              <span>◉</span>
-              WHATSAPP
+              <Instagram size={13} />
+              INSTAGRAM
             </a>
+          </div>
+
+        </div>
+
+        {/* COORDINATORS */}
+        <div className="footer-coordinators">
+
+          {/* FACULTY COORDINATOR */}
+          <div className="footer-coordinator-block">
+            <h4>FACULTY COORDINATOR</h4>
+
+            <div className="faculty-coordinator">
+              <div>
+                <h5>Anish A Aziz</h5>
+                <p>Assistant Professor, CS Department</p>
+              </div>
+
+              <a
+                href="https://www.linkedin.com/in/anish-a-aziz/"
+                target="_blank"
+                rel="noreferrer"
+                className="coordinator-social"
+                aria-label="Anish A Aziz LinkedIn"
+              >
+                <Linkedin size={16} />
+              </a>
+            </div>
+          </div>
+
+          {/* EVENT COORDINATORS */}
+          <div className="footer-coordinator-block">
+            <h4>EVENT COORDINATORS</h4>
+
+            <div className="event-coordinators">
+
+              <div className="event-coordinator">
+                <span>Harikrishnan U S</span>
+
+                <a
+                  href={coordinator1WhatsApp}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="whatsapp-contact"
+                  aria-label="Contact Harikrishnan U S on WhatsApp"
+                >
+                  <MessageCircle size={15} />
+                  WHATSAPP
+                </a>
+              </div>
+
+              <div className="event-coordinator">
+                <span>Adwayth Arun</span>
+
+                <a
+                  href={coordinator2WhatsApp}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="whatsapp-contact"
+                  aria-label="Contact Adwayth Arun on WhatsApp"
+                >
+                  <MessageCircle size={15} />
+                  WHATSAPP
+                </a>
+              </div>
+
+            </div>
           </div>
 
         </div>

@@ -5,18 +5,7 @@ import {
   ArrowRight,
 } from "lucide-react";
 
-const REGISTER_URL =
-  "https://forms.gle/XcL8NZwyct7FGVZg8";
-
-function Hero() {
-  const handleRegister = () => {
-    window.open(
-      REGISTER_URL,
-      "_blank",
-      "noopener,noreferrer"
-    );
-  };
-
+function Hero({ onRegister }) {
   return (
     <section className="hero" id="home">
       <div className="hero-background" />
@@ -74,7 +63,7 @@ function Hero() {
             <button
               type="button"
               className="hero-register-button"
-              onClick={handleRegister}
+              onClick={onRegister}
             >
               Register Now
 
