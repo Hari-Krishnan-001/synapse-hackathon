@@ -1,12 +1,6 @@
 /* =========================================================
-   SYNAPSE HACKATHON 2026
    REGISTRATION MODAL
-   Registration-specific styles only
    ========================================================= */
-
-/* ---------------------------------------------------------
-   OVERLAY
-   --------------------------------------------------------- */
 
 .registration-overlay {
   position: fixed;
@@ -17,58 +11,51 @@
   align-items: center;
   justify-content: center;
 
-  padding: 24px;
+  padding: 20px;
 
-  background:
-    radial-gradient(
-      circle at 50% 20%,
-      rgba(255, 20, 115, 0.08),
-      transparent 40%
-    ),
-    rgba(3, 2, 10, 0.86);
+  background: rgba(0, 0, 0, 0.78);
 
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
-
-  overflow-y: auto;
 
   animation: registrationOverlayIn 0.25s ease-out;
 }
 
 
-/* ---------------------------------------------------------
+/* =========================================================
    MODAL
-   --------------------------------------------------------- */
+   ========================================================= */
 
 .registration-modal {
   position: relative;
 
-  width: min(920px, 100%);
-  max-height: calc(100vh - 48px);
+  width: min(900px, 100%);
+
+  max-height: calc(100vh - 40px);
 
   overflow-y: auto;
-  overflow-x: hidden;
 
-  padding: 42px;
+  box-sizing: border-box;
 
-  border: 1px solid rgba(255, 20, 115, 0.22);
-  border-radius: 18px;
+  padding: 38px 34px;
+
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 16px;
 
   background:
     radial-gradient(
-      circle at top right,
-      rgba(255, 20, 115, 0.08),
-      transparent 34%
+      circle at 85% 0%,
+      rgba(255, 20, 115, 0.055),
+      transparent 30%
     ),
-    radial-gradient(
-      circle at bottom left,
-      rgba(255, 126, 0, 0.05),
-      transparent 35%
-    ),
-    #090811;
+    linear-gradient(
+      145deg,
+      #101010,
+      #080808
+    );
 
   box-shadow:
-    0 30px 90px rgba(0, 0, 0, 0.65),
+    0 25px 90px rgba(0, 0, 0, 0.65),
     0 0 50px rgba(255, 20, 115, 0.08);
 
   color: #ffffff;
@@ -97,9 +84,9 @@
 }
 
 
-/* ---------------------------------------------------------
+/* =========================================================
    CLOSE BUTTON
-   --------------------------------------------------------- */
+   ========================================================= */
 
 .registration-close {
   position: absolute;
@@ -139,9 +126,9 @@
 }
 
 
-/* ---------------------------------------------------------
+/* =========================================================
    HEADER
-   --------------------------------------------------------- */
+   ========================================================= */
 
 .registration-header {
   padding-right: 55px;
@@ -162,12 +149,12 @@
 .registration-header h2 {
   margin: 0;
 
+  color: #ffffff;
+
   font-size: clamp(30px, 4vw, 46px);
   line-height: 1.05;
   font-weight: 800;
   letter-spacing: -0.035em;
-
-  color: #ffffff;
 }
 
 .registration-header > p:last-child {
@@ -182,20 +169,21 @@
 }
 
 
-/* ---------------------------------------------------------
+/* =========================================================
    FORM
-   --------------------------------------------------------- */
+   ========================================================= */
 
 .registration-form {
   display: flex;
   flex-direction: column;
+
   gap: 18px;
 }
 
 
-/* ---------------------------------------------------------
+/* =========================================================
    SECTIONS
-   --------------------------------------------------------- */
+   ========================================================= */
 
 .registration-section {
   padding: 24px;
@@ -211,72 +199,97 @@
 }
 
 .registration-section:hover {
-  border-color: rgba(255, 20, 115, 0.14);
-  background: rgba(255, 255, 255, 0.025);
+  border-color: rgba(255, 255, 255, 0.11);
+  background: rgba(255, 255, 255, 0.022);
 }
+
+
+/* =========================================================
+   SECTION TITLE
+   ========================================================= */
 
 .registration-section-title {
   display: flex;
   align-items: center;
+
   gap: 9px;
 
-  margin-bottom: 20px;
+  margin-bottom: 19px;
 
-  color: #ff1473;
+  color: #ffffff;
 
   font-size: 11px;
   font-weight: 800;
+
   letter-spacing: 0.14em;
 }
 
 .registration-section-title svg {
   flex-shrink: 0;
+
+  color: #ff1473;
 }
 
 
-/* ---------------------------------------------------------
-   GRID
-   --------------------------------------------------------- */
+/* =========================================================
+   FORM GRID
+   ========================================================= */
 
 .registration-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 18px;
+
+  grid-template-columns: 1fr 1fr;
+
+  gap: 16px;
 }
 
-.registration-section:nth-of-type(2) .registration-grid,
-.registration-member .registration-grid {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+.registration-section:nth-of-type(2)
+  .registration-grid {
+  grid-template-columns:
+    1fr
+    1fr
+    1fr;
 }
 
 
-/* ---------------------------------------------------------
-   LABELS
-   --------------------------------------------------------- */
+/* =========================================================
+   FORM LABELS
+   ========================================================= */
 
-.registration-grid label {
+.registration-grid label,
+.registration-section > label {
   min-width: 0;
 
   display: flex;
   flex-direction: column;
+
   gap: 8px;
 }
 
-.registration-grid label > span {
+.registration-grid label > span,
+.registration-section > label > span {
   color: rgba(255, 255, 255, 0.72);
 
   font-size: 12px;
   font-weight: 600;
 }
 
+.registration-grid label > span b,
+.registration-upload-field label > span b,
+.registration-payment-fields label > span b {
+  color: #ff4c83;
+}
 
-/* ---------------------------------------------------------
+
+/* =========================================================
    INPUTS
-   --------------------------------------------------------- */
+   ========================================================= */
 
-.registration-grid input {
+.registration-grid input,
+.registration-section input[type="text"],
+.registration-section input[type="email"],
+.registration-section input[type="tel"] {
   width: 100%;
-  min-width: 0;
   height: 48px;
 
   box-sizing: border-box;
@@ -301,15 +314,18 @@
     box-shadow 0.2s ease;
 }
 
-.registration-grid input::placeholder {
+.registration-grid input::placeholder,
+.registration-section input::placeholder {
   color: rgba(255, 255, 255, 0.28);
 }
 
-.registration-grid input:hover {
+.registration-grid input:hover,
+.registration-section input:hover {
   border-color: rgba(255, 255, 255, 0.18);
 }
 
-.registration-grid input:focus {
+.registration-grid input:focus,
+.registration-section input:focus {
   border-color: rgba(255, 20, 115, 0.65);
 
   background: rgba(255, 20, 115, 0.035);
@@ -319,47 +335,59 @@
 }
 
 
-/* ---------------------------------------------------------
-   MEMBERS HEADING
-   --------------------------------------------------------- */
+/* =========================================================
+   MEMBER HEADING
+   ========================================================= */
 
 .registration-members-heading {
   display: flex;
   align-items: center;
   justify-content: space-between;
 
-  gap: 18px;
+  gap: 15px;
 }
 
-.registration-members-heading .registration-section-title {
+.registration-members-heading
+  .registration-section-title {
   margin-bottom: 0;
 }
 
+.registration-helper {
+  margin: 11px 0 0;
 
-/* ---------------------------------------------------------
+  color: rgba(255, 255, 255, 0.4);
+
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+
+/* =========================================================
    ADD MEMBER BUTTON
-   --------------------------------------------------------- */
+   ========================================================= */
 
 .add-member-button {
+  min-height: 36px;
+
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 7px;
 
-  min-height: 36px;
+  gap: 7px;
 
   padding: 0 13px;
 
-  border: 1px solid rgba(255, 20, 115, 0.35);
+  border: 1px solid rgba(255, 20, 115, 0.3);
   border-radius: 7px;
 
   background: rgba(255, 20, 115, 0.055);
 
-  color: #ff3988;
+  color: #ff4c91;
 
   font-family: inherit;
-  font-size: 11px;
-  font-weight: 700;
+  font-size: 10px;
+  font-weight: 800;
+
   letter-spacing: 0.04em;
 
   cursor: pointer;
@@ -373,7 +401,8 @@
 
 .add-member-button:hover {
   background: rgba(255, 20, 115, 0.12);
-  border-color: rgba(255, 20, 115, 0.65);
+
+  border-color: rgba(255, 20, 115, 0.55);
 
   color: #ffffff;
 
@@ -381,28 +410,17 @@
 }
 
 
-/* ---------------------------------------------------------
-   HELPER TEXT
-   --------------------------------------------------------- */
-
-.registration-helper {
-  margin: 10px 0 20px;
-
-  color: rgba(255, 255, 255, 0.38);
-
-  font-size: 11px;
-  line-height: 1.6;
-}
-
-
-/* ---------------------------------------------------------
+/* =========================================================
    MEMBERS
-   --------------------------------------------------------- */
+   ========================================================= */
 
 .registration-members {
   display: flex;
   flex-direction: column;
+
   gap: 12px;
+
+  margin-top: 18px;
 }
 
 .registration-member {
@@ -411,7 +429,17 @@
   border: 1px solid rgba(255, 255, 255, 0.065);
   border-radius: 10px;
 
-  background: rgba(0, 0, 0, 0.12);
+  background: rgba(255, 255, 255, 0.018);
+
+  transition:
+    border-color 0.2s ease,
+    background 0.2s ease;
+}
+
+.registration-member:hover {
+  border-color: rgba(255, 255, 255, 0.1);
+
+  background: rgba(255, 255, 255, 0.025);
 }
 
 .registration-member-top {
@@ -419,21 +447,23 @@
   align-items: center;
   justify-content: space-between;
 
-  margin-bottom: 16px;
+  margin-bottom: 15px;
 }
 
 .registration-member-top strong {
-  color: rgba(255, 255, 255, 0.82);
+  color: rgba(255, 255, 255, 0.72);
 
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.04em;
+  font-size: 11px;
+  font-weight: 800;
+
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
 }
 
 
-/* ---------------------------------------------------------
-   REMOVE MEMBER BUTTON
-   --------------------------------------------------------- */
+/* =========================================================
+   REMOVE MEMBER
+   ========================================================= */
 
 .remove-member-button {
   width: 30px;
@@ -443,32 +473,626 @@
   align-items: center;
   justify-content: center;
 
-  border: 1px solid rgba(255, 80, 100, 0.2);
-  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 7px;
 
-  background: rgba(255, 60, 80, 0.04);
+  background: rgba(255, 255, 255, 0.025);
 
-  color: rgba(255, 100, 120, 0.7);
+  color: rgba(255, 255, 255, 0.4);
 
   cursor: pointer;
 
   transition:
+    color 0.2s ease,
     background 0.2s ease,
-    border-color 0.2s ease,
-    color 0.2s ease;
+    border-color 0.2s ease;
 }
 
 .remove-member-button:hover {
-  background: rgba(255, 60, 80, 0.1);
-  border-color: rgba(255, 80, 100, 0.5);
+  color: #ff6685;
 
-  color: #ff6b80;
+  background: rgba(255, 50, 80, 0.08);
+
+  border-color: rgba(255, 50, 80, 0.28);
 }
 
 
-/* ---------------------------------------------------------
+/* =========================================================
+   FILE UPLOAD
+   ========================================================= */
+
+.registration-upload-field {
+  margin-top: 16px;
+}
+
+.registration-upload-field label {
+  position: relative;
+
+  display: block;
+}
+
+.registration-upload-field label > span {
+  display: block;
+
+  margin-bottom: 8px;
+
+  color: rgba(255, 255, 255, 0.72);
+
+  font-size: 12px;
+  font-weight: 600;
+}
+
+
+/* Hide native file control */
+
+.registration-upload-field input[type="file"] {
+  position: absolute;
+
+  width: 1px;
+  height: 1px;
+
+  padding: 0;
+  margin: -1px;
+
+  overflow: hidden;
+
+  clip: rect(0, 0, 0, 0);
+
+  white-space: nowrap;
+
+  border: 0;
+}
+
+
+/* Upload visual box */
+
+.registration-upload-box {
+  min-height: 62px;
+
+  display: flex;
+  align-items: center;
+
+  gap: 13px;
+
+  box-sizing: border-box;
+
+  padding: 11px 14px;
+
+  border: 1px dashed rgba(255, 255, 255, 0.14);
+  border-radius: 9px;
+
+  background:
+    linear-gradient(
+      145deg,
+      rgba(255, 255, 255, 0.025),
+      rgba(255, 255, 255, 0.012)
+    );
+
+  color: rgba(255, 255, 255, 0.5);
+
+  cursor: pointer;
+
+  transition:
+    border-color 0.2s ease,
+    background 0.2s ease,
+    color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.registration-upload-box:hover {
+  border-color: rgba(255, 20, 115, 0.45);
+
+  background:
+    linear-gradient(
+      145deg,
+      rgba(255, 20, 115, 0.06),
+      rgba(255, 255, 255, 0.018)
+    );
+
+  color: #ff4c91;
+}
+
+.registration-upload-box svg {
+  flex-shrink: 0;
+
+  color: #ff1473;
+}
+
+.registration-upload-box > div {
+  min-width: 0;
+
+  display: flex;
+  flex-direction: column;
+
+  gap: 4px;
+}
+
+.registration-upload-box strong {
+  display: block;
+
+  overflow: hidden;
+
+  color: rgba(255, 255, 255, 0.72);
+
+  font-size: 12px;
+  font-weight: 700;
+
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.registration-upload-box small {
+  color: rgba(255, 255, 255, 0.32);
+
+  font-size: 10px;
+  line-height: 1.4;
+}
+
+
+/* =========================================================
+   PAYMENT SECTION
+   ========================================================= */
+
+.registration-payment-section {
+  position: relative;
+}
+
+.registration-payment-section
+  .registration-helper {
+  max-width: 700px;
+
+  margin-top: -7px;
+  margin-bottom: 18px;
+}
+
+
+/* =========================================================
+   PAYMENT AMOUNT
+   ========================================================= */
+
+.registration-payment-amount {
+  display: grid;
+
+  grid-template-columns: 1fr 1.15fr;
+
+  gap: 12px;
+
+  margin-bottom: 18px;
+}
+
+.registration-payment-amount > div {
+  min-height: 78px;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+
+  gap: 7px;
+
+  box-sizing: border-box;
+
+  padding: 15px 17px;
+
+  border: 1px solid rgba(255, 255, 255, 0.075);
+  border-radius: 10px;
+
+  background: rgba(255, 255, 255, 0.022);
+}
+
+.registration-payment-amount > div:last-child {
+  border-color: rgba(255, 20, 115, 0.28);
+
+  background:
+    linear-gradient(
+      135deg,
+      rgba(255, 20, 115, 0.09),
+      rgba(255, 255, 255, 0.018)
+    );
+
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.025);
+}
+
+.registration-payment-amount span {
+  color: rgba(255, 255, 255, 0.38);
+
+  font-size: 9px;
+  font-weight: 800;
+
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.registration-payment-amount strong {
+  color: #ffffff;
+
+  font-size: 21px;
+  line-height: 1;
+
+  letter-spacing: -0.02em;
+}
+
+.registration-payment-amount > div:last-child strong {
+  color: #ff4c91;
+
+  font-size: 27px;
+}
+
+.registration-payment-amount strong small {
+  margin-left: 5px;
+
+  color: rgba(255, 255, 255, 0.35);
+
+  font-size: 10px;
+  font-weight: 600;
+
+  letter-spacing: 0;
+}
+
+
+/* =========================================================
+   PAYMENT CARD
+   ========================================================= */
+
+.registration-payment-card {
+  position: relative;
+
+  display: grid;
+
+  grid-template-columns:
+    270px
+    minmax(0, 1fr);
+
+  gap: 28px;
+
+  align-items: center;
+
+  padding: 22px;
+
+  border: 1px solid rgba(255, 20, 115, 0.16);
+  border-radius: 12px;
+
+  background:
+    linear-gradient(
+      145deg,
+      rgba(255, 20, 115, 0.045),
+      rgba(255, 255, 255, 0.018)
+    );
+
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.025);
+}
+
+
+/* =========================================================
+   QR CODE
+   ========================================================= */
+
+.registration-payment-qr {
+  width: 100%;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  box-sizing: border-box;
+
+  padding: 10px;
+
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+
+  background: #ffffff;
+
+  box-shadow:
+    0 12px 35px rgba(0, 0, 0, 0.28);
+}
+
+.registration-payment-qr img {
+  display: block;
+
+  width: 100%;
+  max-width: 245px;
+  height: auto;
+
+  object-fit: contain;
+
+  border-radius: 4px;
+}
+
+
+/* =========================================================
+   PAYMENT INFORMATION
+   ========================================================= */
+
+.registration-payment-info {
+  min-width: 0;
+
+  display: flex;
+  flex-direction: column;
+
+  gap: 14px;
+}
+
+.registration-payment-label {
+  color: rgba(255, 255, 255, 0.42);
+
+  font-size: 10px;
+  font-weight: 800;
+
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+
+/* =========================================================
+   UPI BOX
+   ========================================================= */
+
+.registration-upi-box {
+  width: 100%;
+  min-width: 0;
+
+  box-sizing: border-box;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 14px;
+
+  padding: 13px 13px 13px 15px;
+
+  border: 1px solid rgba(255, 20, 115, 0.22);
+  border-radius: 9px;
+
+  background: rgba(255, 20, 115, 0.045);
+}
+
+.registration-upi-box > div {
+  min-width: 0;
+
+  display: flex;
+  flex-direction: column;
+
+  gap: 5px;
+}
+
+.registration-upi-box > div > span {
+  color: rgba(255, 255, 255, 0.4);
+
+  font-size: 9px;
+  font-weight: 800;
+
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.registration-upi-box strong {
+  display: block;
+
+  overflow: hidden;
+
+  color: #ffffff;
+
+  font-size: 14px;
+  font-weight: 700;
+
+  letter-spacing: 0.01em;
+
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+
+/* =========================================================
+   COPY BUTTON
+   ========================================================= */
+
+.registration-copy-button {
+  flex-shrink: 0;
+
+  min-height: 36px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 6px;
+
+  padding: 0 11px;
+
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 7px;
+
+  background: rgba(255, 255, 255, 0.04);
+
+  color: rgba(255, 255, 255, 0.65);
+
+  font-family: inherit;
+  font-size: 10px;
+  font-weight: 800;
+
+  cursor: pointer;
+
+  transition:
+    color 0.2s ease,
+    background 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.registration-copy-button:hover {
+  color: #ffffff;
+
+  background: rgba(255, 20, 115, 0.1);
+
+  border-color: rgba(255, 20, 115, 0.35);
+}
+
+.registration-copy-button svg {
+  flex-shrink: 0;
+}
+
+
+/* =========================================================
+   PAYMENT NAME
+   ========================================================= */
+
+.registration-payment-name {
+  margin: 0;
+
+  color: rgba(255, 255, 255, 0.38);
+
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.registration-payment-name strong {
+  color: rgba(255, 255, 255, 0.7);
+
+  font-weight: 700;
+}
+
+
+/* =========================================================
+   PAYMENT INPUTS
+   ========================================================= */
+
+.registration-payment-fields {
+  display: flex;
+  flex-direction: column;
+
+  gap: 15px;
+
+  margin-top: 18px;
+}
+
+.registration-payment-fields > label:first-child {
+  display: flex;
+  flex-direction: column;
+
+  gap: 8px;
+}
+
+.registration-payment-fields
+  > label:first-child
+  > span {
+  color: rgba(255, 255, 255, 0.72);
+
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.registration-payment-fields
+  input[type="text"] {
+  width: 100%;
+  height: 48px;
+
+  box-sizing: border-box;
+
+  padding: 0 14px;
+
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+
+  outline: none;
+
+  background: rgba(255, 255, 255, 0.045);
+
+  color: #ffffff;
+
+  font-family: inherit;
+  font-size: 13px;
+
+  transition:
+    border-color 0.2s ease,
+    background 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.registration-payment-fields
+  input[type="text"]::placeholder {
+  color: rgba(255, 255, 255, 0.28);
+}
+
+.registration-payment-fields
+  input[type="text"]:hover {
+  border-color: rgba(255, 255, 255, 0.18);
+}
+
+.registration-payment-fields
+  input[type="text"]:focus {
+  border-color: rgba(255, 20, 115, 0.65);
+
+  background: rgba(255, 20, 115, 0.035);
+
+  box-shadow:
+    0 0 0 3px rgba(255, 20, 115, 0.08);
+}
+
+
+/* =========================================================
+   PAYMENT CONFIRMATION
+   ========================================================= */
+
+.registration-payment-confirm {
+  min-height: 46px;
+
+  display: flex;
+  align-items: center;
+
+  gap: 11px;
+
+  box-sizing: border-box;
+
+  padding: 12px 14px;
+
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 8px;
+
+  background: rgba(255, 255, 255, 0.025);
+
+  cursor: pointer;
+
+  transition:
+    border-color 0.2s ease,
+    background 0.2s ease;
+}
+
+.registration-payment-confirm:hover {
+  border-color: rgba(255, 20, 115, 0.22);
+
+  background: rgba(255, 20, 115, 0.035);
+}
+
+.registration-payment-confirm input[type="checkbox"] {
+  flex-shrink: 0;
+
+  width: 17px;
+  height: 17px;
+
+  margin: 0;
+
+  accent-color: #ff1473;
+
+  cursor: pointer;
+}
+
+.registration-payment-confirm span {
+  color: rgba(255, 255, 255, 0.58);
+
+  font-size: 11px;
+  line-height: 1.55;
+}
+
+.registration-payment-confirm span strong {
+  color: #ff4c91;
+}
+
+
+/* =========================================================
    ERROR
-   --------------------------------------------------------- */
+   ========================================================= */
 
 .registration-error {
   padding: 13px 15px;
@@ -487,9 +1111,9 @@
 }
 
 
-/* ---------------------------------------------------------
-   FORM FOOTER
-   --------------------------------------------------------- */
+/* =========================================================
+   FOOTER
+   ========================================================= */
 
 .registration-footer {
   display: flex;
@@ -504,6 +1128,7 @@
 .registration-count {
   display: flex;
   flex-direction: column;
+
   gap: 4px;
 }
 
@@ -512,6 +1137,7 @@
 
   font-size: 10px;
   font-weight: 700;
+
   letter-spacing: 0.12em;
   text-transform: uppercase;
 }
@@ -523,10 +1149,19 @@
   line-height: 1;
 }
 
+.registration-count small {
+  margin-top: 2px;
 
-/* ---------------------------------------------------------
+  color: #ff4c91;
+
+  font-size: 11px;
+  font-weight: 700;
+}
+
+
+/* =========================================================
    SUBMIT BUTTON
-   --------------------------------------------------------- */
+   ========================================================= */
 
 .registration-submit {
   min-height: 48px;
@@ -534,6 +1169,7 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
+
   gap: 10px;
 
   padding: 0 22px;
@@ -541,18 +1177,20 @@
   border: 0;
   border-radius: 8px;
 
-  background: linear-gradient(
-    110deg,
-    #ff0f70 0%,
-    #ff4c83 48%,
-    #ff7b19 100%
-  );
+  background:
+    linear-gradient(
+      110deg,
+      #ff0f70 0%,
+      #ff4c83 48%,
+      #ff7b19 100%
+    );
 
   color: #ffffff;
 
   font-family: inherit;
   font-size: 12px;
   font-weight: 800;
+
   letter-spacing: 0.03em;
 
   cursor: pointer;
@@ -579,13 +1217,14 @@
 
 .registration-submit:disabled {
   opacity: 0.55;
+
   cursor: not-allowed;
 }
 
 
-/* ---------------------------------------------------------
+/* =========================================================
    SUCCESS SCREEN
-   --------------------------------------------------------- */
+   ========================================================= */
 
 .registration-success {
   min-height: 470px;
@@ -595,9 +1234,9 @@
   align-items: center;
   justify-content: center;
 
-  text-align: center;
-
   padding: 30px 10px;
+
+  text-align: center;
 }
 
 .registration-success-icon {
@@ -638,6 +1277,7 @@
 
   font-size: clamp(32px, 5vw, 48px);
   line-height: 1;
+
   letter-spacing: -0.04em;
 }
 
@@ -652,6 +1292,11 @@
   line-height: 1.7;
 }
 
+
+/* =========================================================
+   SUCCESS DETAILS
+   ========================================================= */
+
 .registration-success-team {
   width: min(430px, 100%);
 
@@ -660,7 +1305,10 @@
   justify-content: space-between;
 
   margin-top: 12px;
+
   padding: 13px 16px;
+
+  box-sizing: border-box;
 
   border: 1px solid rgba(255, 255, 255, 0.075);
   border-radius: 8px;
@@ -679,6 +1327,7 @@
 
   font-size: 10px;
   font-weight: 800;
+
   letter-spacing: 0.13em;
 }
 
@@ -686,18 +1335,19 @@
   max-width: 65%;
 
   overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
 
   color: #ffffff;
 
   font-size: 13px;
+
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 
-/* ---------------------------------------------------------
+/* =========================================================
    SUCCESS ACTIONS
-   --------------------------------------------------------- */
+   ========================================================= */
 
 .registration-success-actions {
   width: min(430px, 100%);
@@ -712,9 +1362,9 @@
 }
 
 
-/* ---------------------------------------------------------
+/* =========================================================
    WHATSAPP BUTTON
-   --------------------------------------------------------- */
+   ========================================================= */
 
 .registration-whatsapp-button {
   min-height: 48px;
@@ -722,6 +1372,7 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
+
   gap: 9px;
 
   padding: 0 18px;
@@ -767,19 +1418,21 @@
 }
 
 
-/* ---------------------------------------------------------
+/* =========================================================
    SUCCESS DONE BUTTON
-   --------------------------------------------------------- */
+   ========================================================= */
 
-.registration-success-actions .registration-submit {
+.registration-success-actions
+  .registration-submit {
   flex: 1;
+
   min-width: 130px;
 }
 
 
-/* ---------------------------------------------------------
+/* =========================================================
    ANIMATIONS
-   --------------------------------------------------------- */
+   ========================================================= */
 
 @keyframes registrationOverlayIn {
   from {
@@ -794,23 +1447,31 @@
 @keyframes registrationModalIn {
   from {
     opacity: 0;
-    transform: translateY(18px) scale(0.98);
+
+    transform:
+      translateY(18px)
+      scale(0.98);
   }
 
   to {
     opacity: 1;
-    transform: translateY(0) scale(1);
+
+    transform:
+      translateY(0)
+      scale(1);
   }
 }
 
 @keyframes registrationErrorIn {
   from {
     opacity: 0;
+
     transform: translateY(-4px);
   }
 
   to {
     opacity: 1;
+
     transform: translateY(0);
   }
 }
@@ -818,6 +1479,7 @@
 @keyframes registrationSuccessIcon {
   from {
     opacity: 0;
+
     transform: scale(0.7);
   }
 
@@ -827,18 +1489,20 @@
 
   to {
     opacity: 1;
+
     transform: scale(1);
   }
 }
 
 
-/* ---------------------------------------------------------
+/* =========================================================
    TABLET
-   --------------------------------------------------------- */
+   ========================================================= */
 
 @media (max-width: 760px) {
   .registration-overlay {
     padding: 14px;
+
     align-items: flex-start;
   }
 
@@ -859,14 +1523,48 @@
   }
 
   .registration-grid,
-  .registration-section:nth-of-type(2) .registration-grid,
-  .registration-member .registration-grid {
+  .registration-section:nth-of-type(2)
+    .registration-grid,
+  .registration-member
+    .registration-grid {
     grid-template-columns: 1fr;
+
     gap: 14px;
+  }
+
+  /* Payment */
+
+  .registration-payment-amount {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .registration-payment-card {
+    grid-template-columns: 1fr;
+
+    gap: 20px;
+
+    padding: 18px;
+  }
+
+  .registration-payment-qr {
+    width: min(100%, 280px);
+
+    margin: 0 auto;
+
+    justify-self: center;
+  }
+
+  .registration-payment-qr img {
+    max-width: 260px;
+  }
+
+  .registration-payment-info {
+    width: 100%;
   }
 
   .registration-footer {
     align-items: stretch;
+
     flex-direction: column;
   }
 
@@ -878,16 +1576,17 @@
     flex-direction: column;
   }
 
-  .registration-success-actions .registration-submit,
+  .registration-success-actions
+    .registration-submit,
   .registration-whatsapp-button {
     width: 100%;
   }
 }
 
 
-/* ---------------------------------------------------------
+/* =========================================================
    MOBILE
-   --------------------------------------------------------- */
+   ========================================================= */
 
 @media (max-width: 480px) {
   .registration-overlay {
@@ -932,6 +1631,7 @@
 
   .registration-members-heading {
     align-items: flex-start;
+
     flex-direction: column;
   }
 
@@ -946,6 +1646,112 @@
   .registration-grid input {
     height: 46px;
   }
+
+  /* Upload */
+
+  .registration-upload-box {
+    min-height: 58px;
+
+    padding: 10px 12px;
+  }
+
+  .registration-upload-box strong {
+    font-size: 11px;
+  }
+
+  .registration-upload-box small {
+    font-size: 9px;
+  }
+
+  /* Payment amount */
+
+  .registration-payment-amount {
+    grid-template-columns: 1fr;
+
+    gap: 9px;
+  }
+
+  .registration-payment-amount > div {
+    min-height: 70px;
+
+    padding: 13px 14px;
+  }
+
+  .registration-payment-amount
+    > div:last-child
+    strong {
+    font-size: 24px;
+  }
+
+  /* Payment */
+
+  .registration-payment-card {
+    padding: 14px;
+
+    gap: 17px;
+  }
+
+  .registration-payment-qr {
+    padding: 8px;
+
+    border-radius: 10px;
+  }
+
+  .registration-payment-qr img {
+    width: 100%;
+
+    max-width: 240px;
+  }
+
+  .registration-upi-box {
+    align-items: stretch;
+
+    flex-direction: column;
+
+    gap: 11px;
+
+    padding: 12px;
+  }
+
+  .registration-upi-box strong {
+    font-size: 13px;
+  }
+
+  .registration-copy-button {
+    width: 100%;
+  }
+
+  .registration-payment-fields {
+    margin-top: 15px;
+  }
+
+  .registration-payment-fields
+    input[type="text"] {
+    height: 46px;
+  }
+
+  .registration-payment-confirm {
+    align-items: flex-start;
+
+    padding: 11px 12px;
+  }
+
+  .registration-payment-confirm
+    input[type="checkbox"] {
+    margin-top: 2px;
+  }
+
+  /* Footer */
+
+  .registration-count strong {
+    font-size: 22px;
+  }
+
+  .registration-count small {
+    font-size: 10px;
+  }
+
+  /* Success */
 
   .registration-success {
     min-height: 420px;
@@ -974,9 +1780,9 @@
 }
 
 
-/* ---------------------------------------------------------
+/* =========================================================
    REDUCED MOTION
-   --------------------------------------------------------- */
+   ========================================================= */
 
 @media (prefers-reduced-motion: reduce) {
   .registration-overlay,
@@ -989,8 +1795,10 @@
   .registration-close,
   .add-member-button,
   .remove-member-button,
+  .registration-copy-button,
   .registration-submit,
-  .registration-whatsapp-button {
+  .registration-whatsapp-button,
+  .registration-upload-box {
     transition: none;
   }
 }

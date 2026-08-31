@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
@@ -15,8 +15,37 @@ import FinalCTA from "./components/FinalCTA";
 import Footer from "./components/Footer";
 import RegistrationModal from "./components/RegistrationModal";
 
+import AdminLogin from "./pages/admin/AdminLogin";
+import AdminDashboard from "./pages/admin/AdminDashboard";
+
 function App() {
   const [registrationOpen, setRegistrationOpen] = useState(false);
+
+  const [isAdminPage, setIsAdminPage] = useState(
+    window.location.hash === "#admin"
+  );
+
+  const [adminUser, setAdminUser] = useState(null);
+
+  // Keep track of hash navigation
+  useEffect(() => {
+    const handleHashChange = () => {
+      const adminRoute = window.location.hash === "#admin";
+
+      setIsAdminPage(adminRoute);
+
+      // If user leaves admin page, clear the local admin state
+      if (!adminRoute) {
+        setAdminUser(null);
+      }
+    };
+
+    window.addEventListener("hashchange", handleHashChange);
+
+    return () => {
+      window.removeEventListener("hashchange", handleHashChange);
+    };
+  }, []);
 
   const openRegistration = () => {
     setRegistrationOpen(true);
@@ -25,6 +54,46 @@ function App() {
   const closeRegistration = () => {
     setRegistrationOpen(false);
   };
+
+  const handleAdminLogin = (user) => {
+    setAdminUser(user);
+  };
+
+  const handleAdminLogout = () => {
+    setAdminUser(null);
+
+    // Return to the public website
+    window.location.hash = "";
+  };
+
+  /*
+   * =========================================
+   * ADMIN / COORDINATOR AREA
+   * =========================================
+   */
+
+  if (isAdminPage) {
+    if (!adminUser) {
+      return (
+        <AdminLogin
+          onLogin={handleAdminLogin}
+        />
+      );
+    }
+
+    return (
+      <AdminDashboard
+        user={adminUser}
+        onLogout={handleAdminLogout}
+      />
+    );
+  }
+
+  /*
+   * =========================================
+   * PUBLIC WEBSITE
+   * =========================================
+   */
 
   return (
     <div className="app">

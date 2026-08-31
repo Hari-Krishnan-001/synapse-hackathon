@@ -1,0 +1,1020 @@
+/* =========================================================
+   SYNAPSE HACKATHON 2026
+   NAVBAR
+   Single source of truth for navbar styling
+   ========================================================= */
+
+
+/* =========================================================
+   NAVBAR BASE
+   ========================================================= */
+
+.navbar {
+  position: fixed;
+
+  top: 0;
+  left: 0;
+
+  width: 100%;
+  height: 76px;
+
+  z-index: 1000;
+
+  background: rgba(5, 5, 11, 0.82);
+
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+
+/* =========================================================
+   NAVBAR CONTAINER
+   ========================================================= */
+
+.navbar-container {
+  width: min(100% - 48px, 1320px);
+
+  height: 100%;
+
+  margin: 0 auto;
+
+  display: flex;
+  align-items: center;
+
+  min-width: 0;
+
+  gap: 18px;
+}
+
+
+/* =========================================================
+   LOGO + BRAND
+   ========================================================= */
+
+.navbar-logo {
+  display: flex;
+  align-items: center;
+
+  flex: 0 0 238px;
+
+  width: 238px;
+  min-width: 238px;
+
+  height: 52px;
+
+  text-decoration: none;
+
+  min-height: 0;
+}
+
+.navbar-logo img {
+  display: block;
+
+  width: 52px;
+  height: 52px;
+
+  flex: 0 0 52px;
+
+  object-fit: contain;
+}
+
+
+/* =========================================================
+   BRAND
+   ========================================================= */
+
+.navbar-brand {
+  display: flex;
+
+  flex-direction: column;
+  justify-content: center;
+
+  width: 176px;
+  min-width: 176px;
+
+  margin-left: 10px;
+
+  overflow: hidden;
+
+  line-height: 1;
+
+  white-space: nowrap;
+}
+
+
+/* First line */
+
+.navbar-brand-title {
+  display: block;
+
+  width: 100%;
+
+  color: #ffffff;
+
+  font-family: "Space Grotesk", sans-serif;
+
+  font-size: 16px;
+  font-weight: 800;
+
+  letter-spacing: 0.025em;
+
+  line-height: 1.05;
+
+  white-space: nowrap;
+}
+
+
+/* Second line */
+
+.navbar-brand-subtitle {
+  display: block;
+
+  width: 100%;
+
+  margin-top: 5px;
+
+  color: #ffffff;
+
+  font-family: "Inter", sans-serif;
+
+  font-size: 11px;
+  font-weight: 700;
+
+  letter-spacing: 0.095em;
+
+  line-height: 1;
+
+  white-space: nowrap;
+}
+
+
+/* =========================================================
+   DESKTOP NAVIGATION
+   ========================================================= */
+
+.navbar-links {
+  display: flex;
+  align-items: center;
+
+  flex: 1 1 auto;
+
+  min-width: 0;
+
+  margin: 0;
+
+  gap: 15px;
+
+  overflow: hidden;
+}
+
+
+/* =========================================================
+   NORMAL NAVIGATION LINKS
+   ========================================================= */
+
+.navbar-link {
+  position: relative;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  flex: 0 0 auto;
+
+  height: 40px;
+
+  padding: 0;
+
+  background: transparent;
+  border: 0;
+
+  color: #ddd9e3;
+
+  font-family: "Inter", sans-serif;
+
+  font-size: 11px;
+  font-weight: 600;
+
+  line-height: 1;
+
+  letter-spacing: 0.025em;
+
+  text-transform: uppercase;
+
+  white-space: nowrap;
+
+  cursor: pointer;
+
+  transition:
+    color 0.25s ease,
+    transform 0.25s ease;
+}
+
+
+/* Normal underline */
+
+.navbar-link::after {
+  content: "";
+
+  position: absolute;
+
+  left: 0;
+  right: 0;
+
+  bottom: 2px;
+
+  width: 0;
+  height: 2px;
+
+  background: var(--gradient-primary);
+
+  border-radius: 999px;
+
+  transition: width 0.25s ease;
+}
+
+
+.navbar-link:hover {
+  color: #ffffff;
+
+  transform: translateY(-1px);
+}
+
+
+.navbar-link:hover::after,
+.navbar-link.active::after {
+  width: 100%;
+}
+
+
+.navbar-link.active {
+  color: #ff3c86;
+}
+
+
+/* =========================================================
+   ANNOUNCEMENTS + ADMIN LOGIN
+   ========================================================= */
+
+.navbar-special-link {
+  position: relative;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  flex: 0 0 auto;
+
+  height: 40px;
+
+  padding: 0;
+  margin: 0;
+
+  background: transparent;
+  border: 0;
+
+  color: #ddd9e3;
+
+  font-family: "Inter", sans-serif;
+
+  font-size: 11px;
+  font-weight: 600;
+
+  line-height: 1;
+
+  letter-spacing: 0.01em;
+
+  white-space: nowrap;
+
+  cursor: pointer;
+
+  transition:
+    color 0.25s ease,
+    transform 0.25s ease;
+}
+
+
+/* Explicitly remove old icon spacing */
+
+.navbar-special-icon {
+  display: none !important;
+}
+
+
+/* Special underline */
+
+.navbar-special-link::after {
+  content: "";
+
+  position: absolute;
+
+  left: 0;
+  right: 0;
+
+  bottom: 2px;
+
+  height: 2px;
+
+  background: var(--gradient-primary);
+
+  border-radius: 999px;
+
+  transform: scaleX(0);
+
+  transform-origin: center;
+
+  transition: transform 0.25s ease;
+}
+
+
+.navbar-special-link:hover {
+  transform: translateY(-1px);
+}
+
+
+.navbar-special-link:hover::after {
+  transform: scaleX(1);
+}
+
+
+.navbar-announcements-link:hover {
+  color: var(--coral);
+}
+
+
+.navbar-admin-link:hover {
+  color: var(--orange);
+}
+
+
+/* =========================================================
+   REGISTER BUTTON
+   Uses existing RegistrationModal
+   ========================================================= */
+
+.register-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  flex: 0 0 142px;
+
+  width: 142px;
+  min-width: 142px;
+
+  height: 42px;
+
+  margin: 0;
+
+  padding: 0 16px;
+
+  gap: 9px;
+
+  border: 0;
+  border-radius: 5px;
+
+  background: var(--gradient-primary);
+
+  color: #ffffff;
+
+  font-family: "Inter", sans-serif;
+
+  font-size: 11px;
+  font-weight: 800;
+
+  line-height: 1;
+
+  letter-spacing: 0.035em;
+
+  text-transform: uppercase;
+
+  white-space: nowrap;
+
+  cursor: pointer;
+
+  box-shadow:
+    0 0 20px rgba(255, 0, 110, 0.2),
+    0 0 35px rgba(255, 138, 0, 0.08);
+
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+
+.register-button:hover {
+  transform: translateY(-2px);
+
+  box-shadow:
+    0 0 25px rgba(255, 0, 110, 0.3),
+    0 0 45px rgba(255, 138, 0, 0.12);
+}
+
+
+.register-button-text {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  white-space: nowrap;
+}
+
+
+.register-button-arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  flex: 0 0 auto;
+
+  font-size: 18px;
+
+  line-height: 1;
+
+  transition: transform 0.25s ease;
+}
+
+
+.register-button:hover .register-button-arrow {
+  transform: translateX(3px);
+}
+
+
+/* =========================================================
+   MOBILE MENU BUTTON
+   ========================================================= */
+
+.menu-button {
+  display: none;
+
+  align-items: center;
+  justify-content: center;
+
+  flex: 0 0 auto;
+
+  width: 42px;
+  height: 42px;
+
+  padding: 9px;
+
+  background: rgba(0, 0, 0, 0.35);
+
+  border: 1px solid rgba(255, 255, 255, 0.16);
+
+  border-radius: 7px;
+
+  color: #ffffff;
+
+  cursor: pointer;
+}
+
+
+.menu-icon {
+  display: flex;
+
+  flex-direction: column;
+  justify-content: center;
+
+  gap: 5px;
+
+  width: 100%;
+  height: 100%;
+}
+
+
+.menu-icon span {
+  display: block;
+
+  width: 100%;
+  height: 2px;
+
+  background: #ffffff;
+
+  border-radius: 999px;
+}
+
+
+/* =========================================================
+   MOBILE NAVIGATION
+   ========================================================= */
+
+.mobile-navigation {
+  display: none;
+}
+
+
+/* =========================================================
+   MOBILE SPECIAL LINKS
+   ========================================================= */
+
+.mobile-special-link {
+  width: 100%;
+
+  display: flex;
+  align-items: center;
+
+  gap: 10px;
+
+  padding: 13px 16px;
+
+  border-radius: 10px;
+
+  background: transparent;
+  border: 0;
+
+  color: var(--text-secondary);
+
+  font-family: "Inter", sans-serif;
+
+  font-size: 14px;
+  font-weight: 600;
+
+  line-height: 1.2;
+
+  text-align: left;
+
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    color 0.2s ease,
+    transform 0.2s ease;
+}
+
+
+.mobile-special-icon {
+  display: none !important;
+}
+
+
+.mobile-special-link:hover {
+  background: rgba(255, 255, 255, 0.05);
+
+  color: var(--text-primary);
+
+  transform: translateX(3px);
+}
+
+
+.mobile-announcements-link:hover {
+  color: var(--coral);
+}
+
+
+.mobile-admin-link:hover {
+  color: var(--orange);
+}
+
+
+/* =========================================================
+   MOBILE REGISTER
+   ========================================================= */
+
+.mobile-register-button {
+  width: 100%;
+
+  min-height: 44px;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 8px;
+
+  margin-top: 6px;
+
+  padding: 0 18px;
+
+  border: 0;
+
+  border-radius: 5px;
+
+  background: var(--gradient-primary);
+
+  color: #ffffff;
+
+  font-family: "Inter", sans-serif;
+
+  font-size: 11px;
+  font-weight: 800;
+
+  letter-spacing: 0.04em;
+
+  text-transform: uppercase;
+
+  cursor: pointer;
+}
+
+
+.mobile-register-button span {
+  font-size: 17px;
+
+  line-height: 1;
+}
+
+
+/* =========================================================
+   LARGE DESKTOP
+   ========================================================= */
+
+@media (min-width: 1450px) {
+
+  .navbar-container {
+    width: min(100% - 48px, 1320px);
+
+    gap: 18px;
+  }
+
+  .navbar-links {
+    gap: 15px;
+  }
+
+  .navbar-link,
+  .navbar-special-link {
+    font-size: 11px;
+  }
+}
+
+
+/* =========================================================
+   SMALL DESKTOP
+   ========================================================= */
+
+@media (max-width: 1350px) {
+
+  .navbar-container {
+    width: calc(100% - 36px);
+
+    gap: 14px;
+  }
+
+
+  .navbar-logo {
+    flex-basis: 210px;
+
+    width: 210px;
+    min-width: 210px;
+  }
+
+
+  .navbar-brand {
+    width: 158px;
+    min-width: 158px;
+
+    margin-left: 9px;
+  }
+
+
+  .navbar-brand-title {
+    font-size: 15px;
+
+    letter-spacing: 0.02em;
+  }
+
+
+  .navbar-brand-subtitle {
+    font-size: 10px;
+
+    letter-spacing: 0.07em;
+  }
+
+
+  .navbar-links {
+    gap: 11px;
+  }
+
+
+  .navbar-link,
+  .navbar-special-link {
+    font-size: 10px;
+  }
+
+
+  .register-button {
+    flex-basis: 132px;
+
+    width: 132px;
+    min-width: 132px;
+
+    padding: 0 13px;
+
+    font-size: 10px;
+  }
+}
+
+
+/* =========================================================
+   COMPACT DESKTOP
+   ========================================================= */
+
+@media (max-width: 1180px) {
+
+  .navbar-container {
+    width: calc(100% - 28px);
+
+    gap: 10px;
+  }
+
+
+  .navbar-logo {
+    flex-basis: 190px;
+
+    width: 190px;
+    min-width: 190px;
+  }
+
+
+  .navbar-logo img {
+    width: 48px;
+    height: 48px;
+
+    flex-basis: 48px;
+  }
+
+
+  .navbar-brand {
+    width: 142px;
+    min-width: 142px;
+
+    margin-left: 8px;
+  }
+
+
+  .navbar-brand-title {
+    font-size: 13px;
+  }
+
+
+  .navbar-brand-subtitle {
+    font-size: 9px;
+
+    letter-spacing: 0.055em;
+  }
+
+
+  .navbar-links {
+    gap: 8px;
+  }
+
+
+  .navbar-link,
+  .navbar-special-link {
+    font-size: 9px;
+
+    letter-spacing: 0;
+  }
+
+
+  .register-button {
+    flex-basis: 120px;
+
+    width: 120px;
+    min-width: 120px;
+
+    height: 40px;
+
+    padding: 0 10px;
+
+    gap: 6px;
+
+    font-size: 9px;
+  }
+
+
+  .register-button-arrow {
+    font-size: 16px;
+  }
+}
+
+
+/* =========================================================
+   TABLET / MOBILE
+   ========================================================= */
+
+@media (max-width: 1000px) {
+
+  .navbar {
+    height: 68px;
+  }
+
+
+  .navbar-container {
+    width: calc(100% - 32px);
+
+    gap: 12px;
+  }
+
+
+  .navbar-logo {
+    flex: 0 0 auto;
+
+    width: auto;
+    min-width: 0;
+
+    height: 46px;
+  }
+
+
+  .navbar-logo img {
+    width: 46px;
+    height: 46px;
+
+    flex-basis: 46px;
+  }
+
+
+  .navbar-brand {
+    width: auto;
+    min-width: 0;
+
+    margin-left: 9px;
+  }
+
+
+  .navbar-brand-title {
+    font-size: 14px;
+
+    letter-spacing: 0.02em;
+  }
+
+
+  .navbar-brand-subtitle {
+    font-size: 9px;
+
+    letter-spacing: 0.06em;
+  }
+
+
+  .navbar-links {
+    display: none;
+  }
+
+
+  .navbar > .navbar-container > .register-button {
+    display: none;
+  }
+
+
+  .menu-button {
+    display: flex;
+
+    margin-left: auto;
+  }
+
+
+  /* =======================================================
+     MOBILE NAVIGATION PANEL
+     ======================================================= */
+
+  .mobile-navigation {
+    position: absolute;
+
+    top: calc(100% + 1px);
+    left: 0;
+
+    width: 100%;
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 4px;
+
+    padding: 14px 16px 18px;
+
+    background: rgba(5, 5, 11, 0.97);
+
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+
+    box-shadow:
+      0 18px 40px rgba(0, 0, 0, 0.35);
+  }
+
+
+  /* Mobile normal links */
+
+  .mobile-navigation > a {
+    display: block;
+
+    width: 100%;
+
+    padding: 13px 16px;
+
+    border-radius: 10px;
+
+    color: var(--text-secondary);
+
+    font-family: "Inter", sans-serif;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    line-height: 1.2;
+
+    letter-spacing: 0.04em;
+
+    text-transform: uppercase;
+
+    text-decoration: none;
+
+    transition:
+      color 0.2s ease,
+      background 0.2s ease;
+  }
+
+
+  .mobile-navigation > a:hover {
+    color: #ffffff;
+
+    background: rgba(255, 255, 255, 0.05);
+  }
+
+
+  .mobile-navigation > .mobile-special-link {
+    display: flex;
+  }
+
+
+  .mobile-register-button {
+    display: flex;
+  }
+}
+
+
+/* =========================================================
+   SMALL MOBILE
+   ========================================================= */
+
+@media (max-width: 560px) {
+
+  .navbar {
+    height: 68px;
+  }
+
+
+  .navbar-container {
+    width: calc(100% - 28px);
+
+    gap: 8px;
+  }
+
+
+  .navbar-logo {
+    height: 46px;
+  }
+
+
+  .navbar-logo img {
+    width: 46px;
+    height: 46px;
+  }
+
+
+  .navbar-brand {
+    margin-left: 8px;
+  }
+
+
+  .navbar-brand-title {
+    font-size: 13px;
+
+    letter-spacing: 0.015em;
+  }
+
+
+  .navbar-brand-subtitle {
+    margin-top: 4px;
+
+    font-size: 8px;
+
+    letter-spacing: 0.055em;
+  }
+
+
+  .menu-button {
+    width: 38px;
+    height: 38px;
+
+    padding: 8px;
+  }
+
+
+  .mobile-navigation {
+    top: calc(100% + 1px);
+
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+
+
+  .mobile-navigation > a,
+  .mobile-special-link {
+    font-size: 13px;
+  }
+}

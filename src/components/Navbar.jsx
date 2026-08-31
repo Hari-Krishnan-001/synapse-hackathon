@@ -19,14 +19,46 @@ function Navbar({ onRegister }) {
     setMenuOpen(false);
   };
 
+  /*
+   * OPEN EXISTING REGISTRATION MODAL
+   *
+   * Registration is handled by App.jsx
+   * through the onRegister prop.
+   */
   const handleRegister = () => {
     setMenuOpen(false);
-    onRegister();
+
+    if (onRegister) {
+      onRegister();
+    }
+  };
+
+  /*
+   * OPEN ADMIN LOGIN
+   */
+  const handleAdminLogin = () => {
+    setMenuOpen(false);
+
+    window.location.hash = "admin";
+  };
+
+  /*
+   * OPEN PUBLIC ANNOUNCEMENTS
+   */
+  const handleAnnouncements = () => {
+    setMenuOpen(false);
+
+    window.location.hash = "announcements";
   };
 
   return (
     <header className="navbar">
       <div className="navbar-container">
+
+        {/* =================================================
+            LOGO
+        ================================================= */}
+
         <a
           href="#home"
           className="navbar-logo"
@@ -37,12 +69,28 @@ function Navbar({ onRegister }) {
             src="/images/logo.png"
             alt="Synapse Hackathon 2026"
           />
+
+          <div className="navbar-brand">
+            <span className="navbar-brand-title">
+              SYNAPSE
+            </span>
+
+            <span className="navbar-brand-subtitle">
+              HACKATHON 2026
+            </span>
+          </div>
         </a>
+
+
+        {/* =================================================
+            DESKTOP NAVIGATION
+        ================================================= */}
 
         <nav
           className="navbar-links"
           aria-label="Main navigation"
         >
+
           {navItems.map((item, index) => (
             <a
               key={item.label}
@@ -55,7 +103,36 @@ function Navbar({ onRegister }) {
               {item.label}
             </a>
           ))}
+
+
+          {/* ANNOUNCEMENTS */}
+
+          <button
+            type="button"
+            className="navbar-special-link navbar-announcements-link"
+            onClick={handleAnnouncements}
+          >
+            Announcements
+          </button>
+
+
+          {/* ADMIN LOGIN */}
+
+          <button
+            type="button"
+            className="navbar-special-link navbar-admin-link"
+            onClick={handleAdminLogin}
+          >
+            Admin Login
+          </button>
+
         </nav>
+
+
+        {/* =================================================
+            REGISTER NOW
+            Opens existing RegistrationModal
+        ================================================= */}
 
         <button
           type="button"
@@ -63,8 +140,16 @@ function Navbar({ onRegister }) {
           onClick={handleRegister}
         >
           Register Now
-          <span>→</span>
+
+          <span aria-hidden="true">
+            →
+          </span>
         </button>
+
+
+        {/* =================================================
+            MOBILE MENU BUTTON
+        ================================================= */}
 
         <button
           type="button"
@@ -72,7 +157,7 @@ function Navbar({ onRegister }) {
           aria-label="Toggle navigation menu"
           aria-expanded={menuOpen}
           onClick={() =>
-            setMenuOpen((prev) => !prev)
+            setMenuOpen((previous) => !previous)
           }
         >
           <span className="menu-icon">
@@ -81,10 +166,17 @@ function Navbar({ onRegister }) {
             <span />
           </span>
         </button>
+
       </div>
+
+
+      {/* =================================================
+          MOBILE NAVIGATION
+      ================================================= */}
 
       {menuOpen && (
         <div className="mobile-navigation">
+
           {navItems.map((item) => (
             <a
               key={item.label}
@@ -95,12 +187,38 @@ function Navbar({ onRegister }) {
             </a>
           ))}
 
+
+          {/* MOBILE ANNOUNCEMENTS */}
+
+          <button
+            type="button"
+            className="mobile-special-link mobile-announcements-link"
+            onClick={handleAnnouncements}
+          >
+            Announcements
+          </button>
+
+
+          {/* MOBILE ADMIN LOGIN */}
+
+          <button
+            type="button"
+            className="mobile-special-link mobile-admin-link"
+            onClick={handleAdminLogin}
+          >
+            Admin Login
+          </button>
+
+
+          {/* MOBILE REGISTER */}
+
           <button
             type="button"
             onClick={handleRegister}
           >
             Register Now →
           </button>
+
         </div>
       )}
     </header>

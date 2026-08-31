@@ -5052,3 +5052,118 @@ img {
 #faq {
   scroll-margin-top: 90px;
 }
+/* =========================================
+   NAVBAR SPECIAL LINKS
+   ANNOUNCEMENTS + ADMIN LOGIN
+========================================= */
+
+.navbar-special-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 4px;
+  background: transparent;
+  color: var(--text-secondary);
+  font-family: "Inter", sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  white-space: nowrap;
+  transition:
+    color 0.25s ease,
+    transform 0.25s ease;
+}
+
+.navbar-special-link::after {
+  content: "";
+  position: absolute;
+  left: 4px;
+  right: 4px;
+  bottom: 2px;
+  height: 2px;
+  background: var(--gradient-primary);
+  border-radius: 999px;
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 0.25s ease;
+}
+
+.navbar-special-link:hover {
+  color: var(--text-primary);
+  transform: translateY(-1px);
+}
+
+.navbar-special-link:hover::after {
+  transform: scaleX(1);
+}
+
+.navbar-special-icon {
+  font-size: 13px;
+  line-height: 1;
+}
+
+/* ANNOUNCEMENTS */
+
+.navbar-announcements-link:hover {
+  color: var(--coral);
+}
+
+/* ADMIN LOGIN */
+
+.navbar-admin-link {
+  color: var(--text-secondary);
+}
+
+.navbar-admin-link:hover {
+  color: var(--orange);
+}
+
+
+/* =========================================
+   MOBILE SPECIAL LINKS
+========================================= */
+
+.mobile-special-link {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 16px;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--text-secondary);
+  font-family: "Inter", sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background 0.2s ease,
+    color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.mobile-special-link:hover {
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text-primary);
+  transform: translateX(3px);
+}
+
+.mobile-special-icon {
+  width: 22px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+}
+
+.mobile-announcements-link:hover {
+  color: var(--coral);
+}
+
+.mobile-admin-link:hover {
+  color: var(--orange);
+}
