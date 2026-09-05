@@ -1,5 +1,8 @@
 import { useEffect, useState } from "react";
 import { supabase } from "../../lib/supabase";
+import AdminAnnouncements from "./AdminAnnouncements";
+import AdminContentManager from "./AdminContentManager";
+import AdminMentors from "./AdminMentors";
 import "./admin.css";
 
 const STORAGE_BUCKET = "registration-documents";
@@ -673,6 +676,13 @@ function AdminDashboard({ user, onLogout }) {
           </div>
 
         </div>
+
+
+        <AdminAnnouncements user={user} />
+
+        <AdminContentManager />
+
+        <AdminMentors />
 
 
         {/* =================================================

@@ -73,7 +73,11 @@ function Footer() {
           <div className="footer-column footer-contact-column">
             <h4>CONTACT US</h4>
 
-            <a href="mailto:cep.synapse.2026@gmail.com">
+            <a
+              href="mailto:cep.synapse.2026@gmail.com"
+              target="_blank"
+              rel="noreferrer"
+            >
               <Mail size={13} />
               EMAIL
             </a>

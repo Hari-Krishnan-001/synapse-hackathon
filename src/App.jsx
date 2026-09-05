@@ -14,12 +14,17 @@ import FAQ from "./components/FAQ";
 import FinalCTA from "./components/FinalCTA";
 import Footer from "./components/Footer";
 import RegistrationModal from "./components/RegistrationModal";
+import AnnouncementsModal from "./components/AnnouncementsModal";
 
 import AdminLogin from "./pages/admin/AdminLogin";
 import AdminDashboard from "./pages/admin/AdminDashboard";
 
 function App() {
-  const [registrationOpen, setRegistrationOpen] = useState(false);
+  const [registrationOpen, setRegistrationOpen] =
+    useState(false);
+
+  const [announcementsOpen, setAnnouncementsOpen] =
+    useState(false);
 
   const [isAdminPage, setIsAdminPage] = useState(
     window.location.hash === "#admin"
@@ -30,7 +35,8 @@ function App() {
   // Keep track of hash navigation
   useEffect(() => {
     const handleHashChange = () => {
-      const adminRoute = window.location.hash === "#admin";
+      const adminRoute =
+        window.location.hash === "#admin";
 
       setIsAdminPage(adminRoute);
 
@@ -40,10 +46,16 @@ function App() {
       }
     };
 
-    window.addEventListener("hashchange", handleHashChange);
+    window.addEventListener(
+      "hashchange",
+      handleHashChange
+    );
 
     return () => {
-      window.removeEventListener("hashchange", handleHashChange);
+      window.removeEventListener(
+        "hashchange",
+        handleHashChange
+      );
     };
   }, []);
 
@@ -53,6 +65,14 @@ function App() {
 
   const closeRegistration = () => {
     setRegistrationOpen(false);
+  };
+
+  const openAnnouncements = () => {
+    setAnnouncementsOpen(true);
+  };
+
+  const closeAnnouncements = () => {
+    setAnnouncementsOpen(false);
   };
 
   const handleAdminLogin = (user) => {
@@ -97,7 +117,10 @@ function App() {
 
   return (
     <div className="app">
-      <Navbar onRegister={openRegistration} />
+      <Navbar
+        onRegister={openRegistration}
+        onAnnouncements={openAnnouncements}
+      />
 
       <main>
         <Hero onRegister={openRegistration} />
@@ -128,6 +151,11 @@ function App() {
       <RegistrationModal
         isOpen={registrationOpen}
         onClose={closeRegistration}
+      />
+
+      <AnnouncementsModal
+        isOpen={announcementsOpen}
+        onClose={closeAnnouncements}
       />
     </div>
   );

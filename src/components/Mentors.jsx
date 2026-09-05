@@ -1,33 +1,69 @@
+import { useEffect, useState } from "react";
 import { ArrowUpRight } from "lucide-react";
+import { supabase } from "../lib/supabase";
 
-const mentors = [
+const fallbackMentors = [
   {
+    id: "fallback-1",
     name: "MENTOR NAME",
     role: "INDUSTRY EXPERT",
-    company: "COMPANY / ORGANIZATION",
-    image: null,
+    bio: "COMPANY / ORGANIZATION",
+    image_url: null,
   },
   {
+    id: "fallback-2",
     name: "MENTOR NAME",
     role: "TECH LEAD",
-    company: "COMPANY / ORGANIZATION",
-    image: null,
+    bio: "COMPANY / ORGANIZATION",
+    image_url: null,
   },
   {
+    id: "fallback-3",
     name: "MENTOR NAME",
     role: "PRODUCT EXPERT",
-    company: "COMPANY / ORGANIZATION",
-    image: null,
+    bio: "COMPANY / ORGANIZATION",
+    image_url: null,
   },
   {
+    id: "fallback-4",
     name: "MENTOR NAME",
     role: "SOFTWARE ENGINEER",
-    company: "COMPANY / ORGANIZATION",
-    image: null,
+    bio: "COMPANY / ORGANIZATION",
+    image_url: null,
   },
 ];
 
 function Mentors() {
+  const [mentors, setMentors] = useState(fallbackMentors);
+
+  useEffect(() => {
+    let active = true;
+
+    const loadMentors = async () => {
+      const { data, error } = await supabase
+        .from("mentors")
+        .select("id, name, role, image_url, bio, linkedin_url")
+        .order("created_at", {
+          ascending: true,
+        });
+
+      if (error) {
+        console.error("Unable to load mentors:", error);
+        return;
+      }
+
+      if (active && data?.length) {
+        setMentors(data);
+      }
+    };
+
+    loadMentors();
+
+    return () => {
+      active = false;
+    };
+  }, []);
+
   return (
     <section className="mentors-section" id="mentors">
       <div className="mentors-container">
@@ -53,13 +89,13 @@ function Mentors() {
           {mentors.map((mentor, index) => (
             <article
               className="mentor-card"
-              key={index}
+              key={mentor.id || index}
             >
               <div className="mentor-image-wrapper">
 
-                {mentor.image ? (
+                {mentor.image_url ? (
                   <img
-                    src={mentor.image}
+                    src={mentor.image_url}
                     alt={mentor.name}
                     className="mentor-image"
                   />
@@ -89,19 +125,30 @@ function Mentors() {
                   </p>
 
                   <p className="mentor-company">
-                    {mentor.company}
+                    {mentor.bio || "SYNAPSE MENTOR"}
                   </p>
                 </div>
 
                 <div className="mentor-actions">
 
-                  <button
-                    type="button"
-                    className="mentor-linkedin"
-                    aria-label={`LinkedIn profile of ${mentor.name}`}
-                  >
-                    in
-                  </button>
+                  {mentor.linkedin_url ? (
+                    <a
+                      className="mentor-linkedin"
+                      href={mentor.linkedin_url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`LinkedIn profile of ${mentor.name}`}
+                    >
+                      in
+                    </a>
+                  ) : (
+                    <span
+                      className="mentor-linkedin"
+                      aria-hidden="true"
+                    >
+                      in
+                    </span>
+                  )}
 
                   <button
                     type="button"

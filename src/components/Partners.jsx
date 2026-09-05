@@ -1,35 +1,26 @@
-const sponsors = [
-  {
-    name: "MICROSOFT",
-    logo: "/images/sponsors/microsoft.png",
-  },
-  {
-    name: "AWS",
-    logo: "/images/sponsors/aws.png",
-  },
-  {
-    name: "GOOGLE",
-    logo: "/images/sponsors/google.png",
-  },
-  {
-    name: "TATA",
-    logo: "/images/sponsors/tata.png",
-  },
-  {
-    name: "INFOSYS",
-    logo: "/images/sponsors/infosys.png",
-  },
-  {
-    name: "ACCENTURE",
-    logo: "/images/sponsors/accenture.png",
-  },
-  {
-    name: "WIPRO",
-    logo: "/images/sponsors/wipro.png",
-  },
-];
+import { useEffect, useState } from "react";
+import { supabase } from "../lib/supabase";
 
 function Partners() {
+  const [sponsors, setSponsors] = useState([]);
+
+  useEffect(() => {
+    const loadSponsors = async () => {
+      const { data, error } = await supabase
+        .from("sponsors")
+        .select("id, name, logo_url, website_url")
+        .order("created_at", { ascending: true });
+
+      if (error) {
+        console.error("Error loading sponsors:", error);
+        return;
+      }
+
+      setSponsors(data || []);
+    };
+
+    loadSponsors();
+  }, []);
   return (
     <section
       className="partners-section"
@@ -59,7 +50,7 @@ function Partners() {
           {sponsors.map((sponsor, index) => (
             <div
               className="partner-card"
-              key={sponsor.name}
+              key={sponsor.id}
             >
               <span className="partner-number">
                 {String(index + 1).padStart(2, "0")}
@@ -67,9 +58,14 @@ function Partners() {
 
               <div className="partner-logo-wrapper">
                 <img
-                  src={sponsor.logo}
+                  src={sponsor.logo_url}
                   alt={`${sponsor.name} logo`}
                   className="partner-logo"
+                  style={{
+                    width: "100%",
+                    height: "100%",
+                    objectFit: "contain",
+                  }}
                   onError={(event) => {
                     event.currentTarget.style.display =
                       "none";
@@ -87,9 +83,21 @@ function Partners() {
                 </span>
               </div>
 
-              <span className="partner-arrow">
-                ↗
-              </span>
+              {sponsor.website_url ? (
+                <a
+                  className="partner-arrow"
+                  href={sponsor.website_url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`Visit ${sponsor.name} website`}
+                >
+                  ↗
+                </a>
+              ) : (
+                <span className="partner-arrow">
+                  ↗
+                </span>
+              )}
             </div>
           ))}
 
@@ -118,7 +126,7 @@ function Partners() {
             type="button"
             onClick={() => {
               window.location.href =
-                "mailto:synapse@example.com?subject=Synapse%202026%20Sponsorship";
+                "mailto:cep.synapse.2026@gmail.com?subject=Synapse%202026%20Sponsorship";
             }}
           >
             BECOME A PARTNER

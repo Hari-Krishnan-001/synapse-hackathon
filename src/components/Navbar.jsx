@@ -1,64 +1,122 @@
-import { useState } from "react";
+import { useState, useRef, useEffect } from "react";
+import {
+  Megaphone,
+  ShieldCheck,
+  ChevronLeft,
+  ChevronRight
+} from "lucide-react";
+import "../styles/navbar.css";
 
+// NAV ITEMS IN CORRECT ORDER
 const navItems = [
-  { label: "Home", href: "#home" },
-  { label: "About", href: "#about" },
-  { label: "Tracks", href: "#tracks" },
-  { label: "Schedule", href: "#schedule" },
-  { label: "Prizes", href: "#prizes" },
-  { label: "Mentors", href: "#mentors" },
-  { label: "Sponsors", href: "#sponsors" },
+  { label: "HOME", href: "#home" },
+  { label: "ABOUT", href: "#about" },
+  { label: "TRACKS", href: "#tracks" },
+  { label: "SCHEDULE", href: "#schedule" },
+  { label: "PRIZES", href: "#prizes" },
+  { label: "MENTORS", href: "#mentors" },
+  { label: "SPONSORS", href: "#sponsors" },
   { label: "FAQ", href: "#faq" },
-  { label: "Contact", href: "#contact" },
+  { label: "CONTACT", href: "#contact" },
 ];
 
-function Navbar({ onRegister }) {
+function Navbar({ onRegister, onAnnouncements }) {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [showLeftArrow, setShowLeftArrow] = useState(false);
+  const [showRightArrow, setShowRightArrow] = useState(true);
+  const scrollContainerRef = useRef(null);
 
   const handleNavClick = () => {
     setMenuOpen(false);
   };
 
-  /*
-   * OPEN EXISTING REGISTRATION MODAL
-   *
-   * Registration is handled by App.jsx
-   * through the onRegister prop.
-   */
   const handleRegister = () => {
     setMenuOpen(false);
-
     if (onRegister) {
       onRegister();
     }
   };
 
-  /*
-   * OPEN ADMIN LOGIN
-   */
   const handleAdminLogin = () => {
     setMenuOpen(false);
-
     window.location.hash = "admin";
   };
 
-  /*
-   * OPEN PUBLIC ANNOUNCEMENTS
-   */
   const handleAnnouncements = () => {
     setMenuOpen(false);
-
-    window.location.hash = "announcements";
+    if (onAnnouncements) {
+      onAnnouncements();
+    }
   };
+
+  const scrollLeft = () => {
+    if (scrollContainerRef.current) {
+      scrollContainerRef.current.scrollBy({
+        left: -180,
+        behavior: "smooth"
+      });
+    }
+  };
+
+  const scrollRight = () => {
+    if (scrollContainerRef.current) {
+      scrollContainerRef.current.scrollBy({
+        left: 180,
+        behavior: "smooth"
+      });
+    }
+  };
+
+  const checkScrollPosition = () => {
+    if (scrollContainerRef.current) {
+      const {
+        scrollLeft,
+        scrollWidth,
+        clientWidth
+      } = scrollContainerRef.current;
+
+      setShowLeftArrow(scrollLeft > 10);
+      setShowRightArrow(
+        scrollLeft < scrollWidth - clientWidth - 10
+      );
+    }
+  };
+
+  useEffect(() => {
+    const container = scrollContainerRef.current;
+
+    if (container) {
+      container.scrollLeft = 0;
+      container.addEventListener(
+        "scroll",
+        checkScrollPosition
+      );
+      checkScrollPosition();
+      window.addEventListener(
+        "resize",
+        checkScrollPosition
+      );
+
+      return () => {
+        container.removeEventListener(
+          "scroll",
+          checkScrollPosition
+        );
+        window.removeEventListener(
+          "resize",
+          checkScrollPosition
+        );
+      };
+    }
+  }, []);
 
   return (
     <header className="navbar">
       <div className="navbar-container">
 
         {/* =================================================
-            LOGO
+            LOGO + BRAND - SUPER COMPACT
         ================================================= */}
-
         <a
           href="#home"
           className="navbar-logo"
@@ -70,95 +128,117 @@ function Navbar({ onRegister }) {
             alt="Synapse Hackathon 2026"
           />
 
-          <div className="navbar-brand">
+          <span className="navbar-brand">
             <span className="navbar-brand-title">
               SYNAPSE
             </span>
-
             <span className="navbar-brand-subtitle">
               HACKATHON 2026
             </span>
-          </div>
+          </span>
         </a>
 
-
         {/* =================================================
-            DESKTOP NAVIGATION
+            SLIDER WRAPPER
         ================================================= */}
+        <div className="slider-wrapper">
 
-        <nav
-          className="navbar-links"
-          aria-label="Main navigation"
-        >
-
-          {navItems.map((item, index) => (
-            <a
-              key={item.label}
-              href={item.href}
-              className={`navbar-link ${
-                index === 0 ? "active" : ""
-              }`}
-              onClick={handleNavClick}
+          {/* LEFT ARROW */}
+          {showLeftArrow && (
+            <button
+              className="slider-arrow slider-arrow-left"
+              onClick={scrollLeft}
+              aria-label="Scroll left"
             >
-              {item.label}
-            </a>
-          ))}
+              <ChevronLeft size={16} />
+            </button>
+          )}
 
-
-          {/* ANNOUNCEMENTS */}
-
-          <button
-            type="button"
-            className="navbar-special-link navbar-announcements-link"
-            onClick={handleAnnouncements}
+          {/* SCROLLABLE NAV LINKS */}
+          <div
+            className="navbar-links"
+            ref={scrollContainerRef}
           >
-            Announcements
-          </button>
+            {/* MAIN NAV ITEMS */}
+            {navItems.map((item, index) => (
+              <a
+                key={item.label}
+                href={item.href}
+                className={`navbar-link ${
+                  index === 0 ? "active" : ""
+                }`}
+                onClick={handleNavClick}
+              >
+                {item.label}
+              </a>
+            ))}
 
+            {/* ANNOUNCEMENTS - SPECIAL LINK */}
+            <button
+              type="button"
+              className="navbar-special-link navbar-announcements-link"
+              onClick={handleAnnouncements}
+            >
+              <Megaphone
+                className="navbar-special-icon"
+                size={10}
+                strokeWidth={2.2}
+              />
+              <span>Announcements</span>
+            </button>
 
-          {/* ADMIN LOGIN */}
+            {/* ADMIN - SPECIAL LINK */}
+            <button
+              type="button"
+              className="navbar-special-link navbar-admin-link"
+              onClick={handleAdminLogin}
+            >
+              <ShieldCheck
+                className="navbar-special-icon"
+                size={10}
+                strokeWidth={2.2}
+              />
+              <span>Admin</span>
+            </button>
+          </div>
 
-          <button
-            type="button"
-            className="navbar-special-link navbar-admin-link"
-            onClick={handleAdminLogin}
-          >
-            Admin Login
-          </button>
-
-        </nav>
-
+          {/* RIGHT ARROW */}
+          {showRightArrow && (
+            <button
+              className="slider-arrow slider-arrow-right"
+              onClick={scrollRight}
+              aria-label="Scroll right"
+            >
+              <ChevronRight size={16} />
+            </button>
+          )}
+        </div>
 
         {/* =================================================
-            REGISTER NOW
-            Opens existing RegistrationModal
+            RIGHT SIDE: Register Button
         ================================================= */}
-
-        <button
-          type="button"
-          className="register-button"
-          onClick={handleRegister}
-        >
-          Register Now
-
-          <span aria-hidden="true">
-            →
-          </span>
-        </button>
-
+        <div className="navbar-right">
+          <button
+            type="button"
+            className="register-button"
+            onClick={handleRegister}
+          >
+            REGISTER
+            <span className="register-button-arrow">
+              →
+            </span>
+          </button>
+        </div>
 
         {/* =================================================
             MOBILE MENU BUTTON
         ================================================= */}
-
         <button
           type="button"
           className="menu-button"
           aria-label="Toggle navigation menu"
           aria-expanded={menuOpen}
-          onClick={() =>
-            setMenuOpen((previous) => !previous)
-          }
+          onClick={() => setMenuOpen((prev) => !prev)}
         >
           <span className="menu-icon">
             <span />
@@ -169,14 +249,11 @@ function Navbar({ onRegister }) {
 
       </div>
 
-
       {/* =================================================
           MOBILE NAVIGATION
       ================================================= */}
-
       {menuOpen && (
         <div className="mobile-navigation">
-
           {navItems.map((item) => (
             <a
               key={item.label}
@@ -187,38 +264,39 @@ function Navbar({ onRegister }) {
             </a>
           ))}
 
-
-          {/* MOBILE ANNOUNCEMENTS */}
-
           <button
             type="button"
             className="mobile-special-link mobile-announcements-link"
             onClick={handleAnnouncements}
           >
-            Announcements
+            <Megaphone
+              className="mobile-special-icon"
+              size={16}
+              strokeWidth={2.2}
+            />
+            <span>Announcements</span>
           </button>
-
-
-          {/* MOBILE ADMIN LOGIN */}
 
           <button
             type="button"
             className="mobile-special-link mobile-admin-link"
             onClick={handleAdminLogin}
           >
-            Admin Login
+            <ShieldCheck
+              className="mobile-special-icon"
+              size={16}
+              strokeWidth={2.2}
+            />
+            <span>Admin</span>
           </button>
-
-
-          {/* MOBILE REGISTER */}
 
           <button
             type="button"
+            className="mobile-register-button"
             onClick={handleRegister}
           >
-            Register Now →
+            REGISTER NOW →
           </button>
-
         </div>
       )}
     </header>
