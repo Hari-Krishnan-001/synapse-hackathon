@@ -45,7 +45,7 @@ function Hero({ onRegister }) {
               <span className="hero-interactive-letter">H</span><span className="hero-interactive-letter">A</span><span className="hero-interactive-letter">C</span><span className="hero-interactive-letter">K</span><span className="hero-interactive-letter">A</span><span className="hero-interactive-letter">T</span><span className="hero-interactive-letter">H</span><span className="hero-interactive-letter">O</span><span className="hero-interactive-letter">N</span>
             </span>
             <strong className="hero-event-year">
-              <span className="hero-interactive-letter">2</span><span className="hero-interactive-letter">0</span><span className="hero-interactive-letter">2</span><span className="hero-interactive-letter">6</span>
+              <span className="hero-interactive-letter">2</span><span className="hero-interactive-letter">0</span><span className="hero-interactive-letter">2</span><span className="hero-interactive-letter">7</span>
             </strong>
           </div>
 
