@@ -7,25 +7,25 @@ import {
 
 const timeline = [
   {
-    date: "JAN 24",
+    date: "DATE TBA",
     title: "REGISTRATION",
     description: "Check-in & team formation",
     icon: Users,
   },
   {
-    date: "JAN 24",
+    date: "DATE TBA",
     title: "HACKING BEGINS",
     description: "Build your solution",
     icon: Code2,
   },
   {
-    date: "JAN 25",
+    date: "DATE TBA",
     title: "HACK DAY",
     description: "Mentoring & development",
     icon: CalendarDays,
   },
   {
-    date: "JAN 26",
+    date: "DATE TBA",
     title: "DEMO DAY",
     description: "Present. Pitch. Win.",
     icon: Presentation,
