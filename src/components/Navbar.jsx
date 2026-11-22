@@ -41,16 +41,16 @@ function Navbar({ onAnnouncements }) {
         <a
           href={`#${ROUTES.home.hash}`}
           className="navbar-logo"
-          aria-label="Synapse Hackathon 2026 home"
+          aria-label="Synapse Hackathon 2027 home"
           onClick={(event) => {
             event.preventDefault();
             navigateTo(ROUTES.home);
           }}
         >
-          <img src="/images/logo.png" alt="Synapse Hackathon 2026" />
+          <img src="/images/logo.png" alt="Synapse Hackathon 2027" />
           <span className="navbar-brand">
             <span className="navbar-brand-title">SYNAPSE</span>
-            <span className="navbar-brand-subtitle">HACKATHON 2026</span>
+            <span className="navbar-brand-subtitle">HACKATHON 2027</span>
           </span>
         </a>
 
