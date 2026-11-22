@@ -30,21 +30,14 @@ function AdminLogin({ onLogin }) {
         throw new Error("Unable to sign in. Please try again.");
       }
 
-      // Check whether the logged-in user is an authorized coordinator
-      const { data: authorized, error: authorizationError } =
-        await supabase.rpc("is_authorized_coordinator");
+      // Verify that the signed-in account has an assigned staff role.
+      const { data: staffRole, error: authorizationError } =
+        await supabase.rpc("get_my_staff_role");
 
-      if (authorizationError) {
+      if (authorizationError || !["admin", "coordinator"].includes(staffRole)) {
         await supabase.auth.signOut();
         throw new Error(
-          "Unable to verify coordinator authorization."
-        );
-      }
-
-      if (!authorized) {
-        await supabase.auth.signOut();
-        throw new Error(
-          "You are not authorized to access the coordinator dashboard."
+          "This account is not authorized for the SYNAPSE dashboard."
         );
       }
 
@@ -72,9 +65,9 @@ function AdminLogin({ onLogin }) {
 
         <div className="admin-login-header">
           <span> SYNAPSE HACKATHON 2026 </span>
-          <h1>COORDINATOR LOGIN</h1>
+          <h1>STAFF LOGIN</h1>
           <p>
-            Authorized coordinators only.
+            Authorized SYNAPSE staff only.
           </p>
         </div>
 
@@ -88,7 +81,7 @@ function AdminLogin({ onLogin }) {
             <input
               id="admin-email"
               type="email"
-              placeholder="Enter coordinator email"
+              placeholder="Enter staff email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               required

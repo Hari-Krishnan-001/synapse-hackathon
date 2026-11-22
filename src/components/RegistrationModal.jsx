@@ -19,8 +19,7 @@ const WHATSAPP_GROUP_URL =
   "https://chat.whatsapp.com/F6seXvDO7b21g2Mt2gRQJi?s=cl&p=a&ilr=0";
 
 const UPI_ID = "917736053914@federal";
-const REGISTRATION_FEE_PER_PERSON = 110;
-const STORAGE_BUCKET = "registration-documents";
+const REGISTRATION_FEE_PER_PERSON = 250;
 const MAX_FILE_SIZE = 5 * 1024 * 1024;
 
 function RegistrationModal({ isOpen, onClose }) {
@@ -55,6 +54,7 @@ function RegistrationModal({ isOpen, onClose }) {
 
   const [loading, setLoading] = useState(false);
   const [success, setSuccess] = useState(false);
+  const [generatedTeamCode, setGeneratedTeamCode] = useState("");
   const [error, setError] = useState("");
   const [copied, setCopied] = useState(false);
 
@@ -254,6 +254,7 @@ function RegistrationModal({ isOpen, onClose }) {
 
     setError("");
     setSuccess(false);
+    setGeneratedTeamCode("");
     setCopied(false);
   };
 
@@ -264,45 +265,6 @@ function RegistrationModal({ isOpen, onClose }) {
 
     resetForm();
     onClose();
-  };
-
-  const uploadDocument = async (
-    file,
-    teamId,
-    folder,
-    fileLabel
-  ) => {
-    if (!file) {
-      throw new Error(
-        `${fileLabel} is required.`
-      );
-    }
-
-    const extension =
-      file.name.includes(".")
-        ? file.name.split(".").pop().toLowerCase()
-        : "bin";
-
-    const safeFileName = `${Date.now()}-${Math.random()
-      .toString(36)
-      .slice(2, 10)}.${extension}`;
-
-    const filePath = `${teamId}/${folder}/${safeFileName}`;
-
-    const { error: uploadError } =
-      await supabase.storage
-        .from(STORAGE_BUCKET)
-        .upload(filePath, file, {
-          cacheControl: "3600",
-          upsert: false,
-          contentType: file.type,
-        });
-
-    if (uploadError) {
-      throw uploadError;
-    }
-
-    return filePath;
   };
 
   const handleSubmit = async (event) => {
@@ -403,175 +365,59 @@ function RegistrationModal({ isOpen, onClose }) {
 
     setLoading(true);
 
-    let createdTeamId = null;
-
     try {
-      /*
-       * ---------------------------------------------------
-       * 1. CREATE TEAM
-       * ---------------------------------------------------
-       */
+      const formData = new FormData();
+      formData.append("payload", JSON.stringify({
+        teamName: teamName.trim(),
+        college: college.trim(),
+        leaderName: leader.name.trim(),
+        leaderEmail: leader.email.trim(),
+        leaderPhone: leader.phone.trim(),
+        transactionId: transactionId.trim(),
+        paymentAmount: totalAmount,
+        members: members.map(({ name, email, phone }) => ({
+          name: name.trim(),
+          email: email.trim(),
+          phone: phone.trim(),
+        })),
+      }));
+      formData.append("leaderId", leader.idCard);
+      members.forEach((member, index) => {
+        formData.append(`memberId${index}`, member.idCard);
+      });
+      formData.append("paymentScreenshot", paymentScreenshot);
 
-      const { data: team, error: teamError } =
-        await supabase
-          .from("teams")
-          .insert({
-            team_name: teamName.trim(),
-            leader_name: leader.name.trim(),
-            leader_email: leader.email.trim(),
-            leader_phone: leader.phone.trim(),
-            college: college.trim(),
-            transaction_id: transactionId.trim(),
-            payment_amount: totalAmount,
-          })
-          .select("id")
-          .single();
+      const { data, error: functionError } = await supabase.functions.invoke(
+        "submit-registration",
+        { body: formData }
+      );
 
-      if (teamError) {
-        throw teamError;
+      if (functionError) {
+        let message = functionError.message || "Registration failed.";
+        try {
+          const response = functionError.context;
+          if (response && typeof response.json === "function") {
+            const body = await response.json();
+            if (body?.error) message = body.error;
+          }
+        } catch {
+          // Keep the original function error.
+        }
+        throw new Error(message);
       }
 
-      createdTeamId = team.id;
-
-      /*
-       * ---------------------------------------------------
-       * 2. UPLOAD LEADER ID PROOF
-       * ---------------------------------------------------
-       */
-
-      const leaderIdPath =
-        await uploadDocument(
-          leader.idCard,
-          team.id,
-          "leader-id",
-          "Leader ID proof"
-        );
-
-      /*
-       * ---------------------------------------------------
-       * 3. UPLOAD MEMBER ID PROOFS
-       * ---------------------------------------------------
-       */
-
-      const memberIdPaths = [];
-
-      for (
-        let index = 0;
-        index < members.length;
-        index += 1
-      ) {
-        const member = members[index];
-
-        const memberIdPath =
-          await uploadDocument(
-            member.idCard,
-            team.id,
-            `member-${index + 2}-id`,
-            `Member ${index + 2} ID proof`
-          );
-
-        memberIdPaths.push(memberIdPath);
+      if (!data?.success || !data?.teamCode) {
+        throw new Error(data?.error || "The server did not confirm registration.");
       }
 
-      /*
-       * ---------------------------------------------------
-       * 4. UPLOAD PAYMENT SCREENSHOT
-       * ---------------------------------------------------
-       */
-
-      const paymentScreenshotPath =
-        await uploadDocument(
-          paymentScreenshot,
-          team.id,
-          "payment",
-          "Payment screenshot"
-        );
-
-      /*
-       * ---------------------------------------------------
-       * 5. SAVE TEAM DOCUMENT PATHS
-       * ---------------------------------------------------
-       */
-
-      const { error: teamUpdateError } =
-        await supabase
-          .from("teams")
-          .update({
-            leader_id_card_path: leaderIdPath,
-            payment_screenshot_path:
-              paymentScreenshotPath,
-            payment_amount: totalAmount,
-            transaction_id:
-              transactionId.trim(),
-          })
-          .eq("id", team.id);
-
-      if (teamUpdateError) {
-        throw teamUpdateError;
-      }
-
-      /*
-       * ---------------------------------------------------
-       * 6. CREATE PARTICIPANTS
-       * ---------------------------------------------------
-       */
-
-      const participants = [
-        {
-          team_id: team.id,
-          name: leader.name.trim(),
-          email: leader.email.trim(),
-          phone: leader.phone.trim(),
-          role: "leader",
-          id_card_path: leaderIdPath,
-        },
-
-        ...members.map(
-          (member, index) => ({
-            team_id: team.id,
-            name: member.name.trim(),
-            email: member.email.trim(),
-            phone: member.phone.trim(),
-            role: "member",
-            id_card_path:
-              memberIdPaths[index],
-          })
-        ),
-      ];
-
-      const { error: participantError } =
-        await supabase
-          .from("participants")
-          .insert(participants);
-
-      if (participantError) {
-        await supabase
-          .from("teams")
-          .delete()
-          .eq("id", team.id);
-
-        throw participantError;
-      }
-
-      /*
-       * ---------------------------------------------------
-       * 7. SUCCESS
-       * ---------------------------------------------------
-       */
-
+      setGeneratedTeamCode(data.teamCode);
       setSuccess(true);
+      window.dispatchEvent(new CustomEvent("registration-complete"));
     } catch (submissionError) {
       console.error(
         "Registration error:",
         submissionError
       );
-
-      if (createdTeamId) {
-        await supabase
-          .from("teams")
-          .delete()
-          .eq("id", createdTeamId);
-      }
 
       setError(
         submissionError?.message ||
@@ -628,6 +474,11 @@ function RegistrationModal({ isOpen, onClose }) {
             </div>
 
             <div className="registration-success-team">
+              <span>TEAM CODE</span>
+              <strong>{generatedTeamCode}</strong>
+            </div>
+
+            <div className="registration-success-team">
               <span>PARTICIPANTS</span>
               <strong>{totalParticipants}</strong>
             </div>
@@ -677,7 +528,7 @@ function RegistrationModal({ isOpen, onClose }) {
 
               <p>
                 Build your team and secure your place
-                at SYNAPSE 2026.
+                at SYNAPSE 2026. Registration fee: ₹250 per participant.
               </p>
             </div>
 

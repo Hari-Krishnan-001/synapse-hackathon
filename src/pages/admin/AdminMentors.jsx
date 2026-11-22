@@ -7,7 +7,6 @@ const EMPTY_FORM = {
   role: "",
   image_url: "",
   bio: "",
-  linkedin_url: "",
 };
 
 function AdminMentors() {
@@ -26,9 +25,9 @@ function AdminMentors() {
 
   const checkCoordinator = async () => {
     const { data: authorized, error: authError } =
-      await supabase.rpc("is_authorized_coordinator");
+      await supabase.rpc("get_my_staff_role");
 
-    if (authError || !authorized) {
+    if (authError || !["admin", "coordinator"].includes(authorized)) {
       throw new Error(
         "You are not authorized to manage mentors."
       );
@@ -44,10 +43,9 @@ function AdminMentors() {
 
       const { data, error: fetchError } = await supabase
         .from("mentors")
-        .select("id, name, role, image_url, bio, linkedin_url, created_at")
-        .order("created_at", {
-          ascending: false,
-        });
+        .select("id, name, role_title, photo_url, bio, display_order, is_published, created_at")
+        .order("display_order", { ascending: true })
+        .order("created_at", { ascending: false });
 
       if (fetchError) {
         throw fetchError;
@@ -108,10 +106,9 @@ function AdminMentors() {
 
       const mentorData = {
         name: form.name.trim(),
-        role: form.role.trim(),
-        image_url: form.image_url.trim() || null,
+        role_title: form.role.trim(),
+        photo_url: form.image_url.trim() || null,
         bio: form.bio.trim() || null,
-        linkedin_url: form.linkedin_url.trim() || null,
       };
 
       if (editingId) {
@@ -156,10 +153,9 @@ function AdminMentors() {
 
     setForm({
       name: mentor.name || "",
-      role: mentor.role || "",
-      image_url: mentor.image_url || "",
+      role: mentor.role_title || "",
+      image_url: mentor.photo_url || "",
       bio: mentor.bio || "",
-      linkedin_url: mentor.linkedin_url || "",
     });
 
     window.scrollTo({
@@ -313,21 +309,6 @@ function AdminMentors() {
                 type="url"
                 placeholder="https://example.com/mentor.jpg"
                 value={form.image_url}
-                onChange={handleChange}
-                disabled={saving}
-              />
-            </div>
-
-            <div className="admin-content-field">
-              <label htmlFor="mentor-linkedin">
-                LINKEDIN URL
-              </label>
-              <input
-                id="mentor-linkedin"
-                name="linkedin_url"
-                type="url"
-                placeholder="https://www.linkedin.com/in/mentor"
-                value={form.linkedin_url}
                 onChange={handleChange}
                 disabled={saving}
               />
