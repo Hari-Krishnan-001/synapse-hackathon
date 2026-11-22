@@ -99,6 +99,7 @@ function AdminContentManager() {
         logo_url: form.logo_url.trim() || null,
         website_url:
           form.website_url.trim() || null,
+        is_published: true,
       };
 
       if (editingId) {
