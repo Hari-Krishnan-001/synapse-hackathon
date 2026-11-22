@@ -1,6 +1,6 @@
-# SYNAPSE Hackathon 2026
+# SYNAPSE Hackathon 2027
 
-A React-based event website and coordinator dashboard for **SYNAPSE Hackathon 2026**. The project brings event information, registration, announcements, schedule, tracks, prizes, mentors, and partner content into one web experience.
+A React-based event website and coordinator dashboard for **SYNAPSE Hackathon 2027**. The project brings event information, registration, announcements, schedule, tracks, prizes, mentors, and partner content into one web experience.
 
 ## Features
 
