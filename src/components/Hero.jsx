@@ -22,8 +22,14 @@ function Hero({ onRegister }) {
             CODE. INNOVATE. IMPACT.
           </p>
 
-          <h1 className="hero-title">
-            SYN<span>A</span>PSE
+          <h1 className="hero-title" aria-label="SYNAPSE">
+            <span className="hero-title-letter" style={{ "--letter-index": 0 }}>S</span>
+            <span className="hero-title-letter" style={{ "--letter-index": 1 }}>Y</span>
+            <span className="hero-title-letter" style={{ "--letter-index": 2 }}>N</span>
+            <span className="hero-title-letter hero-title-accent" style={{ "--letter-index": 3 }}>A</span>
+            <span className="hero-title-letter" style={{ "--letter-index": 4 }}>P</span>
+            <span className="hero-title-letter" style={{ "--letter-index": 5 }}>S</span>
+            <span className="hero-title-letter" style={{ "--letter-index": 6 }}>E</span>
           </h1>
 
           <div className="hero-event-name">
