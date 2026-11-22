@@ -469,30 +469,31 @@ img {
 .hero-title-letter {
   display: inline-block;
   color: #ffffff;
+  transform: translateY(0) scale(1);
   transform-origin: 50% 80%;
   transition:
     transform 220ms cubic-bezier(.2,.8,.2,1),
     text-shadow 220ms ease;
 }
 
-.hero-title-accent {
+/* The A keeps its pink identity and uses a matching pink glow. */
+.hero-title > .hero-title-accent {
   color: #ff006e;
   text-shadow:
     0 0 15px rgba(255, 0, 110, 0.55),
     0 0 45px rgba(255, 0, 110, 0.2);
 }
 
-/* Only the letter directly under the pointer animates. */
-.hero-title-letter:hover {
+/* Hover affects only the individual letter under the pointer. */
+.hero-title > .hero-title-letter:not(.hero-title-accent):hover {
   transform: translateY(-9px) scale(1.055);
   text-shadow:
-    0 0 10px rgba(255, 255, 255, 0.9),
-    0 0 24px rgba(255, 255, 255, 0.65),
-    0 0 38px rgba(255, 255, 255, 0.3);
+    0 0 10px rgba(255, 255, 255, 0.95),
+    0 0 24px rgba(255, 255, 255, 0.7),
+    0 0 38px rgba(255, 255, 255, 0.35);
 }
 
-/* Keep the A pink and give it its own pink glow. */
-.hero-title-accent:hover {
+.hero-title > .hero-title-accent:hover {
   color: #ff006e;
   transform: translateY(-9px) scale(1.055);
   text-shadow:
