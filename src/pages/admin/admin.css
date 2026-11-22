@@ -4118,3 +4118,89 @@ input:focus-visible {
     margin-top: 2px;
   }
 }
+
+
+/* =========================================================
+   DESKTOP LOGIN — FINAL VIEWPORT COMPOSITION
+   ========================================================= */
+@media (min-width: 761px) {
+  .admin-login-modern {
+    height: 100vh;
+    height: 100svh;
+    min-height: 0;
+    padding: 64px 24px 10px;
+    gap: 8px;
+    overflow: hidden;
+    justify-content: center;
+  }
+
+  .admin-login-back {
+    top: 18px;
+    left: max(24px, calc((100% - 1080px) / 2));
+  }
+
+  .admin-login-shell {
+    width: min(100%, 1080px);
+    height: min(560px, calc(100svh - 142px));
+    min-height: 0;
+    flex: 0 1 auto;
+  }
+
+  .admin-login-showcase,
+  .admin-login-panel {
+    min-height: 0;
+  }
+
+  .admin-login-showcase {
+    padding: clamp(22px, 2.6vw, 34px);
+  }
+
+  .admin-login-showcase-copy {
+    padding: 14px 0;
+  }
+
+  .admin-login-showcase-copy h1 {
+    margin: 12px 0;
+    font-size: clamp(34px, 3.8vw, 50px);
+  }
+
+  .admin-login-panel {
+    padding: clamp(22px, 2.8vw, 38px);
+  }
+
+  .admin-login-panel-heading {
+    margin-bottom: 18px;
+  }
+
+  .admin-login-panel-icon {
+    width: 40px;
+    height: 40px;
+    margin-bottom: 14px;
+  }
+
+  .admin-login-panel-heading h2 {
+    font-size: clamp(30px, 3vw, 36px);
+  }
+
+  .admin-login-form-modern {
+    gap: 13px;
+  }
+
+  .admin-login-field > input,
+  .admin-login-password-wrap input {
+    height: 48px;
+  }
+
+  .admin-login-submit {
+    min-height: 49px;
+  }
+
+  .admin-login-panel-foot {
+    margin-top: 15px;
+  }
+
+  .admin-login-copyright {
+    margin: 0;
+    line-height: 1.2;
+  }
+}
