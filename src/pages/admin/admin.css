@@ -4368,3 +4368,269 @@ input:focus-visible {
   .syn-admin-quick-grid { grid-template-columns: 1fr; }
   .syn-admin-welcome { padding: 21px; }
 }
+
+
+/* =========================================================
+   STAFF PORTAL REDESIGN — CONSISTENT DESIGN TOKENS & LAYOUT
+   Additive overrides: preserve existing verification logic.
+   ========================================================= */
+:root {
+  --admin-bg: #07060b;
+  --admin-bg-soft: #0f0e15;
+  --admin-card: #0f0e15;
+  --admin-card-strong: #151420;
+  --admin-card-hover: #191724;
+  --admin-border: rgba(255,255,255,.08);
+  --admin-border-soft: rgba(255,255,255,.06);
+  --admin-border-pink: rgba(255,45,138,.4);
+  --admin-white: #f5f5f7;
+  --admin-text: #f5f5f7;
+  --admin-muted: #a1a1aa;
+  --admin-dim: #85818e;
+  --admin-pink: #ff2d8a;
+  --admin-pink-light: #ff4b9b;
+  --admin-orange: #ff8a1f;
+  --admin-green: #22c55e;
+  --admin-red: #ef4444;
+  --admin-yellow: #f59e0b;
+  --admin-radius: 12px;
+  --admin-shadow: 0 12px 34px rgba(0,0,0,.2);
+}
+.admin-dashboard,
+.admin-dashboard * { box-sizing: border-box; }
+.admin-dashboard {
+  min-height: 100vh;
+  background: #07060b;
+  color: #f5f5f7;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+.admin-dashboard-header {
+  min-height: 72px;
+  padding: 12px clamp(16px,3vw,36px);
+  border-bottom: 1px solid rgba(255,255,255,.08);
+  background: rgba(10,9,15,.94);
+  backdrop-filter: blur(16px);
+}
+.admin-brand strong { letter-spacing: .08em; }
+.admin-brand span { color: #a1a1aa; letter-spacing: .12em; }
+.admin-user span { color: #a1a1aa; letter-spacing: .1em; }
+.syn-admin-layout { min-height: calc(100vh - 72px); }
+.syn-admin-sidebar {
+  width: 252px;
+  flex: 0 0 252px;
+  padding: 22px 14px 16px;
+  border-right: 1px solid rgba(255,255,255,.08);
+  background: #0b0a11;
+}
+.syn-admin-sidebar-heading {
+  margin: 0 8px 18px;
+  color: #a1a1aa;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .12em;
+}
+.syn-admin-sidebar nav { gap: 5px; }
+.syn-admin-sidebar nav button {
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  color: #a1a1aa;
+  font-size: 13px;
+  font-weight: 550;
+  letter-spacing: 0;
+  transition: background .18s ease,border-color .18s ease,color .18s ease;
+}
+.syn-admin-sidebar nav button svg { width: 18px; height: 18px; }
+.syn-admin-sidebar nav button:hover {
+  border-color: rgba(255,45,138,.16);
+  background: rgba(255,45,138,.055);
+  color: #f5f5f7;
+}
+.syn-admin-sidebar nav button.active {
+  border-color: rgba(255,45,138,.17);
+  border-left: 3px solid #ff2d8a;
+  background: rgba(255,45,138,.09);
+  color: #fff;
+}
+.syn-admin-sidebar-footer {
+  border-top: 1px solid rgba(255,255,255,.08);
+  color: #a1a1aa;
+}
+.syn-admin-content-area { min-width: 0; flex: 1; }
+.admin-dashboard-main {
+  width: min(100%, 1500px);
+  margin: 0 auto;
+  padding: clamp(20px,3vw,38px);
+}
+.admin-page-heading {
+  align-items: flex-end;
+  margin-bottom: 26px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid rgba(255,255,255,.07);
+}
+.admin-page-heading > div > span {
+  color: #ff4b9b;
+  font-size: 11px;
+  font-weight: 750;
+  letter-spacing: .13em;
+}
+.admin-page-heading h1 {
+  margin: 8px 0 7px;
+  color: #f5f5f7;
+  font-size: clamp(28px,3vw,36px);
+  font-weight: 750;
+  letter-spacing: -.035em;
+  line-height: 1.12;
+}
+.admin-page-heading p {
+  max-width: 680px;
+  color: #a1a1aa;
+  font-size: 14px;
+  line-height: 1.6;
+}
+.syn-admin-overview { display: grid; gap: 20px; }
+.syn-admin-welcome {
+  padding: clamp(20px,3vw,30px);
+  border: 1px solid rgba(255,255,255,.08);
+  border-radius: 12px;
+  background: radial-gradient(ellipse at 90% 0%,rgba(255,45,138,.10),transparent 48%),#0f0e15;
+}
+.syn-admin-welcome > span {
+  color: #ff4b9b;
+  font-size: 11px;
+  font-weight: 750;
+  letter-spacing: .13em;
+}
+.syn-admin-welcome h2 {
+  margin: 10px 0 6px;
+  color: #f5f5f7;
+  font-size: clamp(22px,2.4vw,30px);
+  letter-spacing: -.025em;
+}
+.syn-admin-welcome p { color: #a1a1aa; font-size: 14px; }
+.syn-admin-quick-grid {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 12px;
+}
+.syn-admin-quick-grid > button {
+  min-width: 0;
+  min-height: 104px;
+  padding: 18px;
+  border: 1px solid rgba(255,255,255,.08);
+  border-radius: 12px;
+  background: #0f0e15;
+  color: #f5f5f7;
+  text-align: left;
+  transition: border-color .18s ease,background .18s ease,transform .18s ease;
+}
+.syn-admin-quick-grid > button:hover {
+  transform: translateY(-2px);
+  border-color: rgba(255,45,138,.4);
+  background: #151420;
+}
+.syn-admin-quick-grid > button > svg { color: #ff4b9b; }
+.syn-admin-quick-grid > button strong { color: #f5f5f7; font-size: 15px; }
+.syn-admin-quick-grid > button small { color: #a1a1aa; font-size: 12px; line-height: 1.5; }
+.admin-search-card,.admin-team-section,.admin-content-card,.announcement-manager {
+  border-radius: 12px;
+  border-color: rgba(255,255,255,.08);
+  box-shadow: none;
+}
+.admin-search-input input,
+.admin-login-field input,
+.admin-content-field input,
+.admin-content-field textarea,
+.announcement-field input,
+.announcement-field textarea {
+  border-radius: 10px;
+  border-color: rgba(255,255,255,.12);
+  color: #f5f5f7;
+}
+.admin-search-input input:focus,
+.admin-login-field input:focus,
+.admin-content-field input:focus,
+.admin-content-field textarea:focus,
+.announcement-field input:focus,
+.announcement-field textarea:focus {
+  border-color: rgba(255,45,138,.65);
+  box-shadow: 0 0 0 2px rgba(255,45,138,.2);
+}
+.admin-login-back { top: 20px; left: clamp(16px,4vw,48px); }
+.admin-login-shell { border-radius: 16px; }
+.admin-login-panel,.admin-login-showcase { min-width: 0; }
+.admin-login-field label,
+.admin-content-field label,
+.announcement-field label { color: #a1a1aa; }
+.admin-content-manager { width: 100%; min-width: 0; }
+.admin-content-grid { grid-template-columns: minmax(0,.9fr) minmax(0,1.1fr); }
+.admin-content-card { min-width: 0; padding: 22px; }
+.admin-content-heading h2,
+.admin-content-card-heading h3,
+.announcement-manager-heading h2,
+.announcement-history-heading h3 {
+  color: #f5f5f7;
+  letter-spacing: -.015em;
+}
+.admin-content-heading p,
+.admin-content-card p,
+.announcement-manager-heading p { color: #a1a1aa; }
+.admin-content-empty {
+  gap: 8px;
+  color: #a1a1aa;
+  letter-spacing: 0;
+  line-height: 1.55;
+}
+.admin-content-primary-button,
+.admin-content-primary-small,
+.admin-search-button,
+.admin-approve-button,
+.admin-login-submit,
+.announcement-publish-button {
+  border-radius: 9px;
+  background: linear-gradient(90deg,#ff2d8a,#ff8a1f);
+  color: #fff;
+}
+.admin-content-secondary-button,
+.admin-content-danger-button,
+.announcement-cancel-button {
+  border-radius: 9px;
+}
+.admin-content-danger-button { border-color: rgba(239,68,68,.35); color: #fca5a5; }
+.admin-mentor-item,.admin-sponsor-item { border-radius: 10px; }
+.admin-message,.admin-content-message,.announcement-feedback { border-radius: 10px; }
+.admin-dashboard button:focus-visible,
+.admin-dashboard a:focus-visible,
+.admin-login-page button:focus-visible,
+.admin-login-page a:focus-visible,
+.admin-login-page input:focus-visible {
+  outline: 2px solid rgba(255,45,138,.9);
+  outline-offset: 3px;
+}
+.admin-dashboard button:disabled { cursor: not-allowed; opacity: .58; }
+@media (max-width: 900px) {
+  .syn-admin-sidebar { width: 250px; flex-basis: 250px; }
+  .admin-content-grid,.admin-mentors-manager .admin-content-grid { grid-template-columns: minmax(0,1fr); }
+}
+@media (max-width: 700px) {
+  .admin-dashboard-header { min-height: 64px; }
+  .admin-dashboard-main { padding: 18px 14px 28px; }
+  .syn-admin-quick-grid { grid-template-columns: 1fr; }
+  .admin-page-heading { align-items: flex-start; }
+  .admin-content-card { padding: 16px; }
+  .admin-login-page { min-height: 100svh; padding: 76px 14px 24px; }
+  .admin-login-shell { grid-template-columns: 1fr; }
+  .admin-login-showcase { min-height: 220px; }
+  .admin-login-showcase-copy { padding: 24px; }
+  .admin-login-showcase-copy h1 { font-size: clamp(34px,10vw,52px); }
+  .admin-login-panel { padding: 28px 22px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .admin-dashboard *, .admin-login-page * {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
