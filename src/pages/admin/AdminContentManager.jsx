@@ -84,11 +84,9 @@ function AdminContentManager() {
       const {
         data: authorized,
         error: authError,
-      } = await supabase.rpc(
-        "is_authorized_coordinator"
-      );
+      } = await supabase.rpc("get_my_staff_role");
 
-      if (authError || !authorized) {
+      if (authError || !["admin", "coordinator"].includes(authorized)) {
         throw new Error(
           "You are not authorized to manage sponsors."
         );
