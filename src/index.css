@@ -367,7 +367,7 @@ img {
   background-image: url("/images/hero-bg.png");
 
   background-size: cover;
-  background-position: center center;
+  background-position: center calc(50% + 24px);
   background-repeat: no-repeat;
 
   transform: scale(1.01);
@@ -1791,7 +1791,7 @@ img {
   }
 
   .hero-background {
-    background-position: 65% center;
+    background-position: 65% calc(50% + 24px);
   }
 
   .hero-overlay {
@@ -1836,7 +1836,7 @@ img {
   }
 
   .hero-background {
-    background-position: 68% center;
+    background-position: 68% calc(50% + 24px);
   }
 
   .hero-overlay {
@@ -2056,7 +2056,7 @@ img {
   }
 
   .hero-background {
-    background-position: 70% center;
+    background-position: 70% calc(50% + 24px);
   }
 
   .hero-container {
