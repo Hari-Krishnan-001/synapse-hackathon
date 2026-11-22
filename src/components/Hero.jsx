@@ -18,8 +18,16 @@ function Hero({ onRegister }) {
       <div className="hero-container">
         <div className="hero-content">
 
-          <p className="hero-eyebrow">
-            CODE. INNOVATE. IMPACT.
+          <p className="hero-eyebrow" aria-label="CODE. INNOVATE. IMPACT.">
+            <span className="hero-interactive-word">
+              <span className="hero-interactive-letter">C</span><span className="hero-interactive-letter">O</span><span className="hero-interactive-letter">D</span><span className="hero-interactive-letter">E</span><span className="hero-interactive-letter">.</span>
+            </span>{" "}
+            <span className="hero-interactive-word">
+              <span className="hero-interactive-letter">I</span><span className="hero-interactive-letter">N</span><span className="hero-interactive-letter">N</span><span className="hero-interactive-letter">O</span><span className="hero-interactive-letter">V</span><span className="hero-interactive-letter">A</span><span className="hero-interactive-letter">T</span><span className="hero-interactive-letter">E</span><span className="hero-interactive-letter">.</span>
+            </span>{" "}
+            <span className="hero-interactive-word">
+              <span className="hero-interactive-letter">I</span><span className="hero-interactive-letter">M</span><span className="hero-interactive-letter">P</span><span className="hero-interactive-letter">A</span><span className="hero-interactive-letter">C</span><span className="hero-interactive-letter">T</span><span className="hero-interactive-letter">.</span>
+            </span>
           </p>
 
           <h1 className="hero-title" aria-label="SYNAPSE">
@@ -32,9 +40,13 @@ function Hero({ onRegister }) {
             <span className="hero-title-letter" style={{ "--letter-index": 6 }}>E</span>
           </h1>
 
-          <div className="hero-event-name">
-            <span>HACKATHON</span>
-            <strong>2026</strong>
+          <div className="hero-event-name" aria-label="HACKATHON 2026">
+            <span className="hero-event-word">
+              <span className="hero-interactive-letter">H</span><span className="hero-interactive-letter">A</span><span className="hero-interactive-letter">C</span><span className="hero-interactive-letter">K</span><span className="hero-interactive-letter">A</span><span className="hero-interactive-letter">T</span><span className="hero-interactive-letter">H</span><span className="hero-interactive-letter">O</span><span className="hero-interactive-letter">N</span>
+            </span>
+            <strong className="hero-event-year">
+              <span className="hero-interactive-letter">2</span><span className="hero-interactive-letter">0</span><span className="hero-interactive-letter">2</span><span className="hero-interactive-letter">6</span>
+            </strong>
           </div>
 
           <p className="hero-description">
