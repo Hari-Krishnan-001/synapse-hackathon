@@ -10,6 +10,7 @@ const RATE_PER_PARTICIPANT = 250;
 
 function AdminDashboard({ user, onLogout }) {
   const [teamCode, setTeamCode] = useState("");
+  const [staffRole, setStaffRole] = useState(null);
   const [team, setTeam] = useState(null);
   const [members, setMembers] = useState([]);
 
@@ -26,6 +27,16 @@ function AdminDashboard({ user, onLogout }) {
   // Document preview modal
   const [previewDocument, setPreviewDocument] =
     useState(null);
+
+  useEffect(() => {
+    let active = true;
+    const loadStaffRole = async () => {
+      const { data, error } = await supabase.rpc("get_my_staff_role");
+      if (!error && active) setStaffRole(data || null);
+    };
+    loadStaffRole();
+    return () => { active = false; };
+  }, [user?.id]);
 
   /*
    * =========================================================
@@ -416,11 +427,13 @@ function AdminDashboard({ user, onLogout }) {
         </div>
 
 
-        <AdminAnnouncements user={user} />
-
-        <AdminContentManager />
-
-        <AdminMentors />
+        {staffRole === "admin" && (
+          <>
+            <AdminAnnouncements user={user} />
+            <AdminContentManager />
+            <AdminMentors />
+          </>
+        )}
 
 
         {/* =================================================
