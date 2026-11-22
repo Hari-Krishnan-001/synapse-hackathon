@@ -1836,7 +1836,7 @@ img {
   }
 
   .hero-background {
-    background-position: 68% calc(50% + 40px);
+    background-position: 68% center;
   }
 
   .hero-overlay {
@@ -2056,7 +2056,7 @@ img {
   }
 
   .hero-background {
-    background-position: 70% calc(50% + 40px);
+    background-position: 70% center;
   }
 
   .hero-container {
