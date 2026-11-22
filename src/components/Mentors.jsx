@@ -42,8 +42,8 @@ function Mentors() {
     const loadMentors = async () => {
       const { data, error } = await supabase
         .from("mentors")
-        .select("id, name, role, image_url, bio, linkedin_url")
-        .order("created_at", {
+        .select("id, name, role_title, photo_url, bio")
+        .order("display_order", {
           ascending: true,
         });
 
@@ -53,7 +53,7 @@ function Mentors() {
       }
 
       if (active && data?.length) {
-        setMentors(data);
+        setMentors(data.map((mentor) => ({ ...mentor, role: mentor.role_title, image_url: mentor.photo_url, linkedin_url: null })));
       }
     };
 
