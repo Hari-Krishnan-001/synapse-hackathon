@@ -96,10 +96,7 @@ function AdminDashboard({ user, onLogout }) {
      * payment_screenshot_path is the primary field.
      * payment_screenshot remains a fallback.
      */
-    const paymentScreenshotPath =
-      teamData.payment_screenshot_path ||
-      teamData.payment_screenshot ||
-      null;
+    const paymentScreenshotPath = teamData.payment_screenshot_path || null;
 
     const paymentScreenshotUrl =
       await getSignedUrl(paymentScreenshotPath);
@@ -745,7 +742,7 @@ function AdminDashboard({ user, onLogout }) {
 
                       <div
                         className="admin-member-card"
-                        key={member.id}
+                        key={member.email || index}
                       >
 
                         <div className="admin-member-number">
@@ -958,7 +955,7 @@ function AdminDashboard({ user, onLogout }) {
                       </span>
 
                       <strong>
-                        ₹{team.payment_amount}
+                        ₹{expectedAmount}
                       </strong>
 
                     </div>
