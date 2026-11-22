@@ -17,11 +17,9 @@ function AdminAnnouncements({ user }) {
   const [deleteTarget, setDeleteTarget] = useState(null);
 
   const checkAuthorization = async () => {
-    const { data: authorized, error: authError } = await supabase.rpc(
-      "is_authorized_coordinator"
-    );
+    const { data: authorized, error: authError } = await supabase.rpc("get_my_staff_role");
 
-    if (authError || !authorized) {
+    if (authError || !["admin", "coordinator"].includes(authorized)) {
       throw new Error("You are not authorized to manage announcements.");
     }
   };
@@ -89,6 +87,7 @@ function AdminAnnouncements({ user }) {
             title: trimmedTitle,
             content: trimmedContent,
             is_published: true,
+            published_at: new Date().toISOString(),
           })
           .eq("id", editingId);
 
@@ -103,6 +102,7 @@ function AdminAnnouncements({ user }) {
             content: trimmedContent,
             created_by: user.id,
             is_published: true,
+            published_at: new Date().toISOString(),
           });
 
         if (insertError) throw insertError;
