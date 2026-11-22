@@ -119,107 +119,27 @@ function AdminDashboard({ user, onLogout }) {
 
   const searchTeam = async (e) => {
     e?.preventDefault();
-
     const code = teamCode.trim().toUpperCase();
-
-    if (!code) {
-      setError("Please enter a Team Code.");
-      return;
-    }
-
-    setLoading(true);
-    setError("");
-    setSuccess("");
-    setTeam(null);
-    setMembers([]);
-    setPreviewDocument(null);
-
+    if (!code) { setError("Please enter a Team Code."); return; }
+    setLoading(true); setError(""); setSuccess(""); setTeam(null); setMembers([]); setPreviewDocument(null);
     try {
-      /*
-       * Authorization check
-       */
-      const {
-        data: authorized,
-        error: authError,
-      } = await supabase.rpc(
-        "is_authorized_coordinator"
-      );
-
-      if (authError || !["admin", "coordinator"].includes(authorized)) {
-        throw new Error(
-          "You are not authorized to access coordinator data."
-        );
+      const { data: staffRole, error: authError } = await supabase.rpc("get_my_staff_role");
+      if (authError || !["admin", "coordinator"].includes(staffRole)) {
+        throw new Error("You are not authorized to access registration data.");
       }
+      const { data: teamData, error: teamError } = await supabase
+        .from("registrations").select("*").eq("team_code", code).maybeSingle();
+      if (teamError) throw teamError;
+      if (!teamData) throw new Error(`No team found with Team Code "${code}".`);
 
-      /*
-       * Find team
-       */
-      const {
-        data: teamData,
-        error: teamError,
-      } = await supabase
-        .from("registrations")
-        .select("*")
-        .eq("team_code", code)
-        .maybeSingle();
-
-      if (teamError) {
-        throw teamError;
-      }
-
-      if (!teamData) {
-        throw new Error(
-          `No team found with Team Code "${code}".`
-        );
-      }
-
-      /*
-       * Get team members
-       */
-      const {
-        data: participantData,
-        error: participantError,
-      } = await supabase
-        .from("registrations")
-        .select("members")
-        .eq("id", teamData.id)
-        .single();
-
-      if (participantError) {
-        throw participantError;
-      }
-
-      /*
-       * Generate signed document URLs
-       */
-      const {
-        leaderIdCardUrl,
-        paymentScreenshotUrl,
-        updatedMembers,
-      } = await loadDocumentUrls(
-        teamData,
-        teamData,
-        teamData.members || []
-      );
-
-      /*
-       * Combine database data + signed URLs
-       */
-      const completeTeam = {
-        ...teamData,
-        leaderIdCardUrl,
-        paymentScreenshotUrl,
-      };
-
-      setTeam(completeTeam);
+      const participantData = Array.isArray(teamData.members) ? teamData.members : [];
+      const { leaderIdCardUrl, paymentScreenshotUrl, updatedMembers } =
+        await loadDocumentUrls(teamData, participantData);
+      setTeam({ ...teamData, leaderIdCardUrl, paymentScreenshotUrl });
       setMembers(updatedMembers);
     } catch (err) {
       console.error(err);
-
-      setError(
-        err.message ||
-          "Unable to search for the team."
-      );
+      setError(err.message || "Unable to search for the team.");
     } finally {
       setLoading(false);
     }
@@ -232,89 +152,24 @@ function AdminDashboard({ user, onLogout }) {
    */
 
   const validateTeamForApproval = () => {
-    if (!team || !user) {
-      return false;
-    }
-
+    if (!team || !user) return false;
     const participantCount = members.length + 1;
-
-    const expectedAmount =
-      participantCount *
-      RATE_PER_PARTICIPANT;
-
-    /*
-     * Team must contain 3 or 4 members.
-     */
-    if (
-      participantCount < 3 ||
-      participantCount > 4
-    ) {
-      setError(
-        "A team must have 3 or 4 participants before approval."
-      );
-
+    if (participantCount < 3 || participantCount > 4) {
+      setError("A team must have 3 or 4 participants before approval.");
       return false;
     }
-
-    /*
-     * Leader ID proof.
-     */
-    if (!team.leaderIdCardUrl) {
-      setError(
-        "Leader ID proof has not been uploaded. Verify it before approval."
-      );
-
+    if (!team.leaderIdCardUrl || members.some((member) => !member.idCardUrl)) {
+      setError("One or more participant ID proofs are unavailable. Verify the documents before approval.");
       return false;
     }
-
-    /*
-     * Member ID proofs.
-     */
-    const missingMemberId = members.find(
-      (member) => !member.id_card_path
-    );
-
-    if (missingMemberId) {
-      setError(
-        `ID proof is missing for ${
-          missingMemberId.name ||
-          "a team member"
-        }.`
-      );
-
-      return false;
-    }
-
-    /*
-     * Transaction ID.
-     */
     if (!team.payment_transaction_id) {
-      setError(
-        "Payment Transaction ID has not been submitted."
-      );
-
+      setError("Payment Transaction ID has not been submitted.");
       return false;
     }
-
-    /*
-     * Payment screenshot.
-     */
-    const paymentScreenshotPath =
-      team.payment_screenshot_path ||
-      team.payment_screenshot ||
-      null;
-
-    if (!paymentScreenshotPath) {
-      setError(
-        "Payment screenshot has not been uploaded."
-      );
-
+    if (!team.payment_screenshot_path || !team.paymentScreenshotUrl) {
+      setError("Payment screenshot has not been uploaded or cannot be opened.");
       return false;
     }
-
-    /*
-     * Payment amount.
-     */
     return true;
   };
 
@@ -428,112 +283,23 @@ function AdminDashboard({ user, onLogout }) {
 
   const confirmApproval = async () => {
     if (!team || !user || approving) return;
-
-    setApproving(true);
-    setError("");
-    setSuccess("");
-
+    setApproving(true); setError(""); setSuccess("");
     try {
-      /*
-       * Verify coordinator authorization again.
-       */
-      const {
-        data: staffRole,
-        error: authError,
-      } = await supabase.rpc("get_my_staff_role");
-
+      const { data: staffRole, error: authError } = await supabase.rpc("get_my_staff_role");
       if (authError || !["admin", "coordinator"].includes(staffRole)) {
-        throw new Error(
-          "You are not authorized to approve teams."
-        );
+        throw new Error("You are not authorized to approve teams.");
       }
-
-      /*
-       * Check if team is already approved.
-       */
-      const {
-        data: existingApproval,
-        error: existingError,
-      } = await supabase
-        .from("approved_teams")
-        .select(
-          "id, team_code, approved_at"
-        )
-        .eq("team_id", team.id)
-        .maybeSingle();
-
-      if (existingError) {
-        throw existingError;
-      }
-
-      if (existingApproval) {
-        setTeam((previous) => ({
-          ...previous,
-          status: "approved",
-        }));
-
-        setShowApprovalModal(false);
-
-        setSuccess(
-          "This team has already been approved."
-        );
-
-        return;
-      }
-
-      /*
-       * Create approved_teams record.
-       */
-      const {
-        error: approvalError,
-      } = await supabase
-        .from("approved_teams")
-        .insert({
-          team_id: team.id,
-          team_code: team.team_code,
-          approved_by: user.id,
-        });
-
-      if (approvalError) {
-        throw approvalError;
-      }
-
-      /*
-       * Update team status.
-       */
-      const {
-        error: statusError,
-      } = await supabase
-        .from("teams")
-        .update({
-          status: "approved",
-        })
-        .eq("id", team.id);
-
-      if (statusError) {
-        throw statusError;
-      }
-
-      /*
-       * Update UI.
-       */
-      setTeam((previous) => ({
-        ...previous,
-        status: "approved",
-      }));
-
-      setShowApprovalModal(false);
-
-      setSuccess(
-        `${team.team_name} has been approved successfully.`
+      const { error: approvalError } = await supabase.rpc(
+        "approve_synapse_team",
+        { p_team_code: team.team_code }
       );
+      if (approvalError) throw approvalError;
+      setTeam((previous) => ({ ...previous, status: "approved" }));
+      setShowApprovalModal(false);
+      setSuccess(`${team.team_name} has been approved successfully.`);
     } catch (err) {
       console.error(err);
-
-      setError(
-        err.message ||
-          "Unable to approve the team."
-      );
+      setError(err.message || "Unable to approve the team.");
     } finally {
       setApproving(false);
     }
@@ -559,21 +325,11 @@ function AdminDashboard({ user, onLogout }) {
    * =========================================================
    */
 
-  const participantCount = members.length;
+  const participantCount = team ? members.length + 1 : 0;
 
-  const expectedAmount =
-    participantCount *
-    RATE_PER_PARTICIPANT;
+  const expectedAmount = participantCount * RATE_PER_PARTICIPANT;
 
-  const paymentAmountEntered = Number(
-    expectedAmount
-  );
-
-  const paymentMatches =
-    paymentAmountEntered > 0
-      ? paymentAmountEntered ===
-        expectedAmount
-      : null;
+  const paymentMatches = null;
 
   /*
    * =========================================================
@@ -1192,7 +948,7 @@ function AdminDashboard({ user, onLogout }) {
 
                 {expectedAmount !==
                   undefined &&
-                  team.payment_amount !==
+                  expectedAmount !==
                   null && (
 
                     <div>
@@ -1464,7 +1220,7 @@ function AdminDashboard({ user, onLogout }) {
                   </span>
 
                   <strong>
-                    ✓ {team.transaction_id}
+                    ✓ {team.payment_transaction_id}
                   </strong>
 
                 </div>
