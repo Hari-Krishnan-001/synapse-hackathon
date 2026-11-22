@@ -471,10 +471,8 @@ img {
   color: #ffffff;
   transform-origin: 50% 80%;
   transition:
-    transform 260ms cubic-bezier(.2,.8,.2,1),
-    color 260ms ease,
-    text-shadow 260ms ease;
-  transition-delay: calc(var(--letter-index) * 24ms);
+    transform 220ms cubic-bezier(.2,.8,.2,1),
+    text-shadow 220ms ease;
 }
 
 .hero-title-accent {
@@ -484,17 +482,23 @@ img {
     0 0 45px rgba(255, 0, 110, 0.2);
 }
 
-.hero-title:hover .hero-title-letter {
-  color: #ffffff;
+/* Only the letter directly under the pointer animates. */
+.hero-title-letter:hover {
   transform: translateY(-9px) scale(1.055);
   text-shadow:
-    0 0 12px rgba(255, 255, 255, 0.75),
-    0 0 28px rgba(255, 45, 139, 0.55),
-    0 0 48px rgba(255, 126, 35, 0.28);
+    0 0 10px rgba(255, 255, 255, 0.9),
+    0 0 24px rgba(255, 255, 255, 0.65),
+    0 0 38px rgba(255, 255, 255, 0.3);
 }
 
-.hero-title:hover .hero-title-accent {
-  color: #ffffff;
+/* Keep the A pink and give it its own pink glow. */
+.hero-title-accent:hover {
+  color: #ff006e;
+  transform: translateY(-9px) scale(1.055);
+  text-shadow:
+    0 0 12px rgba(255, 0, 110, 0.95),
+    0 0 28px rgba(255, 0, 110, 0.7),
+    0 0 42px rgba(255, 0, 110, 0.4);
 }
 
 .hero-event-name {
