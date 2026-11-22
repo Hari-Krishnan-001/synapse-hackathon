@@ -978,11 +978,7 @@ function AdminDashboard({ user, onLogout }) {
                         : ""
                     }
                   >
-                    {paymentMatches === true
-                      ? "AMOUNT MATCHES"
-                      : paymentMatches === false
-                      ? `AMOUNT MISMATCH — EXPECTED ₹${expectedAmount}`
-                      : "VERIFY PAYMENT"}
+                    "MANUAL PAYMENT VERIFICATION REQUIRED"
                   </strong>
 
                 </div>
@@ -1225,11 +1221,11 @@ function AdminDashboard({ user, onLogout }) {
                 <div className="admin-modal-summary-row">
 
                   <span>
-                    PAYMENT AMOUNT
+                    AMOUNT TO VERIFY
                   </span>
 
                   <strong>
-                    ✓ ₹{team.payment_amount}
+                    ₹{expectedAmount} (check screenshot)
                   </strong>
 
                 </div>
