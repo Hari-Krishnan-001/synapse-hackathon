@@ -6,6 +6,9 @@ export const ROUTES = {
   prizes: { hash: "p2r6", section: "prizes" },
   mentors: { hash: "m7n4", section: "mentors" },
   sponsors: { hash: "s5p8", section: "sponsors" },
+  faq: { hash: "f4q2", section: "faq" },
+  contact: { hash: "c6t9", section: "contact" },
+  register: { hash: "r3g8", section: "register" },
   admin: { hash: "ad7m2" },
 };
 
