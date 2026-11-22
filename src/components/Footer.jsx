@@ -6,6 +6,7 @@ import {
 } from "lucide-react";
 
 import "../styles/contact.css";
+import { ROUTES } from "../lib/routes";
 
 function Footer() {
   const whatsappGroup =
@@ -48,22 +49,22 @@ function Footer() {
           <div className="footer-column">
             <h4>QUICK LINKS</h4>
 
-            <a href="#home">
+            <a href={`#${ROUTES.home.hash}`}>
               HOME
               <span>↗</span>
             </a>
 
-            <a href="#tracks">
+            <a href={`#${ROUTES.tracks.hash}`}>
               TRACKS
               <span>↗</span>
             </a>
 
-            <a href="#mentors">
+            <a href={`#${ROUTES.mentors.hash}`}>
               MENTORS
               <span>↗</span>
             </a>
 
-            <a href="#register">
+            <a href={`#${ROUTES.register.hash}`}>
               REGISTER
               <span>↗</span>
             </a>
