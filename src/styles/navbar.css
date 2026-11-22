@@ -119,9 +119,24 @@
   transform: translateY(-2px);
 }
 
-.navbar-link:hover::after,
-.navbar-icon-link:hover::after {
+.navbar-link:hover::after {
   transform: scaleX(1);
+}
+
+/* Icon actions use the brand gradient glow, not the text underline. */
+.navbar-icon-link::after {
+  display: none;
+}
+
+.navbar-icon-link:hover {
+  color: #ff3d91;
+}
+
+.navbar-icon-link:hover svg {
+  color: #ff3d91;
+  filter:
+    drop-shadow(0 0 3px rgba(255, 35, 130, .95))
+    drop-shadow(0 0 8px rgba(255, 126, 35, .7));
 }
 
 .navbar-actions {
