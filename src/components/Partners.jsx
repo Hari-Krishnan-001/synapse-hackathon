@@ -9,7 +9,7 @@ function Partners() {
       const { data, error } = await supabase
         .from("sponsors")
         .select("id, name, logo_url, website_url")
-        .order("created_at", { ascending: true });
+        .order("display_order", { ascending: true });
 
       if (error) {
         console.error("Error loading sponsors:", error);
