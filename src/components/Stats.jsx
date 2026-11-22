@@ -37,34 +37,16 @@ function Stats() {
   const [teamsCount, setTeamsCount] = useState(null);
 
   const fetchCounts = async () => {
-    const [
-      { count: teamsCountResult, error: teamsError },
-      { count: participantsCountResult, error: participantsError },
-    ] = await Promise.all([
-      supabase
-        .from("teams")
-        .select("id", { count: "exact", head: true }),
+    const { data, error } = await supabase.rpc("get_synapse_public_stats");
 
-      supabase
-        .from("participants")
-        .select("id", { count: "exact", head: true }),
-    ]);
-
-    if (teamsError) {
-      console.error("Failed to fetch team count:", teamsError);
+    if (error) {
+      console.error("Failed to fetch public registration stats:", error);
       return;
     }
 
-    if (participantsError) {
-      console.error(
-        "Failed to fetch participant count:",
-        participantsError
-      );
-      return;
-    }
-
-    setTeamsCount(teamsCountResult ?? 0);
-    setParticipantsCount(participantsCountResult ?? 0);
+    const statsRow = Array.isArray(data) ? data[0] : data;
+    setTeamsCount(Number(statsRow?.teams_count ?? 0));
+    setParticipantsCount(Number(statsRow?.participants_count ?? 0));
   };
 
   useEffect(() => {
