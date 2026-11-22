@@ -11,7 +11,7 @@ const RATE_PER_PARTICIPANT = 250;
 
 function AdminDashboard({ user, onLogout }) {
   const [teamCode, setTeamCode] = useState("");
-  const [activeSection, setActiveSection] = useState("overview");
+  const [activeSection, setActiveSection] = useState("team-verification");
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
   const [staffRole, setStaffRole] = useState(null);
   const [team, setTeam] = useState(null);
@@ -42,7 +42,7 @@ function AdminDashboard({ user, onLogout }) {
   }, [user?.id]);
 
   useEffect(() => {
-    if (staffRole && staffRole !== "admin") setActiveSection("team-verification");
+    if (staffRole) setActiveSection(staffRole === "admin" ? "overview" : "team-verification");
   }, [staffRole]);
 
   const navigateTo = (section) => {
