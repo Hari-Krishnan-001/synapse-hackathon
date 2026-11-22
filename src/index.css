@@ -453,27 +453,48 @@ img {
 }
 
 .hero-title {
+  display: inline-flex;
+  align-items: baseline;
   font-family: "Space Grotesk", sans-serif;
-
   font-size: clamp(72px, 8vw, 126px);
   font-weight: 800;
-
   line-height: 0.82;
   letter-spacing: -0.06em;
-
   color: #ffffff;
-
   text-shadow:
     0 0 20px rgba(255, 255, 255, 0.08),
     0 0 60px rgba(255, 0, 110, 0.08);
 }
 
-.hero-title span {
-  color: #ff006e;
+.hero-title-letter {
+  display: inline-block;
+  color: #ffffff;
+  transform-origin: 50% 80%;
+  transition:
+    transform 260ms cubic-bezier(.2,.8,.2,1),
+    color 260ms ease,
+    text-shadow 260ms ease;
+  transition-delay: calc(var(--letter-index) * 24ms);
+}
 
+.hero-title-accent {
+  color: #ff006e;
   text-shadow:
     0 0 15px rgba(255, 0, 110, 0.55),
     0 0 45px rgba(255, 0, 110, 0.2);
+}
+
+.hero-title:hover .hero-title-letter {
+  color: #ffffff;
+  transform: translateY(-9px) scale(1.055);
+  text-shadow:
+    0 0 12px rgba(255, 255, 255, 0.75),
+    0 0 28px rgba(255, 45, 139, 0.55),
+    0 0 48px rgba(255, 126, 35, 0.28);
+}
+
+.hero-title:hover .hero-title-accent {
+  color: #ffffff;
 }
 
 .hero-event-name {
