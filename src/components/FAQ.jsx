@@ -4,7 +4,7 @@ const faqItems = [
   {
     question: "WHO CAN PARTICIPATE?",
     answer:
-      "Students, developers, designers, and innovators can participate in Synapse Hackathon 2026.",
+      "Students, developers, designers, and innovators can participate in Synapse Hackathon 2027.",
   },
   {
     question: "HOW MANY MEMBERS CAN BE IN A TEAM?",
@@ -61,7 +61,7 @@ function FAQ() {
 
         <p className="faq-intro">
           Everything you need to know before joining
-          Synapse Hackathon 2026.
+          Synapse Hackathon 2027.
         </p>
 
         {/* FAQ LIST */}
