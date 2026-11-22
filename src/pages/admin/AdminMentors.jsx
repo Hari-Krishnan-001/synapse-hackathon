@@ -7,7 +7,6 @@ const EMPTY_FORM = {
   role: "",
   image_url: "",
   bio: "",
-  linkedin_url: "",
 };
 
 function AdminMentors() {
@@ -157,7 +156,6 @@ function AdminMentors() {
       role: mentor.role_title || "",
       image_url: mentor.photo_url || "",
       bio: mentor.bio || "",
-      linkedin_url: mentor.linkedin_url || "",
     });
 
     window.scrollTo({
@@ -311,21 +309,6 @@ function AdminMentors() {
                 type="url"
                 placeholder="https://example.com/mentor.jpg"
                 value={form.image_url}
-                onChange={handleChange}
-                disabled={saving}
-              />
-            </div>
-
-            <div className="admin-content-field">
-              <label htmlFor="mentor-linkedin">
-                LINKEDIN URL
-              </label>
-              <input
-                id="mentor-linkedin"
-                name="linkedin_url"
-                type="url"
-                placeholder="https://www.linkedin.com/in/mentor"
-                value={form.linkedin_url}
                 onChange={handleChange}
                 disabled={saving}
               />
