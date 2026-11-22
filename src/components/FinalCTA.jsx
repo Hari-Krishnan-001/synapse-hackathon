@@ -32,7 +32,7 @@ function FinalCTA({ onRegister }) {
               />
 
               <span>
-                JANUARY 24 — 26, 2026
+                DATE TO BE ANNOUNCED
               </span>
             </div>
 
