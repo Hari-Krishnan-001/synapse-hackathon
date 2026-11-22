@@ -2,21 +2,21 @@ const prizes = [
   {
     position: "01",
     place: "FIRST PLACE",
-    amount: "₹50,000",
+    amount: "TBA",
     description: "For the team that delivers the most impactful solution.",
     featured: true,
   },
   {
     position: "02",
     place: "SECOND PLACE",
-    amount: "₹30,000",
+    amount: "TBA",
     description: "For an outstanding idea with strong execution.",
     featured: false,
   },
   {
     position: "03",
     place: "THIRD PLACE",
-    amount: "₹20,000",
+    amount: "TBA",
     description: "For an innovative solution with real-world potential.",
     featured: false,
   },
@@ -118,7 +118,7 @@ function Prizes() {
 
         <div className="prizes-note">
           <span />
-          PRIZES ARE SUBJECT TO FINAL CONFIRMATION
+          PRIZE DETAILS WILL BE ANNOUNCED SOON
         </div>
 
       </div>
