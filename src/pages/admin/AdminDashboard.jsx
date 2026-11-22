@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { LayoutDashboard, ShieldCheck, Megaphone, Handshake, GraduationCap, LogOut, Menu, X } from "lucide-react";
 import { supabase } from "../../lib/supabase";
 import AdminAnnouncements from "./AdminAnnouncements";
 import AdminContentManager from "./AdminContentManager";
@@ -10,6 +11,8 @@ const RATE_PER_PARTICIPANT = 250;
 
 function AdminDashboard({ user, onLogout }) {
   const [teamCode, setTeamCode] = useState("");
+  const [activeSection, setActiveSection] = useState("overview");
+  const [mobileNavOpen, setMobileNavOpen] = useState(false);
   const [staffRole, setStaffRole] = useState(null);
   const [team, setTeam] = useState(null);
   const [members, setMembers] = useState([]);
@@ -37,6 +40,17 @@ function AdminDashboard({ user, onLogout }) {
     loadStaffRole();
     return () => { active = false; };
   }, [user?.id]);
+
+  useEffect(() => {
+    if (staffRole && staffRole !== "admin") setActiveSection("team-verification");
+  }, [staffRole]);
+
+  const navigateTo = (section) => {
+    setActiveSection(section);
+    setMobileNavOpen(false);
+    setError("");
+    setSuccess("");
+  };
 
   /*
    * =========================================================
@@ -402,40 +416,57 @@ function AdminDashboard({ user, onLogout }) {
           MAIN
       ===================================================== */}
 
+      <div className="syn-admin-layout">
+        <aside className={`syn-admin-sidebar ${mobileNavOpen ? "is-open" : ""}`}>
+          <div className="syn-admin-sidebar-heading"><span>WORKSPACE</span><button type="button" onClick={() => setMobileNavOpen(false)} aria-label="Close navigation"><X /></button></div>
+          <nav aria-label="Admin navigation">
+            {staffRole === "admin" && <button className={activeSection === "overview" ? "active" : ""} onClick={() => navigateTo("overview")}><LayoutDashboard /><span>Overview</span></button>}
+            <button className={activeSection === "team-verification" ? "active" : ""} onClick={() => navigateTo("team-verification")}><ShieldCheck /><span>Team Verification</span></button>
+            {staffRole === "admin" && <>
+              <button className={activeSection === "announcements" ? "active" : ""} onClick={() => navigateTo("announcements")}><Megaphone /><span>Announcements</span></button>
+              <button className={activeSection === "sponsors" ? "active" : ""} onClick={() => navigateTo("sponsors")}><Handshake /><span>Sponsors</span></button>
+              <button className={activeSection === "mentors" ? "active" : ""} onClick={() => navigateTo("mentors")}><GraduationCap /><span>Mentors</span></button>
+            </>}
+          </nav>
+          <div className="syn-admin-sidebar-footer"><span>SECURE STAFF AREA</span><button type="button" onClick={handleLogout}><LogOut />Logout</button></div>
+        </aside>
+        {mobileNavOpen && <button className="syn-admin-nav-backdrop" type="button" aria-label="Close navigation" onClick={() => setMobileNavOpen(false)} />}
+        <div className="syn-admin-content-area">
+          <button type="button" className="syn-admin-mobile-menu" onClick={() => setMobileNavOpen(true)}><Menu /> Menu</button>
       <main className="admin-dashboard-main">
 
         <div className="admin-page-heading">
-
           <div>
-
-            <span>
-              HACKATHON CHECK-IN
-            </span>
-
-            <h1>
-              TEAM VERIFICATION
-            </h1>
-
-            <p>
-              Search a registered team and review
-              their registration before approving
-              participation.
-            </p>
-
+            <span>{activeSection === "overview" ? "ADMINISTRATION" : "SYNAPSE MANAGEMENT"}</span>
+            <h1>{({ overview: "OVERVIEW", "team-verification": "TEAM VERIFICATION", announcements: "ANNOUNCEMENTS", sponsors: "SPONSORS", mentors: "MENTORS" })[activeSection]}</h1>
+            <p>{({ overview: "Your central workspace for managing the hackathon.", "team-verification": "Search a registered team and review their registration before approving participation.", announcements: "Create and manage announcements displayed on the public website.", sponsors: "Manage sponsor and partner information.", mentors: "Manage mentor profiles and information." })[activeSection]}</p>
           </div>
-
         </div>
 
 
-        {staffRole === "admin" && (
-          <>
-            <AdminAnnouncements user={user} />
-            <AdminContentManager />
-            <AdminMentors />
-          </>
+        {activeSection === "overview" && staffRole === "admin" && (
+          <section className="syn-admin-overview">
+            <div className="syn-admin-welcome">
+              <span>CONTROL CENTER</span>
+              <h2>Welcome back, Administrator.</h2>
+              <p>Manage registrations and keep the SYNAPSE experience up to date.</p>
+            </div>
+            <div className="syn-admin-quick-grid">
+              <button type="button" onClick={() => navigateTo("team-verification")}><ShieldCheck /><span><strong>Team Verification</strong><small>Review registrations and approve eligible teams</small></span><b>→</b></button>
+              <button type="button" onClick={() => navigateTo("announcements")}><Megaphone /><span><strong>Announcements</strong><small>Publish and manage website updates</small></span><b>→</b></button>
+              <button type="button" onClick={() => navigateTo("sponsors")}><Handshake /><span><strong>Sponsors</strong><small>Manage partners and sponsor information</small></span><b>→</b></button>
+              <button type="button" onClick={() => navigateTo("mentors")}><GraduationCap /><span><strong>Mentors</strong><small>Manage mentor profiles and details</small></span><b>→</b></button>
+            </div>
+          </section>
         )}
 
+        {activeSection === "announcements" && staffRole === "admin" && <AdminAnnouncements user={user} />}
+        {activeSection === "sponsors" && staffRole === "admin" && <AdminContentManager />}
+        {activeSection === "mentors" && staffRole === "admin" && <AdminMentors />}
 
+
+        {activeSection === "team-verification" && (
+          <>
         {/* =================================================
             SEARCH
         ================================================= */}
@@ -1102,7 +1133,12 @@ function AdminDashboard({ user, onLogout }) {
           </section>
         )}
 
+          </>
+        )}
       </main>
+        </div>
+      </div>
+
 
 
       {/* =====================================================
