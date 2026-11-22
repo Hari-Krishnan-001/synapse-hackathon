@@ -174,7 +174,7 @@ function Footer() {
         <div className="footer-bottom">
 
           <p>
-            © 2026 SYNAPSE HACKATHON.
+            © 2027 SYNAPSE HACKATHON.
             ALL RIGHTS RESERVED.
           </p>
 
