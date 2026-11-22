@@ -40,7 +40,7 @@ function Hero({ onRegister }) {
             <span className="hero-title-letter" style={{ "--letter-index": 6 }}>E</span>
           </h1>
 
-          <div className="hero-event-name" aria-label="HACKATHON 2026">
+          <div className="hero-event-name" aria-label="HACKATHON 2027">
             <span className="hero-event-word">
               <span className="hero-interactive-letter">H</span><span className="hero-interactive-letter">A</span><span className="hero-interactive-letter">C</span><span className="hero-interactive-letter">K</span><span className="hero-interactive-letter">A</span><span className="hero-interactive-letter">T</span><span className="hero-interactive-letter">H</span><span className="hero-interactive-letter">O</span><span className="hero-interactive-letter">N</span>
             </span>
