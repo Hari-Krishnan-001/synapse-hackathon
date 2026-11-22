@@ -65,9 +65,9 @@ function AdminLogin({ onLogin }) {
 
         <div className="admin-login-header">
           <span> SYNAPSE HACKATHON 2026 </span>
-          <h1>COORDINATOR LOGIN</h1>
+          <h1>STAFF LOGIN</h1>
           <p>
-            Authorized coordinators only.
+            Authorized SYNAPSE staff only.
           </p>
         </div>
 
@@ -81,7 +81,7 @@ function AdminLogin({ onLogin }) {
             <input
               id="admin-email"
               type="email"
-              placeholder="Enter coordinator email"
+              placeholder="Enter staff email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               required
