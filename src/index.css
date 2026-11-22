@@ -452,6 +452,30 @@ img {
   text-transform: uppercase;
 }
 
+/* Each tagline character responds independently to hover. */
+.hero-interactive-word {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.hero-interactive-letter {
+  display: inline-block;
+  transform: translateY(0) scale(1);
+  transform-origin: 50% 80%;
+  transition:
+    transform 220ms cubic-bezier(.2,.8,.2,1),
+    text-shadow 220ms ease;
+  cursor: default;
+}
+
+.hero-eyebrow .hero-interactive-letter:hover {
+  transform: translateY(-4px) scale(1.08);
+  text-shadow:
+    0 0 7px currentColor,
+    0 0 15px currentColor,
+    0 0 25px currentColor;
+}
+
 .hero-title {
   display: inline-flex;
   align-items: baseline;
@@ -524,6 +548,29 @@ img {
 
 .hero-event-name strong {
   color: var(--orange);
+}
+
+/* Independent pop and matching pink/orange glow for HACKATHON 2026. */
+.hero-event-word,
+.hero-event-year {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.hero-event-word .hero-interactive-letter {
+  color: #ff3f87;
+}
+
+.hero-event-year .hero-interactive-letter {
+  color: var(--orange);
+}
+
+.hero-event-name .hero-interactive-letter:hover {
+  transform: translateY(-6px) scale(1.07);
+  text-shadow:
+    0 0 8px currentColor,
+    0 0 17px currentColor,
+    0 0 28px currentColor;
 }
 
 .hero-description {
