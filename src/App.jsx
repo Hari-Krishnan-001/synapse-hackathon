@@ -18,6 +18,7 @@ import AnnouncementsModal from "./components/AnnouncementsModal";
 
 import AdminLogin from "./pages/admin/AdminLogin";
 import AdminDashboard from "./pages/admin/AdminDashboard";
+import { ADMIN_HASH, HASH_TO_SECTION } from "./lib/routes";
 
 function App() {
   const [registrationOpen, setRegistrationOpen] =
@@ -27,7 +28,7 @@ function App() {
     useState(false);
 
   const [isAdminPage, setIsAdminPage] = useState(
-    window.location.hash === "#admin"
+    window.location.hash === `#${ADMIN_HASH}`
   );
 
   const [adminUser, setAdminUser] = useState(null);
@@ -35,10 +36,21 @@ function App() {
   // Keep track of hash navigation
   useEffect(() => {
     const handleHashChange = () => {
-      const adminRoute =
-        window.location.hash === "#admin";
+      const currentHash = window.location.hash.slice(1);
+      const adminRoute = currentHash === ADMIN_HASH;
 
       setIsAdminPage(adminRoute);
+
+      const sectionId = HASH_TO_SECTION[currentHash];
+      if (sectionId) {
+        requestAnimationFrame(() => {
+          const section = document.getElementById(sectionId);
+          if (section) {
+            const top = section.getBoundingClientRect().top + window.scrollY - 64;
+            window.scrollTo({ top, behavior: "smooth" });
+          }
+        });
+      }
 
       // If user leaves admin page, clear the local admin state
       if (!adminRoute) {
