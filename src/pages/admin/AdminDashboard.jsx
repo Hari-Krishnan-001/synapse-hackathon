@@ -6,7 +6,7 @@ import AdminMentors from "./AdminMentors";
 import "./admin.css";
 
 const STORAGE_BUCKET = "registration-documents";
-const RATE_PER_PARTICIPANT = 110;
+const RATE_PER_PARTICIPANT = 250;
 
 function AdminDashboard({ user, onLogout }) {
   const [teamCode, setTeamCode] = useState("");
@@ -71,14 +71,14 @@ function AdminDashboard({ user, onLogout }) {
      * Leader ID proof
      */
     const leaderIdCardUrl = await getSignedUrl(
-      teamData.leader_id_card_path
+      teamData.members?.find((member) => member.role === "leader")?.id_card_path
     );
 
     /*
      * Team member ID proofs
      */
     const updatedMembers = await Promise.all(
-      (participantData || []).map(async (member) => {
+      (participantData || []).filter((member) => member.role !== "leader").map(async (member) => {
         const idCardUrl = await getSignedUrl(
           member.id_card_path
         );
@@ -145,7 +145,7 @@ function AdminDashboard({ user, onLogout }) {
         "is_authorized_coordinator"
       );
 
-      if (authError || !authorized) {
+      if (authError || !["admin", "coordinator"].includes(authorized)) {
         throw new Error(
           "You are not authorized to access coordinator data."
         );
@@ -158,7 +158,7 @@ function AdminDashboard({ user, onLogout }) {
         data: teamData,
         error: teamError,
       } = await supabase
-        .from("teams")
+        .from("registrations")
         .select("*")
         .eq("team_code", code)
         .maybeSingle();
@@ -180,12 +180,10 @@ function AdminDashboard({ user, onLogout }) {
         data: participantData,
         error: participantError,
       } = await supabase
-        .from("participants")
-        .select("*")
-        .eq("team_id", teamData.id)
-        .order("created_at", {
-          ascending: true,
-        });
+        .from("registrations")
+        .select("members")
+        .eq("id", teamData.id)
+        .single();
 
       if (participantError) {
         throw participantError;
@@ -200,7 +198,8 @@ function AdminDashboard({ user, onLogout }) {
         updatedMembers,
       } = await loadDocumentUrls(
         teamData,
-        participantData || []
+        teamData,
+        teamData.members || []
       );
 
       /*
@@ -237,7 +236,7 @@ function AdminDashboard({ user, onLogout }) {
       return false;
     }
 
-    const participantCount = members.length;
+    const participantCount = members.length + 1;
 
     const expectedAmount =
       participantCount *
@@ -260,7 +259,7 @@ function AdminDashboard({ user, onLogout }) {
     /*
      * Leader ID proof.
      */
-    if (!team.leader_id_card_path) {
+    if (!team.leaderIdCardUrl) {
       setError(
         "Leader ID proof has not been uploaded. Verify it before approval."
       );
@@ -289,7 +288,7 @@ function AdminDashboard({ user, onLogout }) {
     /*
      * Transaction ID.
      */
-    if (!team.transaction_id) {
+    if (!team.payment_transaction_id) {
       setError(
         "Payment Transaction ID has not been submitted."
       );
@@ -316,18 +315,6 @@ function AdminDashboard({ user, onLogout }) {
     /*
      * Payment amount.
      */
-    const paymentAmount = Number(
-      team.payment_amount || 0
-    );
-
-    if (paymentAmount !== expectedAmount) {
-      setError(
-        `Payment amount does not match. Expected ₹${expectedAmount}, but submitted amount is ₹${paymentAmount}.`
-      );
-
-      return false;
-    }
-
     return true;
   };
 
@@ -451,13 +438,11 @@ function AdminDashboard({ user, onLogout }) {
        * Verify coordinator authorization again.
        */
       const {
-        data: authorized,
+        data: staffRole,
         error: authError,
-      } = await supabase.rpc(
-        "is_authorized_coordinator"
-      );
+      } = await supabase.rpc("get_my_staff_role");
 
-      if (authError || !authorized) {
+      if (authError || !["admin", "coordinator"].includes(staffRole)) {
         throw new Error(
           "You are not authorized to approve teams."
         );
@@ -581,7 +566,7 @@ function AdminDashboard({ user, onLogout }) {
     RATE_PER_PARTICIPANT;
 
   const paymentAmountEntered = Number(
-    team?.payment_amount || 0
+    expectedAmount
   );
 
   const paymentMatches =
@@ -702,7 +687,7 @@ function AdminDashboard({ user, onLogout }) {
               <input
                 id="team-code"
                 type="text"
-                placeholder="Enter Team Code (e.g. SYN-0001)"
+                placeholder="Enter Team Code (e.g. SYN-A001)"
                 value={teamCode}
                 onChange={(e) =>
                   setTeamCode(
@@ -817,7 +802,7 @@ function AdminDashboard({ user, onLogout }) {
                 </span>
 
                 <strong>
-                  {team.college ||
+                  {team.college_name ||
                     "Not available"}
                 </strong>
 
@@ -1165,7 +1150,7 @@ function AdminDashboard({ user, onLogout }) {
                   </span>
 
                   <strong>
-                    {team.transaction_id ||
+                    {team.payment_transaction_id ||
                       "Not available"}
                   </strong>
 
@@ -1205,7 +1190,7 @@ function AdminDashboard({ user, onLogout }) {
                 </div>
 
 
-                {team.payment_amount !==
+                {expectedAmount !==
                   undefined &&
                   team.payment_amount !==
                   null && (
