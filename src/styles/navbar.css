@@ -1,65 +1,41 @@
-/* =========================================================
-   SYNAPSE HACKATHON 2026
-   NAVBAR - ULTRA COMPACT (HOME VISIBLE)
-   ========================================================= */
-
 :root {
-  --gradient-primary: linear-gradient(135deg, #ff006e, #ff8a00);
-  --coral: #ff6b6b;
-  --orange: #ffa94d;
-  --text-primary: #ffffff;
-  --text-secondary: #ddd9e3;
+  --nav-gradient: linear-gradient(135deg, #ff006e, #ff8a00);
+  --nav-text: #ddd9e3;
 }
-
-/* =========================================================
-   NAVBAR BASE
-   ========================================================= */
 
 .navbar {
   position: fixed;
-  top: 0;
-  left: 0;
+  inset: 0 0 auto;
   width: 100%;
   height: 64px;
   z-index: 1000;
-  background: rgba(5, 5, 11, 0.85);
+  background: rgba(5, 5, 11, 0.88);
   border-bottom: 1px solid rgba(255, 255, 255, 0.06);
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
 }
 
-/* =========================================================
-   NAVBAR CONTAINER
-   ========================================================= */
-
 .navbar-container {
-  width: min(calc(100% - 24px), 1400px);
+  width: min(calc(100% - 40px), 1400px);
   height: 100%;
   margin: 0 auto;
   display: flex;
   align-items: center;
-  gap: 4px;
-  min-width: 0;
+  gap: clamp(18px, 3vw, 48px);
 }
-
-/* =========================================================
-   LOGO + BRAND - VERY COMPACT
-   ========================================================= */
 
 .navbar-logo {
   display: flex;
   align-items: center;
   flex: 0 0 auto;
+  gap: 7px;
   text-decoration: none;
-  gap: 4px;
-  flex-shrink: 0;
 }
 
 .navbar-logo img {
   display: block;
-  width: 28px;
-  height: 28px;
-  flex: 0 0 28px;
+  width: 36px;
+  height: 36px;
   object-fit: contain;
 }
 
@@ -69,321 +45,123 @@
   justify-content: center;
   line-height: 1;
   white-space: nowrap;
-  flex-shrink: 0;
 }
 
 .navbar-brand-title {
-  display: block;
-  color: #ffffff;
+  color: #fff;
   font-family: "Space Grotesk", sans-serif;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 800;
-  letter-spacing: 0.025em;
-  line-height: 1.05;
-  white-space: nowrap;
+  letter-spacing: .025em;
 }
 
 .navbar-brand-subtitle {
-  display: block;
-  margin-top: 1px;
-  color: #ffffff;
+  margin-top: 2px;
+  color: #fff;
   font-family: "Inter", sans-serif;
-  font-size: 6.5px;
+  font-size: 7px;
   font-weight: 700;
-  letter-spacing: 0.095em;
-  line-height: 1;
-  white-space: nowrap;
+  letter-spacing: .095em;
 }
-
-/* =========================================================
-   SLIDER WRAPPER
-   ========================================================= */
-
-.slider-wrapper {
-  display: flex;
-  align-items: center;
-  flex: 1 1 auto;
-  min-width: 0;
-  position: relative;
-  margin-left: 4px;
-  gap: 2px;
-  padding: 0 2px;
-  overflow: visible;
-}
-
-/* =========================================================
-   SLIDER ARROWS - SMALL
-   ========================================================= */
-
-.slider-arrow {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex: 0 0 auto;
-  width: 20px;
-  height: 20px;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  color: #ffffff;
-  cursor: pointer;
-  transition: all 0.25s ease;
-  z-index: 5;
-  padding: 0;
-  flex-shrink: 0;
-}
-
-.slider-arrow:hover {
-  background: rgba(255, 255, 255, 0.18);
-  border-color: rgba(255, 255, 255, 0.25);
-  transform: scale(1.05);
-}
-
-.slider-arrow:active {
-  transform: scale(0.95);
-}
-
-.slider-arrow svg {
-  width: 14px;
-  height: 14px;
-}
-
-.slider-arrow-left {
-  margin-right: 2px;
-}
-
-.slider-arrow-right {
-  margin-left: 2px;
-}
-
-/* =========================================================
-   SCROLLABLE NAV LINKS - WITH PADDING TO SHOW FIRST ITEMS
-   ========================================================= */
 
 .navbar-links {
   display: flex;
   align-items: center;
+  justify-content: center;
   flex: 1 1 auto;
   min-width: 0;
-  gap: 2px;
-  overflow-x: auto;
-  overflow-y: visible;
-  scroll-behavior: smooth;
-  scrollbar-width: none;
-  -ms-overflow-style: none;
-  padding: 4px 10px 4px 4px;
-  -webkit-overflow-scrolling: touch;
+  gap: clamp(12px, 2vw, 30px);
 }
 
-.navbar-links::-webkit-scrollbar {
-  display: none;
-}
-
-/* =========================================================
-   NORMAL NAVIGATION LINKS - VERY SMALL
-   ========================================================= */
-
-.navbar-link {
+.navbar-link,
+.navbar-icon-link {
   position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  height: 28px;
-  flex: 0 0 auto;
-  padding: 0 4px;
-  background: transparent;
+  height: 38px;
+  padding: 0 2px;
   border: 0;
+  background: transparent;
   color: #c4c0d0;
   font-family: "Inter", sans-serif;
-  font-size: 7.5px;
-  font-weight: 600;
-  line-height: 1;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+  font-size: 12px;
+  font-weight: 650;
+  letter-spacing: .035em;
+  text-decoration: none;
   white-space: nowrap;
   cursor: pointer;
-  transition: color 0.2s ease, transform 0.2s ease;
-  flex-shrink: 0;
+  transition: color .22s ease, transform .22s ease;
 }
 
-.navbar-link::after {
+.navbar-link::after,
+.navbar-icon-link::after {
   content: "";
   position: absolute;
   left: 0;
   right: 0;
-  bottom: 1px;
-  width: 0;
-  height: 1.5px;
-  background: var(--gradient-primary);
+  bottom: 2px;
+  height: 2px;
   border-radius: 999px;
-  transition: width 0.2s ease;
+  background: var(--nav-gradient);
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform .22s ease;
 }
 
-.navbar-link:hover {
-  color: #ffffff;
-  transform: translateY(-1px);
+.navbar-link:hover,
+.navbar-icon-link:hover {
+  color: #fff;
+  transform: translateY(-2px);
 }
 
 .navbar-link:hover::after,
-.navbar-link.active::after {
-  width: 100%;
-}
-
-.navbar-link.active {
-  color: #ff3c86;
-}
-
-/* =========================================================
-   SPECIAL LINKS - VERY SMALL
-   ========================================================= */
-
-.navbar-special-link {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  height: 28px;
-  flex: 0 0 auto;
-  padding: 0 3px;
-  background: transparent;
-  border: 0;
-  color: #c4c0d0;
-  font-family: "Inter", sans-serif;
-  font-size: 7.5px;
-  font-weight: 600;
-  line-height: 1;
-  letter-spacing: 0.02em;
-  white-space: nowrap;
-  cursor: pointer;
-  gap: 2px;
-  transition: color 0.2s ease, transform 0.2s ease;
-  flex-shrink: 0;
-}
-
-.navbar-special-icon {
-  display: inline-flex;
-  flex: 0 0 auto;
-  width: 9px;
-  height: 9px;
-  opacity: 0.8;
-}
-
-.navbar-special-link::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 1px;
-  height: 1.5px;
-  background: var(--gradient-primary);
-  border-radius: 999px;
-  transform: scaleX(0);
-  transform-origin: center;
-  transition: transform 0.2s ease;
-}
-
-.navbar-special-link:hover {
-  transform: translateY(-1px);
-}
-
-.navbar-special-link:hover::after {
+.navbar-icon-link:hover::after {
   transform: scaleX(1);
 }
 
-.navbar-announcements-link:hover {
-  color: var(--coral);
-}
-
-.navbar-admin-link:hover {
-  color: var(--orange);
-}
-
-/* =========================================================
-   RIGHT SIDE
-   ========================================================= */
-
-.navbar-right {
+.navbar-actions {
   display: flex;
   align-items: center;
-  gap: 3px;
   flex: 0 0 auto;
-  margin-left: 4px;
-  flex-shrink: 0;
+  gap: 12px;
 }
 
-/* =========================================================
-   REGISTER BUTTON - SMALL
-   ========================================================= */
-
-.register-button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex: 0 0 auto;
-  height: 26px;
-  padding: 0 10px;
-  gap: 3px;
-  border: 0;
-  border-radius: 4px;
-  background: var(--gradient-primary);
-  color: #ffffff;
-  font-family: "Inter", sans-serif;
-  font-size: 7.5px;
-  font-weight: 800;
-  line-height: 1;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  white-space: nowrap;
-  cursor: pointer;
-  box-shadow: 0 0 12px rgba(255, 0, 110, 0.12);
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
-  flex-shrink: 0;
+.navbar-icon-link {
+  width: 34px;
+  height: 38px;
+  padding: 0;
 }
 
-.register-button:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 0 20px rgba(255, 0, 110, 0.2);
+.navbar-icon-link svg {
+  transition: filter .22s ease;
 }
 
-.register-button-arrow {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 11px;
-  line-height: 1;
-  transition: transform 0.25s ease;
+.navbar-icon-link:hover svg {
+  filter: drop-shadow(0 0 7px rgba(255, 60, 134, .65));
 }
-
-.register-button:hover .register-button-arrow {
-  transform: translateX(3px);
-}
-
-/* =========================================================
-   MOBILE MENU BUTTON
-   ========================================================= */
 
 .menu-button {
   display: none;
   align-items: center;
   justify-content: center;
-  width: 32px;
-  height: 32px;
+  width: 36px;
+  height: 36px;
   flex: 0 0 auto;
-  padding: 5px;
-  background: rgba(0, 0, 0, 0.3);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: 5px;
-  color: #ffffff;
+  padding: 6px;
+  background: rgba(0, 0, 0, .3);
+  border: 1px solid rgba(255, 255, 255, .14);
+  border-radius: 6px;
+  color: #fff;
   cursor: pointer;
   margin-left: auto;
-  flex-shrink: 0;
 }
 
 .menu-icon {
   display: flex;
   flex-direction: column;
   justify-content: center;
-  gap: 3px;
+  gap: 4px;
   width: 100%;
   height: 100%;
 }
@@ -392,195 +170,37 @@
   display: block;
   width: 100%;
   height: 1.5px;
-  background: #ffffff;
+  background: #fff;
   border-radius: 999px;
 }
-
-/* =========================================================
-   MOBILE NAVIGATION
-   ========================================================= */
 
 .mobile-navigation {
   display: none;
 }
 
 .mobile-special-link {
-  width: 100%;
   display: flex;
   align-items: center;
   gap: 10px;
-  padding: 12px 16px;
-  border-radius: 10px;
-  background: transparent;
+  width: 100%;
+  padding: 12px 14px;
   border: 0;
-  color: var(--text-secondary);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--nav-text);
   font-family: "Inter", sans-serif;
   font-size: 13px;
   font-weight: 600;
-  line-height: 1.2;
   text-align: left;
   cursor: pointer;
-  transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
-}
-
-.mobile-special-icon {
-  display: inline-flex;
-  flex: 0 0 18px;
-  width: 18px;
-  height: 18px;
-  align-items: center;
-  justify-content: center;
+  transition: color .2s ease, background .2s ease, transform .2s ease;
 }
 
 .mobile-special-link:hover {
-  background: rgba(255, 255, 255, 0.05);
-  color: var(--text-primary);
+  color: #fff;
+  background: rgba(255, 255, 255, .06);
   transform: translateX(3px);
 }
-
-.mobile-announcements-link:hover {
-  color: var(--coral);
-}
-
-.mobile-admin-link:hover {
-  color: var(--orange);
-}
-
-.mobile-register-button {
-  width: 100%;
-  min-height: 44px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  padding: 0 18px;
-  margin-top: 6px;
-  border: 0;
-  border-radius: 5px;
-  background: var(--gradient-primary);
-  color: #ffffff;
-  font-family: "Inter", sans-serif;
-  font-size: 11px;
-  font-weight: 800;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  cursor: pointer;
-}
-
-/* =========================================================
-   DESKTOP BREAKPOINTS
-   ========================================================= */
-
-@media (max-width: 1400px) {
-  .navbar-container {
-    width: calc(100% - 20px);
-    gap: 3px;
-  }
-  .navbar-link {
-    font-size: 7px;
-    padding: 0 3px;
-    height: 26px;
-  }
-  .navbar-special-link {
-    font-size: 7px;
-    padding: 0 3px;
-    height: 26px;
-  }
-  .navbar-special-icon {
-    width: 8px;
-    height: 8px;
-  }
-  .register-button {
-    font-size: 7px;
-    padding: 0 8px;
-    height: 24px;
-  }
-  .navbar-brand-title {
-    font-size: 10px;
-  }
-  .navbar-brand-subtitle {
-    font-size: 6px;
-  }
-  .navbar-logo img {
-    width: 26px;
-    height: 26px;
-    flex-basis: 26px;
-  }
-  .slider-arrow {
-    width: 18px;
-    height: 18px;
-  }
-  .slider-arrow svg {
-    width: 12px;
-    height: 12px;
-  }
-  .navbar-links {
-    padding: 4px 6px 4px 2px;
-  }
-}
-
-@media (max-width: 1250px) {
-  .navbar-container {
-    width: calc(100% - 16px);
-    gap: 2px;
-  }
-  .navbar-link {
-    font-size: 6.5px;
-    padding: 0 2px;
-    height: 24px;
-    letter-spacing: 0.03em;
-  }
-  .navbar-special-link {
-    font-size: 6.5px;
-    padding: 0 2px;
-    height: 24px;
-  }
-  .navbar-special-icon {
-    width: 7px;
-    height: 7px;
-  }
-  .register-button {
-    font-size: 6.5px;
-    padding: 0 6px;
-    height: 22px;
-  }
-  .register-button-arrow {
-    font-size: 9px;
-  }
-  .navbar-brand-title {
-    font-size: 9px;
-  }
-  .navbar-brand-subtitle {
-    font-size: 5.5px;
-  }
-  .navbar-logo img {
-    width: 22px;
-    height: 22px;
-    flex-basis: 22px;
-  }
-  .slider-arrow {
-    width: 16px;
-    height: 16px;
-  }
-  .slider-arrow svg {
-    width: 10px;
-    height: 10px;
-  }
-  .navbar-links {
-    gap: 1px;
-    padding: 3px 4px 3px 2px;
-  }
-  .slider-wrapper {
-    gap: 1px;
-  }
-  .navbar-right {
-    gap: 2px;
-  }
-}
-
-/* =========================================================
-   TABLET BREAKPOINT
-   ========================================================= */
 
 @media (max-width: 1120px) {
   .navbar {
@@ -588,26 +208,13 @@
   }
 
   .navbar-container {
-    width: calc(100% - 24px);
-    gap: 6px;
-  }
-
-  .slider-wrapper {
-    display: none;
-  }
-
-  .navbar-right {
-    display: none;
-  }
-
-  .menu-button {
-    display: flex;
+    width: calc(100% - 32px);
+    gap: 12px;
   }
 
   .navbar-logo img {
     width: 34px;
     height: 34px;
-    flex-basis: 34px;
   }
 
   .navbar-brand-title {
@@ -616,6 +223,15 @@
 
   .navbar-brand-subtitle {
     font-size: 7px;
+  }
+
+  .navbar-links,
+  .navbar-actions {
+    display: none;
+  }
+
+  .menu-button {
+    display: flex;
   }
 
   .mobile-navigation {
@@ -627,11 +243,11 @@
     flex-direction: column;
     gap: 3px;
     padding: 12px 16px 18px;
-    background: rgba(5, 5, 11, 0.98);
-    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    background: rgba(5, 5, 11, .98);
+    border-bottom: 1px solid rgba(255, 255, 255, .06);
     backdrop-filter: blur(18px);
     -webkit-backdrop-filter: blur(18px);
-    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.4);
+    box-shadow: 0 18px 40px rgba(0, 0, 0, .4);
     max-height: calc(100vh - 60px);
     overflow-y: auto;
   }
@@ -639,80 +255,44 @@
   .mobile-navigation > a {
     display: block;
     width: 100%;
-    padding: 10px 16px;
+    padding: 11px 14px;
     border-radius: 8px;
-    color: var(--text-secondary);
+    color: var(--nav-text);
     font-family: "Inter", sans-serif;
     font-size: 12px;
-    font-weight: 600;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
+    font-weight: 650;
+    letter-spacing: .04em;
     text-decoration: none;
-    transition: color 0.2s ease, background 0.2s ease;
+    transition: color .2s ease, background .2s ease, transform .2s ease;
   }
 
   .mobile-navigation > a:hover {
-    color: #ffffff;
-    background: rgba(255, 255, 255, 0.05);
+    color: #fff;
+    background: rgba(255, 255, 255, .06);
+    transform: translateX(3px);
   }
 }
 
-/* =========================================================
-   SMALL MOBILE
-   ========================================================= */
-
 @media (max-width: 480px) {
-  .navbar {
-    height: 54px;
-  }
-
   .navbar-container {
-    width: calc(100% - 14px);
-    gap: 4px;
-  }
-
-  .navbar-logo {
-    gap: 3px;
+    width: calc(100% - 20px);
   }
 
   .navbar-logo img {
-    width: 28px;
-    height: 28px;
-    flex-basis: 28px;
+    width: 30px;
+    height: 30px;
   }
 
   .navbar-brand-title {
-    font-size: 10px;
+    font-size: 11px;
   }
 
   .navbar-brand-subtitle {
     font-size: 6px;
-    margin-top: 1px;
-    letter-spacing: 0.07em;
   }
 
   .menu-button {
-    width: 30px;
-    height: 30px;
-    padding: 4px;
-  }
-
-  .menu-icon {
-    gap: 2px;
-  }
-
-  .mobile-navigation {
-    padding: 10px 14px 14px;
-  }
-
-  .mobile-navigation > a,
-  .mobile-special-link {
-    font-size: 11px;
-    padding: 10px 14px;
-  }
-
-  .mobile-register-button {
-    font-size: 10px;
-    min-height: 38px;
+    width: 32px;
+    height: 32px;
   }
 }
