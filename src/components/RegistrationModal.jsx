@@ -419,13 +419,6 @@ function RegistrationModal({ isOpen, onClose }) {
         submissionError
       );
 
-      if (createdTeamId) {
-        await supabase
-          .from("teams")
-          .delete()
-          .eq("id", createdTeamId);
-      }
-
       setError(
         submissionError?.message ||
           "Registration failed. Please try again."
