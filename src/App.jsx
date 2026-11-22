@@ -63,6 +63,8 @@ function App() {
       handleHashChange
     );
 
+    handleHashChange();
+
     return () => {
       window.removeEventListener(
         "hashchange",
