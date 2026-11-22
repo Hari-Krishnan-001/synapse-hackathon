@@ -1,43 +1,43 @@
 const scheduleItems = [
   {
     day: "DAY 01",
-    date: "24 JAN",
+    date: "DATE TBA",
     title: "OPENING & KICKOFF",
     description:
       "Registration, inauguration, team briefing, problem statement reveal, and hacking begins.",
-    time: "09:00 AM — 11:00 AM",
+    time: "TIME TO BE ANNOUNCED",
   },
   {
     day: "DAY 01",
-    date: "24 JAN",
+    date: "DATE TBA",
     title: "HACKING BEGINS",
     description:
       "Teams start building their solutions with access to mentors and technical support.",
-    time: "11:00 AM — 08:00 PM",
+    time: "TIME TO BE ANNOUNCED",
   },
   {
     day: "DAY 02",
-    date: "25 JAN",
+    date: "DATE TBA",
     title: "BUILD & MENTORING",
     description:
       "Continue development, refine your prototype, and get expert feedback from mentors.",
-    time: "09:00 AM — 08:00 PM",
+    time: "TIME TO BE ANNOUNCED",
   },
   {
     day: "DAY 03",
-    date: "26 JAN",
+    date: "DATE TBA",
     title: "SUBMISSION & JUDGING",
     description:
       "Final submissions, project demonstrations, evaluation, and judging.",
-    time: "09:00 AM — 02:00 PM",
+    time: "TIME TO BE ANNOUNCED",
   },
   {
     day: "DAY 03",
-    date: "26 JAN",
+    date: "DATE TBA",
     title: "FINALS & WINNERS",
     description:
       "Final presentations, results announcement, prize distribution, and closing ceremony.",
-    time: "03:00 PM — 06:00 PM",
+    time: "TIME TO BE ANNOUNCED",
   },
 ];
 
@@ -59,8 +59,7 @@ function Schedule() {
         </div>
 
         <p className="schedule-intro">
-          Three days of building, learning, collaborating,
-          and turning ideas into impactful solutions.
+          Event dates and timings will be announced soon. Stay tuned for updates.
         </p>
 
         <div className="schedule-list">
