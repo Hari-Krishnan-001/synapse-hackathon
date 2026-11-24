@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { LayoutDashboard, ShieldCheck, Megaphone, Handshake, GraduationCap, LogOut, Menu, X } from "lucide-react";
+import { LayoutDashboard, ShieldCheck, Megaphone, Handshake, GraduationCap, LogOut, Menu, X, ArrowLeft, Home } from "lucide-react";
 import { supabase } from "../../lib/supabase";
 import AdminAnnouncements from "./AdminAnnouncements";
 import AdminContentManager from "./AdminContentManager";
@@ -441,6 +441,17 @@ function AdminDashboard({ user, onLogout }) {
             <h1>{({ overview: "OVERVIEW", "team-verification": "TEAM VERIFICATION", announcements: "ANNOUNCEMENTS", sponsors: "SPONSORS", mentors: "MENTORS" })[activeSection]}</h1>
             <p>{({ overview: "Your central workspace for managing the hackathon.", "team-verification": "Search a registered team and review their registration before approving participation.", announcements: "Create and manage announcements displayed on the public website.", sponsors: "Manage sponsor and partner information.", mentors: "Manage mentor profiles and information." })[activeSection]}</p>
           </div>
+          {activeSection !== (staffRole === "admin" ? "overview" : "team-verification") && (
+            <button
+              type="button"
+              className="syn-admin-back-dashboard"
+              onClick={() => navigateTo(staffRole === "admin" ? "overview" : "team-verification")}
+              aria-label="Back to dashboard"
+            >
+              <ArrowLeft size={17} />
+              <span>Back to Dashboard</span>
+            </button>
+          )}
         </div>
 
 
