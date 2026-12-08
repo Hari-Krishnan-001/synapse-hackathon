@@ -584,7 +584,7 @@ function RegistrationModal({ isOpen, onClose }) {
                       value={teamName}
                       onChange={(event) =>
                         setTeamName(
-                          event.target.value
+                          event.target.value.replace(/\D/g, "").slice(0, 10)
                         )
                       }
                       placeholder="Enter team name"
@@ -760,7 +760,7 @@ function RegistrationModal({ isOpen, onClose }) {
                                 updateMember(
                                   index,
                                   "name",
-                                  event.target.value.replace(/\D/g, "").slice(0, 10)
+                                  event.target.value.slice(0, 100)
                                 )
                               }
                               placeholder="Member name"
@@ -780,7 +780,7 @@ function RegistrationModal({ isOpen, onClose }) {
                                 updateMember(
                                   index,
                                   "email",
-                                  event.target.value.replace(/\D/g, "").slice(0, 10)
+                                  event.target.value.slice(0, 254)
                                 )
                               }
                               placeholder="member@example.com"
@@ -804,8 +804,7 @@ function RegistrationModal({ isOpen, onClose }) {
                                 updateMember(
                                   index,
                                   "phone",
-                                  event.target
-                                    .value
+                                  event.target.value.replace(/\D/g, "").slice(0, 10)
                                 )
                               }
                               placeholder="10-digit mobile number"
