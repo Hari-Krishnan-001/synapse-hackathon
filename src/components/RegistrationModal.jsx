@@ -779,8 +779,7 @@ function RegistrationModal({ isOpen, onClose }) {
                                 updateMember(
                                   index,
                                   "email",
-                                  event.target
-                                    .value
+                                  event.target.value.replace(/\D/g, "").slice(0, 10)
                                 )
                               }
                               placeholder="member@example.com"
@@ -808,7 +807,7 @@ function RegistrationModal({ isOpen, onClose }) {
                                     .value
                                 )
                               }
-                              placeholder="Phone number"
+                              placeholder="10-digit mobile number"
                               required
                             />
                           </label>
