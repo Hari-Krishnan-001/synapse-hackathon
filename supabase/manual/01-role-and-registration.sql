@@ -23,7 +23,7 @@ DECLARE
   v_number bigint; v_group bigint; v_letter text := ''; v_team_code text;
   v_registration public.registrations;
   v_team_size integer := (private.synapse_registration_rules()->>'team_size')::integer;
-  v_emails text[];
+  v_emails text[]; v_email text;
 BEGIN
   IF p_id IS NULL OR nullif(trim(p_team_name), '') IS NULL OR nullif(trim(p_college_name), '') IS NULL
      OR nullif(trim(p_leader_name), '') IS NULL OR nullif(trim(p_leader_email), '') IS NULL
@@ -50,6 +50,35 @@ BEGIN
   ) THEN RAISE EXCEPTION 'Every participant must have valid details and an ID proof'; END IF;
   IF (SELECT count(DISTINCT email) FROM unnest(v_emails) AS email) <> v_team_size THEN
     RAISE EXCEPTION 'Each participant must use a different email address';
+  END IF;
+  -- Serialize registrations sharing an email so concurrent requests cannot race past the global check.
+  FOR v_email IN SELECT DISTINCT email FROM unnest(v_emails) AS email ORDER BY email LOOP
+    PERFORM pg_catalog.pg_advisory_xact_lock(pg_catalog.hashtextextended(v_email, 0));
+  END LOOP;
+  IF EXISTS (
+    SELECT 1
+    FROM public.registrations r
+    WHERE lower(trim(coalesce(r.leader_email, ''))) = ANY(v_emails)
+       OR EXISTS (
+         SELECT 1 FROM jsonb_array_elements(
+           CASE WHEN jsonb_typeof(r.members) = 'array' THEN r.members ELSE '[]'::jsonb END
+         ) AS existing_member
+         WHERE lower(trim(coalesce(existing_member->>'email', ''))) = ANY(v_emails)
+       )
+  ) THEN
+    RAISE EXCEPTION 'Email % is already registered', (
+      SELECT email FROM unnest(v_emails) AS email
+      WHERE EXISTS (
+        SELECT 1 FROM public.registrations r
+        WHERE lower(trim(coalesce(r.leader_email, ''))) = email
+           OR EXISTS (
+             SELECT 1 FROM jsonb_array_elements(
+               CASE WHEN jsonb_typeof(r.members) = 'array' THEN r.members ELSE '[]'::jsonb END
+             ) AS existing_member
+             WHERE lower(trim(coalesce(existing_member->>'email', ''))) = email
+           )
+      ) LIMIT 1
+    );
   END IF;
   IF (SELECT count(*) FROM jsonb_array_elements(p_members) AS member WHERE member->>'role' = 'leader') <> 1
      OR NOT EXISTS (SELECT 1 FROM jsonb_array_elements(p_members) AS member
