@@ -31,7 +31,10 @@ BEGIN
      OR nullif(trim(p_payment_screenshot_path), '') IS NULL THEN
     RAISE EXCEPTION 'Required registration details are missing';
   END IF;
-  IF jsonb_typeof(p_members) IS DISTINCT FROM 'array' OR jsonb_array_length(p_members) <> v_team_size THEN
+  IF jsonb_typeof(p_members) IS DISTINCT FROM 'array' THEN
+    RAISE EXCEPTION 'Participant details must be a JSON array';
+  END IF;
+  IF jsonb_array_length(p_members) <> v_team_size THEN
     RAISE EXCEPTION 'A team must contain exactly % participants including the leader', v_team_size;
   END IF;
   SELECT array_agg(lower(trim(member->>'email'))) INTO v_emails
@@ -87,8 +90,10 @@ BEGIN
   WHERE team_code = upper(trim(p_team_code)) FOR UPDATE;
   IF NOT FOUND THEN RAISE EXCEPTION 'Registration not found'; END IF;
   IF v_registration.status <> 'pending' THEN RAISE EXCEPTION 'Only pending teams can be approved'; END IF;
-  IF jsonb_typeof(v_registration.members) IS DISTINCT FROM 'array'
-     OR jsonb_array_length(v_registration.members) <> v_team_size THEN
+  IF jsonb_typeof(v_registration.members) IS DISTINCT FROM 'array' THEN
+    RAISE EXCEPTION 'Participant details must be a JSON array';
+  END IF;
+  IF jsonb_array_length(v_registration.members) <> v_team_size THEN
     RAISE EXCEPTION 'A team must contain exactly % participants', v_team_size;
   END IF;
   SELECT array_agg(lower(trim(member->>'email'))) INTO v_emails
