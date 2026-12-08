@@ -61,7 +61,7 @@ function RegistrationModal({ isOpen, onClose }) {
   const [generatedTeamCode, setGeneratedTeamCode] = useState("");
   const [error, setError] = useState("");
   const [emailErrors, setEmailErrors] = useState({});
-  const [emailErrors, setEmailErrors] = useState({});
+
   const [copied, setCopied] = useState(false);
 
   useEffect(() => {
