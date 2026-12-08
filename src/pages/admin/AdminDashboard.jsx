@@ -1,9 +1,10 @@
 import { useEffect, useState } from "react";
-import { LayoutDashboard, ShieldCheck, Megaphone, Handshake, GraduationCap, LogOut, Menu, X, ArrowLeft, Home } from "lucide-react";
+import { LayoutDashboard, ShieldCheck, Megaphone, Handshake, GraduationCap, LogOut, Menu, X, ArrowLeft, ClipboardList } from "lucide-react";
 import { supabase } from "../../lib/supabase";
 import AdminAnnouncements from "./AdminAnnouncements";
 import AdminContentManager from "./AdminContentManager";
 import AdminMentors from "./AdminMentors";
+import AdminRegistrations from "./AdminRegistrations";
 import "./admin.css";
 
 const STORAGE_BUCKET = "registration-documents";
@@ -421,6 +422,7 @@ function AdminDashboard({ user, onLogout }) {
           <div className="syn-admin-sidebar-heading"><span>WORKSPACE</span><button type="button" onClick={() => setMobileNavOpen(false)} aria-label="Close navigation"><X /></button></div>
           <nav aria-label="Admin navigation">
             {staffRole === "admin" && <button className={activeSection === "overview" ? "active" : ""} onClick={() => navigateTo("overview")}><LayoutDashboard /><span>Overview</span></button>}
+            {staffRole === "admin" && <button className={activeSection === "registrations" ? "active" : ""} onClick={() => navigateTo("registrations")}><ClipboardList /><span>Registrations</span></button>}
             <button className={activeSection === "team-verification" ? "active" : ""} onClick={() => navigateTo("team-verification")}><ShieldCheck /><span>Team Verification</span></button>
             {staffRole === "admin" && <>
               <button className={activeSection === "announcements" ? "active" : ""} onClick={() => navigateTo("announcements")}><Megaphone /><span>Announcements</span></button>
@@ -438,8 +440,8 @@ function AdminDashboard({ user, onLogout }) {
         <div className="admin-page-heading">
           <div>
             <span>{activeSection === "overview" ? "ADMINISTRATION" : "SYNAPSE MANAGEMENT"}</span>
-            <h1>{({ overview: "OVERVIEW", "team-verification": "TEAM VERIFICATION", announcements: "ANNOUNCEMENTS", sponsors: "SPONSORS", mentors: "MENTORS" })[activeSection]}</h1>
-            <p>{({ overview: "Your central workspace for managing the hackathon.", "team-verification": "Search a registered team and review their registration before approving participation.", announcements: "Create and manage announcements displayed on the public website.", sponsors: "Manage sponsor and partner information.", mentors: "Manage mentor profiles and information." })[activeSection]}</p>
+            <h1>{({ overview: "OVERVIEW", "team-verification": "TEAM VERIFICATION", announcements: "ANNOUNCEMENTS", sponsors: "SPONSORS", mentors: "MENTORS", registrations: "REGISTRATIONS" })[activeSection]}</h1>
+            <p>{({ overview: "Your central workspace for managing the hackathon.", "team-verification": "Search a registered team and review their registration before approving participation.", announcements: "Create and manage announcements displayed on the public website.", sponsors: "Manage sponsor and partner information.", mentors: "Manage mentor profiles and information.", registrations: "View student registrations and monitor team approval status." })[activeSection]}</p>
           </div>
           {activeSection !== (staffRole === "admin" ? "overview" : "team-verification") && (
             <button
@@ -463,6 +465,7 @@ function AdminDashboard({ user, onLogout }) {
               <p>Manage registrations and keep the SYNAPSE experience up to date.</p>
             </div>
             <div className="syn-admin-quick-grid">
+              <button type="button" onClick={() => navigateTo("registrations")}><ClipboardList /><span><strong>Registrations</strong><small>View all student registrations and team statuses</small></span><b>→</b></button>
               <button type="button" onClick={() => navigateTo("team-verification")}><ShieldCheck /><span><strong>Team Verification</strong><small>Review registrations and approve eligible teams</small></span><b>→</b></button>
               <button type="button" onClick={() => navigateTo("announcements")}><Megaphone /><span><strong>Announcements</strong><small>Publish and manage website updates</small></span><b>→</b></button>
               <button type="button" onClick={() => navigateTo("sponsors")}><Handshake /><span><strong>Sponsors</strong><small>Manage partners and sponsor information</small></span><b>→</b></button>
@@ -471,6 +474,7 @@ function AdminDashboard({ user, onLogout }) {
           </section>
         )}
 
+        {activeSection === "registrations" && staffRole === "admin" && <AdminRegistrations />}
         {activeSection === "announcements" && staffRole === "admin" && <AdminAnnouncements user={user} />}
         {activeSection === "sponsors" && staffRole === "admin" && <AdminContentManager />}
         {activeSection === "mentors" && staffRole === "admin" && <AdminMentors />}
