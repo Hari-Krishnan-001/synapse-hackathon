@@ -80,7 +80,8 @@ function AdminRegistrations() {
   }, [registrations, filter, search]);
 
   if (selectedTeam) {
-    const members = Array.isArray(selectedTeam.members) ? selectedTeam.members : [];
+    const allMembers = Array.isArray(selectedTeam.members) ? selectedTeam.members : [];
+    const members = allMembers.filter((member) => member.role !== "leader");
     const status = getStatus(selectedTeam.status);
     return (
       <section className="registrations-workspace">
@@ -98,7 +99,7 @@ function AdminRegistrations() {
         <div className="registrations-detail-grid">
           <article><span>COLLEGE / INSTITUTION</span><strong>{selectedTeam.college_name || "Not available"}</strong></article>
           <article><span>TEAM CODE</span><strong>{selectedTeam.team_code || "Not available"}</strong></article>
-          <article><span>PARTICIPANTS</span><strong>{members.length || (selectedTeam.leader_name ? 1 : 0)}</strong></article>
+          <article><span>PARTICIPANTS</span><strong>{allMembers.length || (selectedTeam.leader_name ? 1 : 0)}</strong></article>
           <article><span>REGISTRATION STATUS</span><strong className={`registrations-status-text ${status}`}>{status}</strong></article>
         </div>
         <div className="registrations-people-card">
