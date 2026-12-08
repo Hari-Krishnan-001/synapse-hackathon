@@ -60,6 +60,7 @@ function RegistrationModal({ isOpen, onClose }) {
   const [success, setSuccess] = useState(false);
   const [generatedTeamCode, setGeneratedTeamCode] = useState("");
   const [error, setError] = useState("");
+  const [emailErrors, setEmailErrors] = useState({});
   const [copied, setCopied] = useState(false);
 
   useEffect(() => {
@@ -272,6 +273,7 @@ function RegistrationModal({ isOpen, onClose }) {
     setPaymentScreenshot(null);
 
     setError("");
+    setEmailErrors({});
     setSuccess(false);
     setGeneratedTeamCode("");
     setCopied(false);
@@ -643,15 +645,18 @@ function RegistrationModal({ isOpen, onClose }) {
                     <input
                       type="email"
                       value={leader.email}
-                      onChange={(event) =>
-                        updateLeader(
-                          "email",
-                          event.target.value
-                        )
-                      }
+                      onChange={(event) => {
+                        updateLeader("email", event.target.value);
+                        validateEmailField("leader", event.target.value);
+                      }}
+                      onBlur={() => validateEmailField("leader", leader.email)}
                       placeholder="leader@example.com" maxLength={254}
+                      autoCapitalize="none" autoCorrect="off" spellCheck={false}
+                      aria-invalid={Boolean(emailErrors.leader)}
+                      aria-describedby={emailErrors.leader ? "leader-email-error" : undefined}
                       required
                     />
+                    {emailErrors.leader && <small id="leader-email-error" className="registration-field-error" role="alert">{emailErrors.leader}</small>
                   </label>
 
                   <label>
