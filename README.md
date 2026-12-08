@@ -112,3 +112,8 @@ Registration handles personal information and uploaded identity/payment document
 
 ## License
 No license file is included. **Owner confirmation required:** consider MIT for broad reuse with attribution, or a more restrictive license if you want tighter control. Do not add a license until the repository owner approves.
+
+
+## Optimized asset guidance
+
+Before the next release, replace these oversized tracked assets with compressed equivalents while preserving their existing public paths: `public/images/hero-bg.png` (use the existing `hero-bg.webp` as the current compressed candidate), `public/images/logo.png` (create a correctly sized transparent logo WebP/PNG), and `public/favicon.png` (create a dedicated 32×32 or 48×48 favicon). The current hero WebP is about 140 KB; the PNG hero/logo/favicon assets were previously measured at roughly 2 MB each. Do not overwrite the UPI/payment QR image with a lossy format.
