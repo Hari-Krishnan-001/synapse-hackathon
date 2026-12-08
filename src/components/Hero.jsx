@@ -59,7 +59,7 @@ function Hero({ onRegister }) {
 
             <div className="hero-meta-item">
               <CalendarDays size={18} />
-              <span>Date will be announced soon</span>
+              <span>January 9–10, 2027 · 24 Hours</span>
             </div>
 
             <div className="hero-meta-divider" />
