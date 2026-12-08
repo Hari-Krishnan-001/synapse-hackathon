@@ -43,10 +43,6 @@ function AdminDashboard({ user, staffRole, onLogout }) {
     setActiveSection(staffRole === "admin" ? "overview" : "team-verification");
   }, [staffRole, user?.id]);
 
-  useEffect(() => {
-    if (staffRole) setActiveSection(staffRole === "admin" ? "overview" : "team-verification");
-  }, [staffRole]);
-
   const handleRefresh = async () => {
     if (refreshing) return;
     setRefreshing(true);
@@ -54,10 +50,6 @@ function AdminDashboard({ user, staffRole, onLogout }) {
       if (activeSection === "team-verification") {
         if (teamCode.trim()) await searchTeam();
         else { setTeam(null); setMembers([]); setError(""); setSuccess(""); }
-      } else if (activeSection === "overview") {
-        const { data, error } = await supabase.rpc("get_my_staff_role");
-        if (error) throw error;
-        setStaffRole(data || null);
       } else {
         setRefreshKey((value) => value + 1);
       }
