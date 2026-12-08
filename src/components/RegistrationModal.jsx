@@ -632,7 +632,7 @@ function RegistrationModal({ isOpen, onClose }) {
                           event.target.value
                         )
                       }
-                      placeholder="Leader name"
+                      placeholder="Leader name" maxLength={100}
                       required
                     />
                   </label>
@@ -649,7 +649,7 @@ function RegistrationModal({ isOpen, onClose }) {
                           event.target.value
                         )
                       }
-                      placeholder="leader@example.com"
+                      placeholder="leader@example.com" maxLength={254}
                       required
                     />
                   </label>
@@ -763,7 +763,7 @@ function RegistrationModal({ isOpen, onClose }) {
                                   event.target.value.slice(0, 100)
                                 )
                               }
-                              placeholder="Member name"
+                              placeholder="Member name" maxLength={100}
                               maxLength={100}
                               required
                             />
@@ -784,7 +784,7 @@ function RegistrationModal({ isOpen, onClose }) {
                                   event.target.value.slice(0, 254)
                                 )
                               }
-                              placeholder="member@example.com"
+                              placeholder="member@example.com" maxLength={254}
                               required
                             />
                           </label>
