@@ -567,7 +567,7 @@ function RegistrationModal({ isOpen, onClose }) {
 
               <p>
                 Build your team and secure your place
-                at SYNAPSE 2026. Registration fee: ₹250 per participant.
+                at SYNAPSE 2026. Registration fee: ₹400 per participant.
               </p>
             </div>
 
