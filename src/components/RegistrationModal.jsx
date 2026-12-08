@@ -474,10 +474,18 @@ function RegistrationModal({ isOpen, onClose }) {
         submissionError
       );
 
-      setError(
-        submissionError?.message ||
-          "Registration failed. Please try again."
-      );
+      const submissionMessage = submissionError?.message || "Registration failed. Please try again.";
+      setError(submissionMessage);
+      const duplicateMatch = submissionMessage.match(/Email (.+) is already registered/i);
+      if (duplicateMatch) {
+        const duplicateEmail = duplicateMatch[1].trim().toLowerCase();
+        const nextEmailErrors = {};
+        if (leader.email.trim().toLowerCase() === duplicateEmail) nextEmailErrors.leader = "This email is already registered with another team.";
+        members.forEach((member, index) => {
+          if (member.email.trim().toLowerCase() === duplicateEmail) nextEmailErrors[String(index)] = "This email is already registered with another team.";
+        });
+        setEmailErrors(nextEmailErrors);
+      }
     } finally {
       setLoading(false);
     }
