@@ -61,6 +61,7 @@ function RegistrationModal({ isOpen, onClose }) {
   const [generatedTeamCode, setGeneratedTeamCode] = useState("");
   const [error, setError] = useState("");
   const [emailErrors, setEmailErrors] = useState({});
+  const [emailErrors, setEmailErrors] = useState({});
   const [copied, setCopied] = useState(false);
 
   useEffect(() => {
@@ -103,6 +104,29 @@ function RegistrationModal({ isOpen, onClose }) {
     totalParticipants * REGISTRATION_FEE_PER_PERSON;
 
   const isValidIndianPhone = (value) => /^[6-9]\d{9}$/.test(String(value || "").replace(/\D/g, ""));
+  const getEmailError = (value) => {
+    if (!value.trim()) return "Email address is required.";
+    if (value !== value.trim()) return "Remove spaces before or after the email address.";
+    if (value !== value.toLowerCase()) return "Use lowercase letters only.";
+    if (!/^[a-z0-9._%+-]+@[a-z0-9.-]+\\.[a-z]{2,}$/.test(value)) return "Invalid email format. Use name@example.com.";
+    const domain = value.split("@")[1];
+    if (!domain || domain.startsWith(".") || domain.endsWith(".") || domain.includes("..")) return "Invalid email domain.";
+    return "";
+  };
+  const validateEmailField = (key, value) => setEmailErrors((previous) => ({ ...previous, [key]: getEmailError(value) }));
+  const getTeamEmailErrors = () => {
+    const entries = [["leader", leader.email], ...members.map((member, index) => [String(index), member.email])];
+    const errors = {};
+    entries.forEach(([key, value]) => { const issue = getEmailError(value); if (issue) errors[key] = issue; });
+    const seen = new Set();
+    entries.forEach(([key, value]) => {
+      const normalized = value.trim().toLowerCase();
+      if (!normalized || errors[key]) return;
+      if (seen.has(normalized)) errors[key] = "This email is already used by another participant in this team.";
+      seen.add(normalized);
+    });
+    return errors;
+  };
 
   if (!isOpen) {
     return null;
@@ -330,13 +354,10 @@ function RegistrationModal({ isOpen, onClose }) {
       return;
     }
 
-    const allEmails = [leader.email, ...members.map((member) => member.email)].map((email) => email.trim().toLowerCase());
-    if (allEmails.some((email) => !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))) {
-      setError("Enter a valid email address for every participant.");
-      return;
-    }
-    if (new Set(allEmails).size !== REQUIRED_TEAM_SIZE) {
-      setError("Every participant must use a different email address.");
+    const currentEmailErrors = getTeamEmailErrors();
+    setEmailErrors(currentEmailErrors);
+    if (Object.keys(currentEmailErrors).length) {
+      setError("Please correct the highlighted email fields.");
       return;
     }
 
@@ -792,7 +813,8 @@ function RegistrationModal({ isOpen, onClose }) {
                               placeholder="member@example.com" maxLength={254}
                               required
                             />
-                          </label>
+                          {emailErrors[String(index)] && <small className="registration-field-error" role="alert">{emailErrors[String(index)]}</small>}
+                              </label>
 
                           <label>
                             <span>Phone</span>
