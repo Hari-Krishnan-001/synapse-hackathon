@@ -4706,3 +4706,11 @@ input:focus-visible {
   .syn-admin-sidebar { width:220px; flex-basis:220px; }
   .syn-admin-content-area { margin-left:220px; }
 }
+
+
+/* Team rejection confirmation */
+.admin-review-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.admin-reject-button, .admin-reject-confirm { border: 1px solid rgba(244, 92, 112, .5); background: #8f263a; color: #fff; border-radius: 10px; padding: 12px 18px; font-weight: 700; cursor: pointer; }
+.admin-reject-button:disabled, .admin-reject-confirm:disabled { opacity: .55; cursor: not-allowed; }
+.admin-rejection-reason-label { display: block; margin: 18px 0 8px; color: inherit; font-weight: 700; }
+#rejection-reason { width: 100%; min-height: 100px; resize: vertical; }
