@@ -11,7 +11,7 @@ import { REGISTRATION_FEE_PER_PERSON, REQUIRED_TEAM_SIZE } from "../../lib/regis
 const STORAGE_BUCKET = "registration-documents";
 function AdminDashboard({ user, staffRole, onLogout }) {
   const [teamCode, setTeamCode] = useState("");
-  const [activeSection, setActiveSection] = useState("team-verification");
+  const [activeSection, setActiveSection] = useState(staffRole === "admin" ? "overview" : "team-verification");
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
   const [refreshKey, setRefreshKey] = useState(0);
   const [refreshing, setRefreshing] = useState(false);
