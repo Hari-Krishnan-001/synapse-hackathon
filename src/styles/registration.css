@@ -19,6 +19,8 @@
   -webkit-backdrop-filter: blur(10px);
 
   animation: registrationOverlayIn 0.25s ease-out;
+  overscroll-behavior: contain;
+  touch-action: pan-y;
 }
 
 
@@ -34,6 +36,8 @@
   max-height: calc(100vh - 40px);
 
   overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
 
   box-sizing: border-box;
 
