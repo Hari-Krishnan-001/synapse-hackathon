@@ -5152,3 +5152,12 @@ html::-webkit-scrollbar,body::-webkit-scrollbar{width:0;height:0;display:none}
 @keyframes synapse-backdrop-in{from{opacity:0}to{opacity:1}}
 @keyframes synapse-modal-in{from{opacity:0;transform:translateY(18px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
 @media(max-width:560px){.synapse-modal-backdrop{padding:12px}.synapse-modal{max-height:88vh;padding:24px 18px}.synapse-winners-gallery{grid-template-columns:1fr}}
+
+
+/* Prize award amounts */
+.special-award strong { display:flex; align-items:center; justify-content:space-between; gap:12px; }
+.special-award strong small { flex-shrink:0; color:var(--pink); font-family:"Space Grotesk",sans-serif; font-size:12px; font-weight:800; letter-spacing:0; }
+@media (max-width:640px) {
+  .special-award strong { align-items:flex-start; flex-direction:column; gap:4px; }
+  .special-awards-grid { grid-template-columns:1fr; }
+}
