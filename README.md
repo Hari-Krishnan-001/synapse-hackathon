@@ -14,15 +14,15 @@ A React-based event website and coordinator dashboard for **SYNAPSE Hackathon 20
 - Team registration modal
 
 ### Team Registration
-The registration interface collects team details for 3–4 participants, including contact information and ID proofs. It also includes payment instructions, transaction ID entry, and payment screenshot upload.
+The registration interface requires exactly 4 participants (one leader and three members). The fee is ₹400 per participant and ₹1,600 per team. Participant email addresses must be unique within a team. ID proofs and payment screenshot are uploaded to the private registration-documents bucket.
 
-The current code integrates with Supabase and expects a Storage bucket named registration-documents. Registration fee and payment details are configured in source code; verify them before reusing this project for another event.
+Shared frontend constants are in src/lib/registrationConfig.js. Keep them synchronized with supabase/functions/submit-registration/index.ts and supabase/manual/01-role-and-registration.sql.
 
-### Coordinator Area
-- Coordinator sign-in through Supabase Auth
-- Authorization check through the is_authorized_coordinator Supabase RPC function
-- Admin dashboard and content-management interfaces
-- Announcement and mentor management screens
+### Staff Portal and Roles
+- **Admin:** Overview, Registrations, Team Verification, Announcements, Sponsors, and Mentors.
+- **Coordinator:** Team Verification only. Coordinators look up one team by exact team code and can approve or reject pending teams.
+- Roles are loaded from `get_my_staff_role()` and enforced by database policies/RPCs.
+- Team lookup uses `get_team_for_verification(p_team_code)`; decisions use `approve_synapse_team(p_team_code)` and `reject_synapse_team(p_team_code, p_reason)`.
 
 ## Tech Stack
 - React 18
@@ -67,11 +67,18 @@ The publishable key is intended for browser use when the Supabase project has ap
 ## Supabase Setup
 The source code expects:
 - Supabase Authentication for coordinator sign-in
-- The is_authorized_coordinator RPC function for coordinator authorization
+- `get_my_staff_role()` for database-backed role authorization
+- `get_team_for_verification(p_team_code)`, `approve_synapse_team(p_team_code)`, and `reject_synapse_team(p_team_code, p_reason)`
 - The registration-documents Storage bucket for uploaded registration files
 - Database tables and access policies used by registration, announcements, and coordinator features
 
 The complete database schema and RLS policies are not documented in this repository. Configure and verify them in your own Supabase project; the frontend does not create the entire schema automatically.
+
+## Manual Supabase rollout
+
+Run `supabase/manual/00-inspect-status.sql` first. Then apply `01-role-and-registration.sql`, `02-storage-admin-only.sql`, and `03-least-privilege-grants.sql`. Deploy the frontend and Edge Function and verify coordinator team lookup before applying `04-lock-team-read-to-admin.sql`. **That fourth SQL file must be run last** because it removes coordinator SELECT access to the registrations and approved_teams tables. Each SQL file includes a rollback section.
+
+Deploy the Edge Function from the repository root with `supabase functions deploy submit-registration --project-ref ffpizoxuccpexeinkgjr`. Keep the service-role secret configured only in Supabase function secrets, never in VITE_ variables.
 
 ## Getting Started
 ~~~bash
@@ -104,4 +111,4 @@ Registration handles personal information and uploaded identity/payment document
 - This README documents current code and expected configuration; it does not claim that a production Supabase project is provisioned or that all workflows have been tested.
 
 ## License
-No license file is currently included. All rights remain with the repository owner unless a license is added.
+No license file is included. **Owner confirmation required:** consider MIT for broad reuse with attribution, or a more restrictive license if you want tighter control. Do not add a license until the repository owner approves.
