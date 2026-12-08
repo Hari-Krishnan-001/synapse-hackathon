@@ -25,7 +25,7 @@ const formatDate = (value) => {
   });
 };
 
-function AdminRegistrations() {
+function AdminRegistrations({ refreshKey = 0 }) {
   const [registrations, setRegistrations] = useState([]);
   const [filter, setFilter] = useState("all");
   const [search, setSearch] = useState("");
@@ -61,7 +61,7 @@ function AdminRegistrations() {
 
   useEffect(() => {
     loadRegistrations();
-  }, [loadRegistrations]);
+  }, [loadRegistrations, refreshKey]);
 
   const counts = useMemo(() => registrations.reduce((result, team) => {
     result[getStatus(team.status)] += 1;
