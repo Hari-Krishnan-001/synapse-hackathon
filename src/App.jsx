@@ -27,7 +27,7 @@ function App() {
   const [staffRole, setStaffRole] = useState(null);
   const [authLoading, setAuthLoading] = useState(true);
 
-  const syncSession = useCallback(async (session) => {
+  const syncSession = useCallback(async (session, showLoading = false) => {
     if (!session?.user) {
       setAdminUser(null); setStaffRole(null); setAuthLoading(false);
       return;
@@ -58,7 +58,7 @@ function App() {
         setAdminUser(null); setStaffRole(null); setAuthLoading(false);
         return;
       }
-      await syncSession(data.session);
+      await syncSession(data.session, true);
     };
     const { data: { subscription } } = supabase.auth.onAuthStateChange((event, session) => {
       if (event === "SIGNED_OUT" || !session) {
