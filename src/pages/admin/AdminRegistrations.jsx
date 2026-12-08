@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { Search, RefreshCw, Users, CheckCircle2, Clock3, XCircle, ArrowLeft, Mail, Phone, GraduationCap } from "lucide-react";
+import { Search, Users, CheckCircle2, Clock3, XCircle, ArrowLeft, Mail, Phone, GraduationCap } from "lucide-react";
 import { supabase } from "../../lib/supabase";
 import "./admin-registrations.css";
 
@@ -128,9 +128,6 @@ function AdminRegistrations({ refreshKey = 0 }) {
     <section className="registrations-workspace">
       <div className="registrations-intro">
         <div><span>REGISTRATION MANAGEMENT</span><h2>Student Registrations</h2><p>View registered teams and track their approval status.</p></div>
-        <button type="button" className="registrations-refresh" onClick={loadRegistrations} disabled={loading}>
-          <RefreshCw size={16} className={loading ? "is-spinning" : ""} /> Refresh
-        </button>
       </div>
 
       <div className="registrations-stats-grid">
