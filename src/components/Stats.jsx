@@ -26,7 +26,7 @@ const stats = [
   },
   {
     key: "prizePool",
-    value: "TBA",
+    value: "₹45,000",
     label: "Prize Pool",
     icon: Trophy,
   },
