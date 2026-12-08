@@ -147,6 +147,10 @@ BEGIN
 END;
 $function$;
 
+REVOKE ALL ON FUNCTION public.create_synapse_registration(uuid, text, text, text, text, text, jsonb, text, text) FROM PUBLIC, anon, authenticated;
+GRANT EXECUTE ON FUNCTION public.create_synapse_registration(uuid, text, text, text, text, text, jsonb, text, text) TO service_role;
+REVOKE ALL ON FUNCTION public.approve_synapse_team(text) FROM PUBLIC, anon;
+GRANT EXECUTE ON FUNCTION public.approve_synapse_team(text) TO authenticated;
 REVOKE ALL ON FUNCTION public.reject_synapse_team(text, text) FROM PUBLIC, anon;
 REVOKE ALL ON FUNCTION public.get_team_for_verification(text) FROM PUBLIC, anon;
 GRANT EXECUTE ON FUNCTION public.reject_synapse_team(text, text) TO authenticated;
