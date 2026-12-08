@@ -764,6 +764,7 @@ function RegistrationModal({ isOpen, onClose }) {
                                 )
                               }
                               placeholder="Member name"
+                              maxLength={100}
                               required
                             />
                           </label>
