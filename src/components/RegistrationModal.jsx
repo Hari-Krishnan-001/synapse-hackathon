@@ -667,7 +667,7 @@ function RegistrationModal({ isOpen, onClose }) {
                       onChange={(event) =>
                         updateLeader(
                           "phone",
-                          event.target.value
+                          event.target.value.replace(/\D/g, "").slice(0, 10)
                         )
                       }
                       placeholder="10-digit mobile number"
