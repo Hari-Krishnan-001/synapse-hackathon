@@ -5224,3 +5224,9 @@ html::-webkit-scrollbar,body::-webkit-scrollbar{width:0;height:0;display:none}
   .final-cta-decoration .cta-orbit, .cta-particle { animation: none !important; }
   .final-cta-decoration .cta-orbit, .cta-core { transition: none !important; }
 }
+
+
+/* Two special awards: use the full row without an empty third column */
+.special-awards-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
