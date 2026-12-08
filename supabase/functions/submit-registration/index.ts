@@ -56,7 +56,7 @@ Deno.serve(async (req: Request) => {
       typeof person.name !== "string" || !person.name.trim() || person.name.trim().length > 100 ||
       !isEmail(person.email) || !isIndianPhone(person.phone)
     )) {
-      return json({ error: "Every participant needs a valid name, email address and 10-digit Indian mobile number." }, 400);
+      return json({ error: "Invalid email format or participant details. Use lowercase email addresses in the format name@example.com and valid 10-digit Indian mobile numbers." }, 400);
     }
 
     const normalizedEmails = people.map((person) => String(person.email).trim().toLowerCase());
@@ -101,9 +101,9 @@ Deno.serve(async (req: Request) => {
     const paymentPath = await upload("paymentScreenshot", "payment");
 
     const members = [
-      { name: String(payload.leaderName).trim(), email: String(payload.leaderEmail).trim().toLowerCase(), phone: String(payload.leaderPhone).trim(), role: "leader", id_card_path: leaderIdPath },
+      { name: String(payload.leaderName).trim(), email: String(payload.leaderEmail).trim(), phone: String(payload.leaderPhone).trim(), role: "leader", id_card_path: leaderIdPath },
       ...payload.members.map((member, index) => ({
-        name: String(member.name).trim(), email: String(member.email).trim().toLowerCase(),
+        name: String(member.name).trim(), email: String(member.email).trim(),
         phone: String(member.phone).trim(), role: "member", id_card_path: memberPaths[index],
       })),
     ];
