@@ -362,14 +362,6 @@ function AdminContentManager({ refreshKey = 0 }) {
             <h3>Manage Sponsors</h3>
           </div>
 
-          <button
-            type="button"
-            className="admin-content-primary-small"
-            onClick={loadSponsors}
-            disabled={loading}
-          >
-            {loading ? "LOADING..." : "REFRESH ↻"}
-          </button>
         </div>
 
         {loading ? (
