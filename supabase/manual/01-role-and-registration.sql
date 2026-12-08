@@ -43,6 +43,7 @@ BEGIN
     SELECT 1 FROM jsonb_array_elements(p_members) AS member
     WHERE nullif(trim(member->>'name'), '') IS NULL OR length(trim(member->>'name')) > 100
        OR nullif(trim(member->>'email'), '') IS NULL OR length(trim(member->>'email')) > 254
+       OR trim(member->>'email') <> lower(trim(member->>'email'))
        OR trim(member->>'email') !~* '^[^[:space:]@]+@[^[:space:]@]+\.[^[:space:]@]+$'
        OR nullif(trim(member->>'phone'), '') IS NULL
        OR nullif(trim(member->>'id_card_path'), '') IS NULL
