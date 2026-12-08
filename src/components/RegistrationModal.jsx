@@ -108,7 +108,7 @@ function RegistrationModal({ isOpen, onClose }) {
     if (!value.trim()) return "Email address is required.";
     if (value !== value.trim()) return "Remove spaces before or after the email address.";
     if (value !== value.toLowerCase()) return "Use lowercase letters only.";
-    if (!/^[a-z0-9._%+-]+@[a-z0-9.-]+\\.[a-z]{2,}$/.test(value)) return "Invalid email format. Use name@example.com.";
+    if (!/^[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$/.test(value)) return "Invalid email format. Use name@example.com.";
     const domain = value.split("@")[1];
     if (!domain || domain.startsWith(".") || domain.endsWith(".") || domain.includes("..")) return "Invalid email domain.";
     return "";
