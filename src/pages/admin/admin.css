@@ -4714,3 +4714,5 @@ input:focus-visible {
 .admin-reject-button:disabled, .admin-reject-confirm:disabled { opacity: .55; cursor: not-allowed; }
 .admin-rejection-reason-label { display: block; margin: 18px 0 8px; color: inherit; font-weight: 700; }
 #rejection-reason { width: 100%; min-height: 100px; resize: vertical; }
+
+.admin-status.rejected { color: #ff8a9a; border-color: rgba(255, 100, 125, .35); background: rgba(150, 35, 55, .18); }
