@@ -32,7 +32,7 @@ function App() {
       setAdminUser(null); setStaffRole(null); setAuthLoading(false);
       return;
     }
-    setAuthLoading(true);
+    if (!adminUser) setAuthLoading(true);
     try {
       const { data: role, error } = await supabase.rpc("get_my_staff_role");
       if (error || !["admin", "coordinator"].includes(role)) {
