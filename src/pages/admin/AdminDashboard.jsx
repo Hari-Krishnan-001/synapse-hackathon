@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { LayoutDashboard, ShieldCheck, Megaphone, Handshake, GraduationCap, LogOut, Menu, X, ArrowLeft, ClipboardList } from "lucide-react";
+import { LayoutDashboard, ShieldCheck, Megaphone, Handshake, GraduationCap, LogOut, Menu, X, ArrowLeft, ClipboardList, RefreshCw } from "lucide-react";
 import { supabase } from "../../lib/supabase";
 import AdminAnnouncements from "./AdminAnnouncements";
 import AdminContentManager from "./AdminContentManager";
@@ -8,12 +8,14 @@ import AdminRegistrations from "./AdminRegistrations";
 import "./admin.css";
 
 const STORAGE_BUCKET = "registration-documents";
-const RATE_PER_PARTICIPANT = 250;
+const RATE_PER_PARTICIPANT = 400;
 
 function AdminDashboard({ user, onLogout }) {
   const [teamCode, setTeamCode] = useState("");
   const [activeSection, setActiveSection] = useState("team-verification");
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
+  const [refreshKey, setRefreshKey] = useState(0);
+  const [refreshing, setRefreshing] = useState(false);
   const [staffRole, setStaffRole] = useState(null);
   const [team, setTeam] = useState(null);
   const [members, setMembers] = useState([]);
@@ -45,6 +47,27 @@ function AdminDashboard({ user, onLogout }) {
   useEffect(() => {
     if (staffRole) setActiveSection(staffRole === "admin" ? "overview" : "team-verification");
   }, [staffRole]);
+
+  const handleRefresh = async () => {
+    if (refreshing) return;
+    setRefreshing(true);
+    try {
+      if (activeSection === "team-verification") {
+        if (teamCode.trim()) await searchTeam();
+        else { setTeam(null); setMembers([]); setError(""); setSuccess(""); }
+      } else if (activeSection === "overview") {
+        const { data, error } = await supabase.rpc("get_my_staff_role");
+        if (error) throw error;
+        setStaffRole(data || null);
+      } else {
+        setRefreshKey((value) => value + 1);
+      }
+    } catch (err) {
+      setError(err.message || "Unable to refresh this section.");
+    } finally {
+      setRefreshing(false);
+    }
+  };
 
   const navigateTo = (section) => {
     setActiveSection(section);
@@ -443,6 +466,11 @@ function AdminDashboard({ user, onLogout }) {
             <h1>{({ overview: "OVERVIEW", "team-verification": "TEAM VERIFICATION", announcements: "ANNOUNCEMENTS", sponsors: "SPONSORS", mentors: "MENTORS", registrations: "REGISTRATIONS" })[activeSection]}</h1>
             <p>{({ overview: "Your central workspace for managing the hackathon.", "team-verification": "Search a registered team and review their registration before approving participation.", announcements: "Create and manage announcements displayed on the public website.", sponsors: "Manage sponsor and partner information.", mentors: "Manage mentor profiles and information.", registrations: "View student registrations and monitor team approval status." })[activeSection]}</p>
           </div>
+          <div className="admin-page-actions">
+            <button type="button" className="syn-admin-refresh" onClick={handleRefresh} disabled={refreshing || loading || approving}>
+              <RefreshCw size={16} className={refreshing ? "is-spinning" : ""} />
+              <span>{refreshing ? "Refreshing..." : "Refresh"}</span>
+            </button>
           {activeSection !== (staffRole === "admin" ? "overview" : "team-verification") && (
             <button
               type="button"
@@ -454,6 +482,7 @@ function AdminDashboard({ user, onLogout }) {
               <span>Back to Dashboard</span>
             </button>
           )}
+          </div>
         </div>
 
 
@@ -474,10 +503,10 @@ function AdminDashboard({ user, onLogout }) {
           </section>
         )}
 
-        {activeSection === "registrations" && staffRole === "admin" && <AdminRegistrations />}
-        {activeSection === "announcements" && staffRole === "admin" && <AdminAnnouncements user={user} />}
-        {activeSection === "sponsors" && staffRole === "admin" && <AdminContentManager />}
-        {activeSection === "mentors" && staffRole === "admin" && <AdminMentors />}
+        {activeSection === "registrations" && staffRole === "admin" && <AdminRegistrations refreshKey={refreshKey} />}
+        {activeSection === "announcements" && staffRole === "admin" && <AdminAnnouncements user={user} refreshKey={refreshKey} />}
+        {activeSection === "sponsors" && staffRole === "admin" && <AdminContentManager refreshKey={refreshKey} />}
+        {activeSection === "mentors" && staffRole === "admin" && <AdminMentors refreshKey={refreshKey} />}
 
 
         {activeSection === "team-verification" && (
