@@ -734,8 +734,6 @@ function RegistrationModal({ isOpen, onClose }) {
                           <strong>
                             Member {index + 2}
                           </strong>
-
-}
                         </div>
 
                         <div className="registration-grid">
