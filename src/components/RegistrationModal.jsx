@@ -12,12 +12,12 @@ import {
 } from "lucide-react";
 import { supabase } from "../lib/supabase";
 import "../styles/registration.css";
+import { REGISTRATION_FEE_PER_PERSON, REQUIRED_TEAM_SIZE } from "../lib/registrationConfig";
 
 const WHATSAPP_GROUP_URL =
   "https://chat.whatsapp.com/F6seXvDO7b21g2Mt2gRQJi?s=cl&p=a&ilr=0";
 
 const UPI_ID = "917736053914@federal";
-const REGISTRATION_FEE_PER_PERSON = 400;
 const MAX_FILE_SIZE = 5 * 1024 * 1024;
 
 function RegistrationModal({ isOpen, onClose }) {
@@ -97,7 +97,7 @@ function RegistrationModal({ isOpen, onClose }) {
     };
   }, [isOpen]);
 
-  const totalParticipants = members.length + 1;
+  const totalParticipants = REQUIRED_TEAM_SIZE;
   const totalAmount =
     totalParticipants * REGISTRATION_FEE_PER_PERSON;
 
@@ -309,9 +309,9 @@ function RegistrationModal({ isOpen, onClose }) {
       return;
     }
 
-    if (!leader.email.trim()) {
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(leader.email.trim())) {
       setError(
-        "Please enter the team leader's email."
+        "Please enter a valid email address for the team leader."
       );
       return;
     }
@@ -325,6 +325,16 @@ function RegistrationModal({ isOpen, onClose }) {
       setError(
         "Please upload the team leader's ID proof."
       );
+      return;
+    }
+
+    const allEmails = [leader.email, ...members.map((member) => member.email)].map((email) => email.trim().toLowerCase());
+    if (allEmails.some((email) => !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))) {
+      setError("Enter a valid email address for every participant.");
+      return;
+    }
+    if (new Set(allEmails).size !== REQUIRED_TEAM_SIZE) {
+      setError("Every participant must use a different email address.");
       return;
     }
 
@@ -384,6 +394,7 @@ function RegistrationModal({ isOpen, onClose }) {
       return;
     }
 
+    if (loading) return;
     setLoading(true);
 
     try {
@@ -656,7 +667,7 @@ function RegistrationModal({ isOpen, onClose }) {
                       onChange={(event) =>
                         updateLeader(
                           "phone",
-                          event.target.value.replace(/\D/g, "").slice(0, 10)
+                          event.target.value
                         )
                       }
                       placeholder="10-digit mobile number"
@@ -710,7 +721,7 @@ function RegistrationModal({ isOpen, onClose }) {
 
                     <span>
                       TEAM MEMBERS (
-                      {members.length + 1}/4)
+                      {totalParticipants}/{REQUIRED_TEAM_SIZE})
                     </span>
                   </div>
 
@@ -718,7 +729,7 @@ function RegistrationModal({ isOpen, onClose }) {
                 </div>
 
                 <p className="registration-helper">
-                  Each team must have exactly 4 participants, including the team leader.
+                  Each team must have exactly {REQUIRED_TEAM_SIZE} participants, including the team leader.
                 </p>
 
                 <div className="registration-members">
