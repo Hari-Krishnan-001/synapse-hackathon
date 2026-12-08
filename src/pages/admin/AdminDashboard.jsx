@@ -366,12 +366,8 @@ function AdminDashboard({ user, staffRole, onLogout }) {
     } finally { setRejecting(false); }
   };
 
-  const handleLogout = async () => {
-    await supabase.auth.signOut();
-
-    if (onLogout) {
-      onLogout();
-    }
+  const handleLogout = () => {
+    onLogout?.();
   };
 
   /*
