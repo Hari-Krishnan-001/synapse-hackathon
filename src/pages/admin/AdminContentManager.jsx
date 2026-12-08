@@ -8,7 +8,7 @@ const EMPTY_FORM = {
   website_url: "",
 };
 
-function AdminContentManager() {
+function AdminContentManager({ refreshKey = 0 }) {
   const [sponsors, setSponsors] = useState([]);
   const [form, setForm] = useState(EMPTY_FORM);
 
@@ -51,7 +51,7 @@ function AdminContentManager() {
 
   useEffect(() => {
     loadSponsors();
-  }, []);
+  }, [refreshKey]);
 
   const handleChange = (event) => {
     const { name, value } = event.target;
