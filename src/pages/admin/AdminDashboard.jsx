@@ -6,12 +6,9 @@ import AdminContentManager from "./AdminContentManager";
 import AdminMentors from "./AdminMentors";
 import AdminRegistrations from "./AdminRegistrations";
 import "./admin.css";
+import { REGISTRATION_FEE_PER_PERSON, REQUIRED_TEAM_SIZE } from "../../lib/registrationConfig";
 
 const STORAGE_BUCKET = "registration-documents";
-// Keep synchronized with src/lib/registrationConfig.js and the Edge Function.
-const REQUIRED_TEAM_SIZE = 4;
-const RATE_PER_PARTICIPANT = 400;
-
 function AdminDashboard({ user, staffRole, onLogout }) {
   const [teamCode, setTeamCode] = useState("");
   const [activeSection, setActiveSection] = useState("team-verification");
@@ -194,7 +191,7 @@ function AdminDashboard({ user, staffRole, onLogout }) {
    */
 
   const validateTeamForApproval = () => {
-    if (!team || !user) return false;
+    if (!team || !user || team.status !== "pending") return false;
     const participantCount = members.length + 1;
     if (participantCount !== REQUIRED_TEAM_SIZE) {
       setError(`A team must have exactly ${REQUIRED_TEAM_SIZE} participants before approval.`);
@@ -385,7 +382,7 @@ function AdminDashboard({ user, staffRole, onLogout }) {
 
   const participantCount = team ? members.length + 1 : 0;
 
-  const expectedAmount = participantCount * RATE_PER_PARTICIPANT;
+  const expectedAmount = participantCount * REGISTRATION_FEE_PER_PERSON;
 
   const paymentMatches = null;
 
@@ -699,7 +696,7 @@ function AdminDashboard({ user, staffRole, onLogout }) {
                 </span>
 
                 <strong>
-                  ₹{RATE_PER_PARTICIPANT} / PARTICIPANT
+                  ₹{REGISTRATION_FEE_PER_PERSON} / PARTICIPANT
                 </strong>
 
               </div>
@@ -968,7 +965,7 @@ function AdminDashboard({ user, staffRole, onLogout }) {
                   </span>
 
                   <strong>
-                    ₹{RATE_PER_PARTICIPANT}
+                    ₹{REGISTRATION_FEE_PER_PERSON}
                   </strong>
 
                 </div>
@@ -1102,7 +1099,7 @@ function AdminDashboard({ user, staffRole, onLogout }) {
 
                   <strong>
                     {participantCount} × ₹
-                    {RATE_PER_PARTICIPANT} = ₹
+                    {REGISTRATION_FEE_PER_PERSON} = ₹
                     {expectedAmount}
                   </strong>
 
