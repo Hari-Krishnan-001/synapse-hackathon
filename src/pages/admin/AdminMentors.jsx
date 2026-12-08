@@ -9,7 +9,7 @@ const EMPTY_FORM = {
   bio: "",
 };
 
-function AdminMentors() {
+function AdminMentors({ refreshKey = 0 }) {
   const [mentors, setMentors] = useState([]);
   const [form, setForm] = useState(EMPTY_FORM);
 
@@ -64,7 +64,7 @@ function AdminMentors() {
 
   useEffect(() => {
     loadMentors();
-  }, []);
+  }, [refreshKey]);
 
   const clearMessages = () => {
     setError("");
