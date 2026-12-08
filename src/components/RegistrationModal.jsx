@@ -19,7 +19,7 @@ const WHATSAPP_GROUP_URL =
   "https://chat.whatsapp.com/F6seXvDO7b21g2Mt2gRQJi?s=cl&p=a&ilr=0";
 
 const UPI_ID = "917736053914@federal";
-const REGISTRATION_FEE_PER_PERSON = 250;
+const REGISTRATION_FEE_PER_PERSON = 400;
 const MAX_FILE_SIZE = 5 * 1024 * 1024;
 
 function RegistrationModal({ isOpen, onClose }) {
@@ -61,6 +61,8 @@ function RegistrationModal({ isOpen, onClose }) {
   const totalParticipants = members.length + 1;
   const totalAmount =
     totalParticipants * REGISTRATION_FEE_PER_PERSON;
+
+  const isValidIndianPhone = (value) => /^[6-9]\d{9}$/.test(String(value || "").replace(/\D/g, ""));
 
   if (!isOpen) {
     return null;
@@ -297,10 +299,8 @@ function RegistrationModal({ isOpen, onClose }) {
       return;
     }
 
-    if (!leader.phone.trim()) {
-      setError(
-        "Please enter the team leader's phone number."
-      );
+    if (!isValidIndianPhone(leader.phone)) {
+      setError("Enter a valid 10-digit Indian mobile number for the team leader (starting with 6–9).");
       return;
     }
 
@@ -319,9 +319,13 @@ function RegistrationModal({ isOpen, onClose }) {
     );
 
     if (incompleteMember) {
-      setError(
-        "Please complete the details of all team members."
-      );
+      setError("Please complete the details of all team members.");
+      return;
+    }
+
+    const invalidMemberIndex = members.findIndex((member) => !isValidIndianPhone(member.phone));
+    if (invalidMemberIndex !== -1) {
+      setError(`Enter a valid 10-digit Indian mobile number for Member ${invalidMemberIndex + 2} (starting with 6–9).`);
       return;
     }
 
@@ -627,6 +631,10 @@ function RegistrationModal({ isOpen, onClose }) {
 
                     <input
                       type="tel"
+                      inputMode="numeric"
+                      pattern="[6-9][0-9]{9}"
+                      minLength={10}
+                      maxLength={10}
                       value={leader.phone}
                       onChange={(event) =>
                         updateLeader(
@@ -786,6 +794,10 @@ function RegistrationModal({ isOpen, onClose }) {
 
                             <input
                               type="tel"
+                              inputMode="numeric"
+                              pattern="[6-9][0-9]{9}"
+                              minLength={10}
+                              maxLength={10}
                               value={member.phone}
                               onChange={(
                                 event
