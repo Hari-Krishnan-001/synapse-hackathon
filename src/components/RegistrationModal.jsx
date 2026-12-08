@@ -639,10 +639,10 @@ function RegistrationModal({ isOpen, onClose }) {
                       onChange={(event) =>
                         updateLeader(
                           "phone",
-                          event.target.value
+                          event.target.value.replace(/\D/g, "").slice(0, 10)
                         )
                       }
-                      placeholder="Phone number"
+                      placeholder="10-digit mobile number"
                       required
                     />
                   </label>
@@ -759,8 +759,7 @@ function RegistrationModal({ isOpen, onClose }) {
                                 updateMember(
                                   index,
                                   "name",
-                                  event.target
-                                    .value
+                                  event.target.value.replace(/\D/g, "").slice(0, 10)
                                 )
                               }
                               placeholder="Member name"
