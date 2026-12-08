@@ -14,7 +14,11 @@ const corsHeaders = {
 };
 const json = (body: unknown, status = 200) =>
   new Response(JSON.stringify(body), { status, headers: { ...corsHeaders, "Content-Type": "application/json" } });
-const isEmail = (value: unknown) => typeof value === "string" && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value.trim());
+const isEmail = (value: unknown) => typeof value === "string" &&
+  value === value.trim() && value === value.toLowerCase() &&
+  /^[a-z0-9._%+-]+@[a-z0-9.-]+\\.[a-z]{2,}$/.test(value) &&
+  !value.split("@")[1].startsWith(".") && !value.split("@")[1].endsWith(".") &&
+  !value.split("@")[1].includes("..");
 const isIndianPhone = (value: unknown) => typeof value === "string" && /^[6-9]\d{9}$/.test(value.trim());
 
 Deno.serve(async (req: Request) => {
@@ -110,7 +114,7 @@ Deno.serve(async (req: Request) => {
 
     const { data, error } = await admin.rpc("create_synapse_registration", {
       p_id: id, p_team_name: String(payload.teamName).trim(), p_college_name: String(payload.college).trim(),
-      p_leader_name: String(payload.leaderName).trim(), p_leader_email: String(payload.leaderEmail).trim().toLowerCase(),
+      p_leader_name: String(payload.leaderName).trim(), p_leader_email: String(payload.leaderEmail).trim(),
       p_leader_phone: String(payload.leaderPhone).trim(), p_members: members,
       p_payment_transaction_id: String(payload.transactionId).trim(), p_payment_screenshot_path: paymentPath,
     });
