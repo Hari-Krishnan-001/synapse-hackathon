@@ -618,15 +618,9 @@ function AdminDashboard({ user, staffRole, onLogout }) {
               </div>
 
               <div
-                className={`admin-status ${
-                  team.status === "approved"
-                    ? "approved"
-                    : ""
-                }`}
+                className={`admin-status ${team.status === "approved" ? "approved" : team.status === "rejected" ? "rejected" : ""}`}
               >
-                {team.status === "approved"
-                  ? "APPROVED"
-                  : "PENDING"}
+                {team.status === "approved" ? "APPROVED" : team.status === "rejected" ? "REJECTED" : "PENDING"}
               </div>
 
             </div>
