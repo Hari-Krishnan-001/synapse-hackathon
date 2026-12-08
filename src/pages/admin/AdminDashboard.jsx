@@ -8,15 +8,19 @@ import AdminRegistrations from "./AdminRegistrations";
 import "./admin.css";
 
 const STORAGE_BUCKET = "registration-documents";
+// Keep synchronized with src/lib/registrationConfig.js and the Edge Function.
+const REQUIRED_TEAM_SIZE = 4;
 const RATE_PER_PARTICIPANT = 400;
 
-function AdminDashboard({ user, onLogout }) {
+function AdminDashboard({ user, staffRole, onLogout }) {
   const [teamCode, setTeamCode] = useState("");
   const [activeSection, setActiveSection] = useState("team-verification");
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
   const [refreshKey, setRefreshKey] = useState(0);
   const [refreshing, setRefreshing] = useState(false);
-  const [staffRole, setStaffRole] = useState(null);
+  const [showRejectModal, setShowRejectModal] = useState(false);
+  const [rejectReason, setRejectReason] = useState("");
+  const [rejecting, setRejecting] = useState(false);
   const [team, setTeam] = useState(null);
   const [members, setMembers] = useState([]);
 
@@ -35,14 +39,9 @@ function AdminDashboard({ user, onLogout }) {
     useState(null);
 
   useEffect(() => {
-    let active = true;
-    const loadStaffRole = async () => {
-      const { data, error } = await supabase.rpc("get_my_staff_role");
-      if (!error && active) setStaffRole(data || null);
-    };
-    loadStaffRole();
-    return () => { active = false; };
-  }, [user?.id]);
+    if (!staffRole) return;
+    setActiveSection(staffRole === "admin" ? "overview" : "team-verification");
+  }, [staffRole, user?.id]);
 
   useEffect(() => {
     if (staffRole) setActiveSection(staffRole === "admin" ? "overview" : "team-verification");
@@ -70,6 +69,12 @@ function AdminDashboard({ user, onLogout }) {
   };
 
   const navigateTo = (section) => {
+    const adminSections = ["overview", "registrations", "team-verification", "announcements", "sponsors", "mentors"];
+    if (!adminSections.includes(section) || (staffRole !== "admin" && section !== "team-verification")) {
+      setActiveSection(staffRole === "admin" ? "overview" : "team-verification");
+      setMobileNavOpen(false);
+      return;
+    }
     setActiveSection(section);
     setMobileNavOpen(false);
     setError("");
@@ -169,13 +174,12 @@ function AdminDashboard({ user, onLogout }) {
     if (!code) { setError("Please enter a Team Code."); return; }
     setLoading(true); setError(""); setSuccess(""); setTeam(null); setMembers([]); setPreviewDocument(null);
     try {
-      const { data: staffRole, error: authError } = await supabase.rpc("get_my_staff_role");
-      if (authError || !["admin", "coordinator"].includes(staffRole)) {
-        throw new Error("You are not authorized to access registration data.");
+      if (!["admin", "coordinator"].includes(staffRole)) {
+        throw new Error("You are not authorized to verify teams.");
       }
-      const { data: teamData, error: teamError } = await supabase
-        .from("registrations").select("*").eq("team_code", code).maybeSingle();
+      const { data, error: teamError } = await supabase.rpc("get_team_for_verification", { p_team_code: code });
       if (teamError) throw teamError;
+      const teamData = Array.isArray(data) ? data[0] : data;
       if (!teamData) throw new Error(`No team found with Team Code "${code}".`);
 
       const participantData = Array.isArray(teamData.members) ? teamData.members : [];
@@ -200,8 +204,8 @@ function AdminDashboard({ user, onLogout }) {
   const validateTeamForApproval = () => {
     if (!team || !user) return false;
     const participantCount = members.length + 1;
-    if (participantCount < 3 || participantCount > 4) {
-      setError("A team must have 3 or 4 participants before approval.");
+    if (participantCount !== REQUIRED_TEAM_SIZE) {
+      setError(`A team must have exactly ${REQUIRED_TEAM_SIZE} participants before approval.`);
       return false;
     }
     if (!team.leaderIdCardUrl || members.some((member) => !member.idCardUrl)) {
@@ -280,7 +284,7 @@ function AdminDashboard({ user, onLogout }) {
 
   useEffect(() => {
     const modalOpen =
-      showApprovalModal || Boolean(previewDocument);
+      showApprovalModal || showRejectModal || Boolean(previewDocument);
 
     if (!modalOpen) {
       document.body.style.overflow = "";
@@ -297,6 +301,7 @@ function AdminDashboard({ user, onLogout }) {
         return;
       }
 
+      if (showRejectModal && !rejecting) { setShowRejectModal(false); return; }
       if (showApprovalModal && !approving) {
         closeApprovalModal();
       }
@@ -317,6 +322,8 @@ function AdminDashboard({ user, onLogout }) {
     };
   }, [
     showApprovalModal,
+    showRejectModal,
+    rejecting,
     previewDocument,
     approving,
   ]);
@@ -331,8 +338,7 @@ function AdminDashboard({ user, onLogout }) {
     if (!team || !user || approving) return;
     setApproving(true); setError(""); setSuccess("");
     try {
-      const { data: staffRole, error: authError } = await supabase.rpc("get_my_staff_role");
-      if (authError || !["admin", "coordinator"].includes(staffRole)) {
+      if (!["admin", "coordinator"].includes(staffRole)) {
         throw new Error("You are not authorized to approve teams.");
       }
       const { error: approvalError } = await supabase.rpc(
@@ -340,7 +346,7 @@ function AdminDashboard({ user, onLogout }) {
         { p_team_code: team.team_code }
       );
       if (approvalError) throw approvalError;
-      setTeam((previous) => ({ ...previous, status: "approved" }));
+      setTeam((previous) => ({ ...previous, status: "approved", reviewed_by: user.id, reviewed_at: new Date().toISOString() }));
       setShowApprovalModal(false);
       setSuccess(`${team.team_name} has been approved successfully.`);
     } catch (err) {
@@ -356,6 +362,20 @@ function AdminDashboard({ user, onLogout }) {
    * LOGOUT
    * =========================================================
    */
+
+  const confirmRejection = async () => {
+    if (!team || rejecting || team.status !== "pending") return;
+    setRejecting(true); setError(""); setSuccess("");
+    try {
+      const { error: rejectError } = await supabase.rpc("reject_synapse_team", { p_team_code: team.team_code, p_reason: rejectReason.trim() || null });
+      if (rejectError) throw rejectError;
+      setTeam((previous) => ({ ...previous, status: "rejected", rejection_reason: rejectReason.trim() || null, reviewed_by: user.id, reviewed_at: new Date().toISOString() }));
+      setShowRejectModal(false); setRejectReason("");
+      setSuccess(`${team.team_name} has been rejected.`);
+    } catch (err) {
+      setError(err.message || "Unable to reject this team.");
+    } finally { setRejecting(false); }
+  };
 
   const handleLogout = async () => {
     await supabase.auth.signOut();
@@ -403,7 +423,7 @@ function AdminDashboard({ user, onLogout }) {
             <strong>SYNAPSE</strong>
 
             <span>
-              COORDINATOR PANEL
+              {staffRole === "admin" ? "ADMIN PANEL" : "COORDINATOR PANEL"}
             </span>
           </div>
 
@@ -414,7 +434,7 @@ function AdminDashboard({ user, onLogout }) {
           <div className="admin-user">
 
             <span>
-              AUTHORIZED COORDINATOR
+              {staffRole === "admin" ? "AUTHORIZED ADMIN" : "AUTHORIZED COORDINATOR"}
             </span>
 
             <strong>
@@ -1113,18 +1133,16 @@ function AdminDashboard({ user, onLogout }) {
 
             <div className="admin-approval">
 
-              {team.status === "approved" ? (
+              {team.status === "approved" || team.status === "rejected" ? (
 
                 <div className="admin-approved-state">
 
                   <strong>
-                    ✓ TEAM APPROVED
+                    {team.status === "approved" ? "✓ TEAM APPROVED" : "✕ TEAM REJECTED"}
                   </strong>
 
                   <span>
-                    This team is officially
-                    participating in Synapse
-                    Hackathon 2026.
+                    {team.status === "approved" ? "This team is officially participating in SYNAPSE Hackathon 2027." : (team.rejection_reason || "This team was rejected after verification.")}
                   </span>
 
                 </div>
@@ -1167,7 +1185,7 @@ function AdminDashboard({ user, onLogout }) {
                       ✓
                     </span>
                   </button>
-
+                  <button type="button" className="admin-reject-button" onClick={() => setShowRejectModal(true)} disabled={approving || rejecting}>REJECT TEAM</button>
                 </>
 
               )}
@@ -1386,6 +1404,24 @@ function AdminDashboard({ user, onLogout }) {
       {/* =====================================================
           DOCUMENT PREVIEW MODAL
       ===================================================== */}
+
+      {showRejectModal && team && (
+        <div className="admin-modal-overlay" role="presentation">
+          <section className="admin-approval-modal" role="dialog" aria-modal="true" aria-labelledby="reject-modal-title">
+            <div className="admin-modal-content">
+              <span className="admin-modal-eyebrow">TEAM REVIEW</span>
+              <h2 id="reject-modal-title">Reject this team?</h2>
+              <p className="admin-modal-description">This will mark {team.team_code} as rejected. Only pending teams can be rejected.</p>
+              <label className="admin-rejection-reason-label" htmlFor="rejection-reason">Reason (optional)</label>
+              <textarea id="rejection-reason" value={rejectReason} maxLength={1000} onChange={(event) => setRejectReason(event.target.value)} placeholder="Add a reason (optional)" rows={4} />
+            </div>
+            <div className="admin-modal-actions">
+              <button type="button" className="admin-modal-cancel" onClick={() => setShowRejectModal(false)} disabled={rejecting}>CANCEL</button>
+              <button type="button" className="admin-modal-confirm admin-reject-confirm" onClick={confirmRejection} disabled={rejecting}>{rejecting ? "REJECTING..." : "CONFIRM REJECTION"}</button>
+            </div>
+          </section>
+        </div>
+      )}
 
       {previewDocument && (
 
