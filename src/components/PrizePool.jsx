@@ -4,19 +4,19 @@ const prizes = [
   {
     position: "01",
     title: "WINNER",
-    amount: "TBA",
+    amount: "₹25,000",
     icon: Trophy,
   },
   {
     position: "02",
     title: "RUNNER UP",
-    amount: "TBA",
+    amount: "₹10,000",
     icon: Medal,
   },
   {
     position: "03",
     title: "SECOND RUNNER UP",
-    amount: "TBA",
+    amount: "₹5,000",
     icon: Award,
   },
 ];
@@ -28,7 +28,7 @@ function PrizePool() {
         <div>
           <p className="card-label">TOTAL PRIZE POOL</p>
 
-          <h2 className="prize-total">TO BE ANNOUNCED</h2>
+          <h2 className="prize-total">₹45,000</h2>
         </div>
 
         <div className="prize-icon">
