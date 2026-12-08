@@ -4685,7 +4685,7 @@ input:focus-visible {
 
 /* Fixed staff navigation and shared section refresh action */
 @media (min-width: 701px) {
-  .syn-admin-sidebar { position:fixed; top:82px; bottom:0; left:0; height:auto; overflow-y:auto; overscroll-behavior:contain; scrollbar-width:thin; z-index:20; }
+  .syn-admin-sidebar { position:fixed; top:72px; bottom:0; left:0; height:auto; overflow-y:auto; overscroll-behavior:contain; scrollbar-width:thin; z-index:20; }
   .syn-admin-content-area { margin-left:252px; }
 }
 .admin-page-actions { display:flex; align-items:center; justify-content:flex-end; flex:0 0 auto; gap:10px; }
@@ -4696,8 +4696,12 @@ input:focus-visible {
 @media (max-width:700px) { .admin-page-actions { width:100%; justify-content:flex-start; flex-wrap:wrap; } }
 
 
-/* Keep the dashboard header aligned with the fixed desktop sidebar */
-.admin-dashboard-header { position:sticky; top:0; z-index:30; }
+/* Pin the complete admin shell while keeping the workspace independently scrollable. */
+.admin-dashboard-header { position:fixed; top:0; left:0; right:0; width:100%; z-index:1000; }
+.syn-admin-layout { padding-top:72px; }
+@media (min-width:701px) {
+  .syn-admin-sidebar { top:72px; }
+}
 @media (min-width:701px) and (max-width:900px) {
   .syn-admin-sidebar { width:220px; flex-basis:220px; }
   .syn-admin-content-area { margin-left:220px; }
