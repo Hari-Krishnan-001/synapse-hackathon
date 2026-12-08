@@ -16,7 +16,7 @@ const json = (body: unknown, status = 200) =>
   new Response(JSON.stringify(body), { status, headers: { ...corsHeaders, "Content-Type": "application/json" } });
 const isEmail = (value: unknown) => typeof value === "string" &&
   value === value.trim() && value === value.toLowerCase() &&
-  /^[a-z0-9._%+-]+@[a-z0-9.-]+\\.[a-z]{2,}$/.test(value) &&
+  /^[a-z0-9._%+-]+@[a-z0-9-]+(?:\\.[a-z0-9-]+)*\\.[a-z]{2,}$/.test(value) &&
   !value.split("@")[1].startsWith(".") && !value.split("@")[1].endsWith(".") &&
   !value.split("@")[1].includes("..");
 const isIndianPhone = (value: unknown) => typeof value === "string" && /^[6-9]\d{9}$/.test(value.trim());
