@@ -4694,3 +4694,11 @@ input:focus-visible {
 .syn-admin-refresh:disabled { opacity:.55; cursor:not-allowed; }
 .syn-admin-refresh .is-spinning { animation:registrations-spin 1s linear infinite; }
 @media (max-width:700px) { .admin-page-actions { width:100%; justify-content:flex-start; flex-wrap:wrap; } }
+
+
+/* Keep the dashboard header aligned with the fixed desktop sidebar */
+.admin-dashboard-header { position:sticky; top:0; z-index:30; }
+@media (min-width:701px) and (max-width:900px) {
+  .syn-admin-sidebar { width:220px; flex-basis:220px; }
+  .syn-admin-content-area { margin-left:220px; }
+}
