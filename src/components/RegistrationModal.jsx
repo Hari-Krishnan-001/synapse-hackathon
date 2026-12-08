@@ -46,6 +46,12 @@ function RegistrationModal({ isOpen, onClose }) {
       phone: "",
       idCard: null,
     },
+    {
+      name: "",
+      email: "",
+      phone: "",
+      idCard: null,
+    },
   ]);
 
   const [transactionId, setTransactionId] = useState("");
@@ -215,29 +221,7 @@ function RegistrationModal({ isOpen, onClose }) {
     setPaymentScreenshot(file);
   };
 
-  const addMember = () => {
-    if (members.length < 3) {
-      setMembers((previous) => [
-        ...previous,
-        {
-          name: "",
-          email: "",
-          phone: "",
-          idCard: null,
-        },
-      ]);
-    }
-  };
-
-  const removeMember = (index) => {
-    if (members.length > 2) {
-      setMembers((previous) =>
-        previous.filter(
-          (_, memberIndex) => memberIndex !== index
-        )
-      );
-    }
-  };
+  // Team size is fixed at four participants: one leader and three members.
 
   const copyUpiId = async () => {
     try {
@@ -732,21 +716,11 @@ function RegistrationModal({ isOpen, onClose }) {
                     </span>
                   </div>
 
-                  {members.length < 3 && (
-                    <button
-                      type="button"
-                      className="add-member-button"
-                      onClick={addMember}
-                    >
-                      <Plus size={16} />
-                      Add Member
-                    </button>
-                  )}
+
                 </div>
 
                 <p className="registration-helper">
-                  A team must have 3–4 participants
-                  including the team leader.
+                  Each team must have exactly 4 participants, including the team leader.
                 </p>
 
                 <div className="registration-members">
@@ -761,22 +735,7 @@ function RegistrationModal({ isOpen, onClose }) {
                             Member {index + 2}
                           </strong>
 
-                          {members.length > 2 && (
-                            <button
-                              type="button"
-                              className="remove-member-button"
-                              onClick={() =>
-                                removeMember(
-                                  index
-                                )
-                              }
-                              aria-label={`Remove Member ${
-                                index + 2
-                              }`}
-                            >
-                              <Trash2 size={15} />
-                            </button>
-                          )}
+}
                         </div>
 
                         <div className="registration-grid">
