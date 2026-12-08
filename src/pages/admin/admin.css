@@ -4681,3 +4681,16 @@ input:focus-visible {
     padding: 0 13px;
   }
 }
+
+
+/* Fixed staff navigation and shared section refresh action */
+@media (min-width: 701px) {
+  .syn-admin-sidebar { position:fixed; top:82px; bottom:0; left:0; height:auto; overflow-y:auto; overscroll-behavior:contain; scrollbar-width:thin; z-index:20; }
+  .syn-admin-content-area { margin-left:252px; }
+}
+.admin-page-actions { display:flex; align-items:center; justify-content:flex-end; flex:0 0 auto; gap:10px; }
+.syn-admin-refresh { display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:42px; padding:0 14px; border:1px solid rgba(255,255,255,.12); border-radius:9px; background:rgba(255,255,255,.035); color:#d8d3dd; font-size:12px; font-weight:700; cursor:pointer; transition:all .18s ease; }
+.syn-admin-refresh:hover:not(:disabled) { border-color:rgba(255,75,155,.55); background:rgba(255,45,138,.09); color:#fff; }
+.syn-admin-refresh:disabled { opacity:.55; cursor:not-allowed; }
+.syn-admin-refresh .is-spinning { animation:registrations-spin 1s linear infinite; }
+@media (max-width:700px) { .admin-page-actions { width:100%; justify-content:flex-start; flex-wrap:wrap; } }
