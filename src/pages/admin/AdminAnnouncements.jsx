@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { supabase } from "../../lib/supabase";
 import "./admin-announcements.css";
 
-function AdminAnnouncements({ user }) {
+function AdminAnnouncements({ user, refreshKey = 0 }) {
   const [title, setTitle] = useState("");
   const [content, setContent] = useState("");
   const [announcements, setAnnouncements] = useState([]);
@@ -47,7 +47,7 @@ function AdminAnnouncements({ user }) {
 
   useEffect(() => {
     loadAnnouncements();
-  }, []);
+  }, [refreshKey]);
 
   const resetForm = () => {
     setTitle("");
