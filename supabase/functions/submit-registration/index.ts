@@ -1,4 +1,5 @@
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+import { validateRegistrationRules } from "../_shared/registrationValidation.js";
 
 // Keep synchronized with src/lib/registrationConfig.js (MIN_TEAM_SIZE, MAX_TEAM_SIZE,
 // REGISTRATION_FEE_PER_PERSON, registrationFee) and supabase/manual/01-role-and-registration.sql.
@@ -64,16 +65,17 @@ Deno.serve(async (req: Request) => {
       return json({ error: "Invalid email format or participant details. Use lowercase email addresses in the format name@example.com and valid 10-digit Indian mobile numbers." }, 400);
     }
 
-    const normalizedEmails = people.map((person) => String(person.email).trim().toLowerCase());
-    if (new Set(normalizedEmails).size !== people.length) {
-      return json({ error: "Each participant must use a different email address." }, 400);
-    }
-
     const participantCount = people.length;
+    const validationError = validateRegistrationRules({
+      participantCount,
+      paymentAmount: payload.paymentAmount,
+      emails: people.map((person) => String(person.email)),
+      minTeamSize: MIN_TEAM_SIZE,
+      maxTeamSize: MAX_TEAM_SIZE,
+      feePerPerson: REGISTRATION_FEE_PER_PERSON,
+    });
+    if (validationError) return json({ error: validationError }, 400);
     const expectedPayment = REGISTRATION_FEE_PER_PERSON * participantCount;
-    if (Number(payload.paymentAmount) !== expectedPayment) {
-      return json({ error: `The registration fee must be ₹${expectedPayment} for a team of ${people.length}.` }, 400);
-    }
 
     const files = [
       { key: "leaderId", folder: "leader-id" },
