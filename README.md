@@ -14,13 +14,13 @@ A React-based event website and coordinator dashboard for **SYNAPSE Hackathon 20
 - Team registration modal
 
 ### Team Registration
-The registration interface collects team details for 3–4 participants, including contact information and ID proofs. It also includes payment instructions, transaction ID entry, and payment screenshot upload.
+The registration interface requires 4 or 5 participants in total, including the team leader. The fee is ₹400 per participant: ₹1,600 for a 4-person team or ₹2,000 for a 5-person team. Emails are normalized to lowercase and must be valid and unique within a team and across pending/approved registrations. Rejected teams may re-register.
 
 The current code integrates with Supabase and expects a Storage bucket named registration-documents. Registration fee and payment details are configured in source code; verify them before reusing this project for another event.
 
 ### Coordinator Area
 - Coordinator sign-in through Supabase Auth
-- Authorization check through the is_authorized_coordinator Supabase RPC function
+- Role authorization through the get_my_staff_role Supabase RPC function
 - Admin dashboard and content-management interfaces
 - Announcement and mentor management screens
 

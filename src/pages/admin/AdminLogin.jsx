@@ -47,7 +47,7 @@ function AdminLogin({ onLogin }) {
         );
       }
 
-      onLogin?.(data.user);
+      onLogin?.(data.user, staffRole);
     } catch (err) {
       setError(err.message || "Login failed.");
     } finally {
