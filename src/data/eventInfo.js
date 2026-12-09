@@ -47,7 +47,7 @@ export const judgingCriteria = [
 // PLACEHOLDER - replace with real details
 export const eventContact = {
   name: "Event Coordination Team",
-  email: "synapse@example.com",
+  email: "cep.synapse.2027@gmail.com",
   phone: "+91 00000 00000",
 };
 
