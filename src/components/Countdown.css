@@ -1,9 +1,3 @@
-@property --cd-angle {
-  syntax: "<angle>";
-  inherits: false;
-  initial-value: 0deg;
-}
-
 .app .countdown-section {
   position: relative;
   z-index: 4;
@@ -23,12 +17,12 @@
 .cd-card.is-entered { opacity: 1; transform: translateY(0); }
 .cd-card::before {
   content:"";position:absolute;z-index:4;inset:0;padding:1px;border-radius:inherit;
-  background:conic-gradient(from var(--cd-angle),transparent 0 62%,var(--pink) 72%,var(--orange) 82%,transparent 91%);
+  background:conic-gradient(from 0deg,transparent 0 62%,var(--pink) 72%,var(--orange) 82%,transparent 91%);
   -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
   -webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none;
   animation:cd-border-turn 6s linear infinite;
 }
-@keyframes cd-border-turn { to { --cd-angle:360deg; } }
+@keyframes cd-border-turn { to { transform:rotate(360deg); } }
 @supports not (background:conic-gradient(from 1deg,red,blue)) {
   .cd-card::before { background:linear-gradient(115deg,var(--pink),var(--orange));animation:none; }
 }
@@ -79,8 +73,8 @@
 .cd-unit-progress>span { display:block;width:100%;height:100%;transform-origin:left center;background:linear-gradient(90deg,var(--pink),var(--orange));box-shadow:0 0 7px rgba(255,0,110,.55); }
 .cd-separator { color:var(--coral);font:800 18px/1 "Space Grotesk",sans-serif;opacity:.8;animation:cd-colon-pulse 1s ease-in-out infinite; }
 @keyframes cd-colon-pulse { 50% { opacity:.3; } }
-.cd-unit--seconds { animation:cd-tick-glow 1s ease-in-out infinite; }
-@keyframes cd-tick-glow { 50% { box-shadow:inset 0 0 20px rgba(255,0,110,.12),0 0 13px rgba(255,0,110,.12); } }
+.cd-unit--seconds::after { content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,rgba(255,0,110,.13),transparent 72%);opacity:0;animation:cd-tick-glow 1s ease-in-out infinite; }
+@keyframes cd-tick-glow { 50% { opacity:.65; } }
 .cd-footer { padding-top:8px;border-top:1px solid rgba(255,255,255,.08);color:var(--text-muted);font-size:8px;font-weight:800;letter-spacing:.13em; }
 .cd-footer>span:last-child { display:inline-flex;align-items:center;gap:5px;text-align:right;white-space:nowrap; }
 .cd-footer-rule { flex:1;height:1px;background:linear-gradient(90deg,var(--pink),var(--orange));opacity:.3; }
@@ -147,7 +141,7 @@
   .cd-copy h2 { font-size:18px; }
 }
 @media (prefers-reduced-motion:reduce) {
-  .cd-card,.cd-card::before,.cd-particle,.cd-number,.cd-sheen,.cd-burst i,.cd-separator,.cd-unit--seconds {
+  .cd-card,.cd-card::before,.cd-particle,.cd-number,.cd-sheen,.cd-burst i,.cd-separator,.cd-unit--seconds::after {
     animation:none!important;transition:none!important;
   }
   .cd-card { opacity:1;transform:none; }
