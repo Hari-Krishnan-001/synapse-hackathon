@@ -14,7 +14,7 @@ A React-based event website and coordinator dashboard for **SYNAPSE Hackathon 20
 - Team registration modal
 
 ### Team Registration
-The registration interface requires 4 or 5 participants in total, including the team leader (one leader plus three required members, with one optional fifth participant). The fee is ₹400 per participant: ₹1,600 for a 4-person team or ₹2,000 for a 5-person team. The displayed and submitted amount is calculated as `₹400 × actual participant count`. The fifth participant is stored in the `fifth_member` JSONB column; the full participant list remains in `members` for dashboard compatibility. Participant email addresses must be lowercase, validly formatted, unique within the team, and globally unique across every registration (including pending, approved, and rejected teams). The database uses transaction-scoped advisory locks while checking all existing leader/member email fields to prevent concurrent duplicate submissions. ID proofs and payment screenshot are uploaded to the private registration-documents bucket.
+The registration interface requires 4 or 5 participants in total, including the team leader (one leader plus three required members, with one optional fifth participant). The fee is ₹400 per participant: ₹1,600 for a 4-person team or ₹2,000 for a 5-person team. The displayed and submitted amount is calculated as `₹400 × actual participant count`. The fifth participant is stored in the `fifth_member` JSONB column; the full participant list remains in `members` for dashboard compatibility. Participant email addresses are normalized to lowercase before validation and storage, must be validly formatted and unique within the team, and must be globally unique across pending and approved registrations. The database uses transaction-scoped advisory locks while checking all existing leader/member email fields to prevent concurrent duplicate submissions. ID proofs and payment screenshot are uploaded to the private registration-documents bucket.
 
 Shared frontend constants and the `registrationFee(participantCount)` helper are in `src/lib/registrationConfig.js`. Keep them synchronized with supabase/functions/submit-registration/index.ts and supabase/manual/01-role-and-registration.sql.
 
@@ -74,11 +74,11 @@ The source code expects:
 
 The complete database schema and RLS policies are not documented in this repository. Configure and verify them in your own Supabase project; the frontend does not create the entire schema automatically.
 
-## Email uniqueness rollout note\n\nBefore applying the updated registration function, inspect existing registrations for duplicate normalized email addresses. Resolve any legacy duplicates manually before rollout; the function blocks new registrations using any existing email, regardless of team status. No existing registration is automatically modified.\n\n## Manual Supabase rollout
+## Email uniqueness rollout note\n\nBefore applying the updated registration function, inspect existing registrations for duplicate normalized email addresses. Resolve any legacy duplicates manually before rollout; the function blocks new registrations using emails from pending and approved teams, while rejected teams do not block re-registration. No existing registration is automatically modified.\n\n## Manual Supabase rollout
 
 Run `supabase/manual/00-inspect-status.sql` first. Then apply `01-role-and-registration.sql`, `02-storage-admin-only.sql`, and `03-least-privilege-grants.sql`. Deploy the frontend and Edge Function and verify coordinator team lookup before applying `04-lock-team-read-to-admin.sql`. **That fourth SQL file must be run last** because it removes coordinator SELECT access to the registrations and approved_teams tables. Each SQL file includes a rollback section.
 
-Deploy the Edge Function from the repository root with `supabase functions deploy submit-registration --project-ref ffpizoxuccpexeinkgjr`. Keep the service-role secret configured only in Supabase function secrets, never in VITE_ variables.
+Deploy the Edge Function from the repository root with `supabase functions deploy submit-registration --project-ref ffpizoxuccpexeinkgjr --no-verify-jwt`. This endpoint is public by design (the site uses a publishable key, not a user JWT), so JWT verification must stay OFF; after deploying, confirm in the Supabase dashboard (Edge Functions > submit-registration) that JWT verification is disabled. Keep the service-role secret configured only in Supabase function secrets, never in VITE_ variables.
 
 ## Getting Started
 ~~~bash
