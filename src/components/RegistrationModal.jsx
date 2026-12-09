@@ -715,8 +715,7 @@ function RegistrationModal({ isOpen, onClose }) {
                     <Users size={18} />
 
                     <span>
-                      TEAM MEMBERS (
-                      {teamSize}/5)
+                      TEAM MEMBERS ({activeMembers.length})
                     </span>
                   </div>
 
