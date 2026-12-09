@@ -830,7 +830,7 @@ function RegistrationModal({ isOpen, onClose }) {
                                   event.target.value.slice(0, 100)
                                 )
                               }
-                              placeholder="Member name" maxLength={100}
+                              placeholder="Member name"
                               maxLength={100}
                               required
                             />
