@@ -2,7 +2,8 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 
 // Keep synchronized with src/lib/registrationConfig.js and
 // supabase/manual/01-role-and-registration.sql.
-const REQUIRED_TEAM_SIZE = 4;
+const MIN_TEAM_SIZE = 4;
+const MAX_TEAM_SIZE = 5;
 const REGISTRATION_FEE_PER_PERSON = 400;
 const MAX_FILE_SIZE = 5 * 1024 * 1024;
 const ALLOWED_MIME_TYPES = new Set(["image/jpeg", "image/png", "image/webp", "application/pdf"]);
@@ -51,8 +52,8 @@ Deno.serve(async (req: Request) => {
       if (value.trim().length > 200) return json({ error: `${key} is too long.` }, 400);
     }
 
-    if (!Array.isArray(payload.members) || payload.members.length !== REQUIRED_TEAM_SIZE - 1) {
-      return json({ error: `A team must contain exactly ${REQUIRED_TEAM_SIZE} participants including the leader.` }, 400);
+    if (!Array.isArray(payload.members) || (payload.members.length !== MIN_TEAM_SIZE - 1 && payload.members.length !== MAX_TEAM_SIZE - 1)) {
+      return json({ error: `A team must contain ${MIN_TEAM_SIZE} or ${MAX_TEAM_SIZE} participants including the leader.` }, 400);
     }
 
     const people = [{ name: payload.leaderName, email: payload.leaderEmail, phone: payload.leaderPhone }, ...payload.members as Array<Record<string, unknown>>];
@@ -64,13 +65,13 @@ Deno.serve(async (req: Request) => {
     }
 
     const normalizedEmails = people.map((person) => String(person.email).trim().toLowerCase());
-    if (new Set(normalizedEmails).size !== REQUIRED_TEAM_SIZE) {
+    if (new Set(normalizedEmails).size !== people.length) {
       return json({ error: "Each participant must use a different email address." }, 400);
     }
 
-    const expectedPayment = REQUIRED_TEAM_SIZE * REGISTRATION_FEE_PER_PERSON;
+    const expectedPayment = people.length * REGISTRATION_FEE_PER_PERSON;
     if (Number(payload.paymentAmount) !== expectedPayment) {
-      return json({ error: `The registration fee must be ₹${expectedPayment} for a team of ${REQUIRED_TEAM_SIZE}.` }, 400);
+      return json({ error: `The registration fee must be ₹${expectedPayment} for a team of ${people.length}.` }, 400);
     }
 
     const files = [
@@ -99,7 +100,7 @@ Deno.serve(async (req: Request) => {
 
     const leaderIdPath = await upload("leaderId", "leader-id");
     const memberPaths: string[] = [];
-    for (let index = 0; index < REQUIRED_TEAM_SIZE - 1; index++) {
+    for (let index = 0; index < payload.members.length; index++) {
       memberPaths.push(await upload(`memberId${index}`, `member-${index + 2}-id`));
     }
     const paymentPath = await upload("paymentScreenshot", "payment");
@@ -119,7 +120,7 @@ Deno.serve(async (req: Request) => {
       p_payment_transaction_id: String(payload.transactionId).trim(), p_payment_screenshot_path: paymentPath,
     });
     if (error) throw error;
-    return json({ success: true, teamCode: data.team_code, teamName: data.team_name, participants: REQUIRED_TEAM_SIZE, amount: expectedPayment });
+    return json({ success: true, teamCode: data.team_code, teamName: data.team_name, participants: people.length, amount: expectedPayment });
   } catch (error) {
     if (createdId) await admin.from("registrations").delete().eq("id", createdId);
     if (uploadedPaths.length) await admin.storage.from("registration-documents").remove(uploadedPaths);
