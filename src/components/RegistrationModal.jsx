@@ -12,7 +12,7 @@ import {
 } from "lucide-react";
 import { supabase } from "../lib/supabase";
 import "../styles/registration.css";
-import { REGISTRATION_FEE_PER_PERSON } from "../lib/registrationConfig";
+import { MIN_TEAM_SIZE, MAX_TEAM_SIZE, DEFAULT_TEAM_SIZE, REGISTRATION_FEE_PER_PERSON, registrationFee } from "../lib/registrationConfig";
 
 const WHATSAPP_GROUP_URL =
   "https://chat.whatsapp.com/F6seXvDO7b21g2Mt2gRQJi?s=cl&p=a&ilr=0";
@@ -57,7 +57,7 @@ function RegistrationModal({ isOpen, onClose }) {
     idCard: null
   }
 ]);
-  const [teamSize, setTeamSize] = useState(4);
+  const [teamSize, setTeamSize] = useState(DEFAULT_TEAM_SIZE);
 
   const [transactionId, setTransactionId] = useState("");
   const [paymentCompleted, setPaymentCompleted] = useState(false);
@@ -108,8 +108,7 @@ function RegistrationModal({ isOpen, onClose }) {
 
   const activeMembers = members.slice(0, teamSize - 1);
   const totalParticipants = teamSize;
-  const totalAmount =
-    totalParticipants * REGISTRATION_FEE_PER_PERSON;
+  const totalAmount = registrationFee(totalParticipants);
 
   const isValidIndianPhone = (value) => /^[6-9]\d{9}$/.test(String(value || "").replace(/\D/g, ""));
   const getEmailError = (value) => {
@@ -129,9 +128,9 @@ function RegistrationModal({ isOpen, onClose }) {
     const seen = new Set();
     entries.forEach(([key, value]) => {
       const normalized = value.trim().toLowerCase();
-      if (!normalized || errors[key]) return;
+      if (!normalized) return;
       if (seen.has(normalized)) errors[key] = "This email is already used by another participant in this team.";
-      seen.add(normalized);
+      else seen.add(normalized);
     });
     return errors;
   };
@@ -252,7 +251,7 @@ function RegistrationModal({ isOpen, onClose }) {
     setPaymentScreenshot(file);
   };
 
-  // Team size is fixed at four participants: one leader and three members.
+  // Three participant records are required; the fourth member record is optional for a five-person team.
 
   const copyUpiId = async () => {
     try {
@@ -311,7 +310,7 @@ function RegistrationModal({ isOpen, onClose }) {
     idCard: null
   }
 ]);
-    setTeamSize(4);
+    setTeamSize(DEFAULT_TEAM_SIZE);
 
     setTransactionId("");
     setPaymentCompleted(false);
@@ -783,21 +782,26 @@ function RegistrationModal({ isOpen, onClose }) {
 
                 </div>
 
-                <div className="registration-team-size-picker" role="group" aria-label="Choose team size">
-                  <span>TEAM SIZE</span>
-                  {[4, 5].map((size) => (
-                    <button key={size} type="button"
-                      className={teamSize === size ? "registration-team-size-option active" : "registration-team-size-option"}
-                      aria-pressed={teamSize === size}
-                      onClick={() => { setTeamSize(size); setError(""); setEmailErrors({}); }}>
-                      {size} Members
-                    </button>
-                  ))}
-                </div>
-
                 <p className="registration-helper">
-                  Teams must have 4 or 5 participants, including the team leader.
+                  Teams must have {MIN_TEAM_SIZE} or {MAX_TEAM_SIZE} participants in total, including the team leader.
                 </p>
+                {teamSize === MIN_TEAM_SIZE ? (
+                  <button
+                    type="button"
+                    className="registration-team-size-option"
+                    onClick={() => { setTeamSize(MAX_TEAM_SIZE); setError(""); setEmailErrors({}); }}
+                  >
+                    + Add 5th participant
+                  </button>
+                ) : (
+                  <button
+                    type="button"
+                    className="registration-team-size-option"
+                    onClick={() => { setTeamSize(MIN_TEAM_SIZE); setError(""); setEmailErrors({}); }}
+                  >
+                    − Remove 5th participant
+                  </button>
+                )}
 
                 <div className="registration-members">
                   {activeMembers.map(
