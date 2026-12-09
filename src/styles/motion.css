@@ -34,3 +34,31 @@
 @keyframes splash-out{to{opacity:0;visibility:hidden;pointer-events:none}}
 @media (max-width:700px){.hero-arena-pulse{left:76%;top:48%;width:76vw;opacity:.6}.motion-ambient span,.motion-ambient i{width:72vw;height:72vw;filter:blur(70px)}}
 @media (prefers-reduced-motion:reduce){.motion-scroll-progress,.motion-ambient,.motion-neural-divider,.hero-arena-pulse,.hero-load-reveal,.motion-reveal,.motion-heading-line,.hero-register-button,.hero-register-button::after,.motion-intro-splash{animation:none!important;transition:none!important}.motion-reveal{opacity:1!important;transform:none!important}.motion-heading-line{transform:none!important}.motion-ambient,.motion-neural-divider,.hero-arena-pulse,.motion-intro-splash{display:none!important}.hero-register-button{transform:none!important}}
+
+/* Section separators and section-specific motion. */
+.motion-neural-separator{position:relative;width:min(76%,980px);height:1px;margin:0 auto;overflow:hidden;pointer-events:none;opacity:.42;background:linear-gradient(90deg,transparent,rgba(255,0,110,.24),rgba(255,138,0,.2),transparent)}
+.motion-neural-separator::after{content:"";position:absolute;inset:0 auto 0 -12%;width:12%;background:linear-gradient(90deg,transparent,var(--pink),var(--orange),transparent);animation:neural-travel 8s ease-in-out infinite}
+@keyframes neural-travel{0%,18%{transform:translateX(0);opacity:0}35%{opacity:1}82%,100%{transform:translateX(1000%);opacity:0}}
+.motion-ambient::after{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.16) .45px,transparent .6px);background-size:4px 4px;opacity:.12;mix-blend-mode:soft-light}
+.track-icon svg{transition:transform .35s cubic-bezier(.2,.8,.2,1),filter .35s ease}
+.track-card:hover .track-icon svg{transform:rotate(-9deg) scale(1.14);filter:drop-shadow(0 0 8px var(--pink))}
+.schedule-list::before{transform:scaleY(0);transform-origin:top;transition:transform 1.2s cubic-bezier(.2,.75,.25,1)}
+.schedule-list.schedule-line-drawn::before{transform:scaleY(1)}
+.schedule-item .schedule-marker{transition:border-color .3s ease,box-shadow .3s ease,background .3s ease}
+.schedule-item-active .schedule-marker{border-color:var(--orange);box-shadow:0 0 0 7px #07060d,0 0 20px rgba(255,0,110,.3);background:rgba(255,0,110,.08)}
+.prize-main-card.featured::after{content:"";position:absolute;inset:-60% -30%;pointer-events:none;background:linear-gradient(110deg,transparent 42%,rgba(255,255,255,.075) 50%,transparent 58%);transform:translateX(-80%);animation:prize-shimmer 7s ease-in-out infinite}
+@keyframes prize-shimmer{0%,72%{transform:translateX(-80%)}88%,100%{transform:translateX(80%)}}
+.mentor-image{opacity:.82;filter:grayscale(100%) blur(7px);transition:opacity .55s ease,filter .55s ease,transform .5s ease}
+.mentor-image.is-image-loaded{opacity:1;filter:grayscale(100%) blur(0)}
+.mentor-card:hover .mentor-image.is-image-loaded{filter:grayscale(0%) blur(0)}
+.mentor-image-wrapper::after{content:"";position:absolute;inset:12% 18%;border-radius:50%;background:var(--pink);filter:blur(55px);opacity:0;pointer-events:none;transition:opacity .35s ease}
+.mentor-card:hover .mentor-image-wrapper::after{opacity:.13}
+.partners-marquee{position:relative;overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
+.partners-track{display:flex;align-items:stretch;gap:12px;width:max-content;animation:sponsor-marquee 34s linear infinite}
+.partners-marquee:hover .partners-track{animation-play-state:paused}
+.partners-track .partner-card{width:190px;min-height:125px;flex:0 0 190px}
+@keyframes sponsor-marquee{to{transform:translateX(calc(-50% - 6px))}}
+.footer{overflow:hidden}
+.footer::before{content:"";position:absolute;top:0;left:0;width:100%;height:2px;background:var(--gradient-primary);transform:scaleX(0);transform-origin:left;animation:footer-line-draw 1.8s ease .3s forwards}
+@keyframes footer-line-draw{to{transform:scaleX(1)}}
+@media (prefers-reduced-motion:reduce){.motion-neural-separator::after,.partners-track,.prize-main-card.featured::after,.footer::before{animation:none!important}.partners-track{transform:none!important}.schedule-list::before{transform:none!important}.mentor-image{opacity:1;filter:grayscale(100%)!important}.mentor-image-wrapper::after{display:none}}

@@ -98,6 +98,8 @@ function Mentors() {
                     src={mentor.image_url}
                     alt={mentor.name}
                     className="mentor-image"
+                    loading="lazy"
+                    onLoad={(event) => event.currentTarget.classList.add("is-image-loaded")}
                   />
                 ) : (
                   <div className="mentor-placeholder">

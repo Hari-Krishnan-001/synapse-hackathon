@@ -364,7 +364,8 @@ img {
   position: absolute;
   inset: 0;
 
-  background-image: url("/images/hero-bg.webp");
+  background-image: url("/images/hero-bg.png");
+  background-image: image-set(url("/images/hero-bg.webp") type("image/webp"), url("/images/hero-bg.png") type("image/png"));
 
   background-size: cover;
   background-position: center calc(50% + 100px);

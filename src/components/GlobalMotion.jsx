@@ -101,6 +101,69 @@ export default function GlobalMotion() {
       document.querySelectorAll(".motion-reveal,.hero-load-reveal").forEach((node) => node.classList.add("is-revealed"));
     }
 
+    const sectionNodes = Array.from(document.querySelectorAll("main > section:not(.hero)"));
+    const separators = [];
+    sectionNodes.slice(1).forEach((section) => {
+      const divider = document.createElement("div");
+      divider.className = "motion-neural-separator";
+      divider.setAttribute("aria-hidden", "true");
+      section.parentNode.insertBefore(divider, section);
+      separators.push(divider);
+    });
+
+    const scheduleList = document.querySelector(".schedule-list");
+    let scheduleObserver;
+    if (scheduleList && MOTION.scheduleDraw && !reduceMotion.matches && "IntersectionObserver" in window) {
+      scheduleObserver = new IntersectionObserver(([entry]) => {
+        if (entry.isIntersecting) {
+          scheduleList.classList.add("schedule-line-drawn");
+          scheduleObserver.disconnect();
+        }
+      }, { threshold: 0.15 });
+      scheduleObserver.observe(scheduleList);
+    }
+    let scheduleItemObserver;
+    if (!reduceMotion.matches && "IntersectionObserver" in window) {
+      scheduleItemObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add("schedule-item-active");
+          observer.unobserve(entry.target);
+        });
+      }, { threshold: 0.35 });
+      document.querySelectorAll(".schedule-item").forEach((item) => scheduleItemObserver.observe(item));
+    }
+
+    const animatedPrizeNodes = new WeakSet();
+    let prizeObserver;
+    if (MOTION.prizeCountUp && !reduceMotion.matches && "IntersectionObserver" in window) {
+      prizeObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting || animatedPrizeNodes.has(entry.target)) return;
+          const node = entry.target;
+          const original = node.textContent.trim();
+          const match = original.match(/^(\\D*?)([\\d,]+)(\\D*)$/);
+          if (!match) { observer.unobserve(node); return; }
+          animatedPrizeNodes.add(node);
+          observer.unobserve(node);
+          const prefix = match[1], suffix = match[3];
+          const target = Number(match[2].replace(/,/g, ""));
+          const start = performance.now();
+          const duration = 1050;
+          const animate = (now) => {
+            const progress = Math.min(1, (now - start) / duration);
+            const eased = 1 - Math.pow(1 - progress, 4);
+            const value = Math.round(target * eased);
+            node.textContent = prefix + value.toLocaleString("en-IN") + suffix;
+            if (progress < 1) requestAnimationFrame(animate);
+            else node.textContent = original;
+          };
+          requestAnimationFrame(animate);
+        });
+      }, { threshold: 0.6 });
+      document.querySelectorAll(".prize-main-card h3,.special-award small").forEach((node) => prizeObserver.observe(node));
+    }
+
     const activeSections = ["about", "tracks", "schedule", "prizes", "mentors", "sponsors"];
     const activeObserver = !reduceMotion.matches && MOTION.activeNavigation && "IntersectionObserver" in window
       ? new IntersectionObserver((entries) => {
@@ -157,6 +220,10 @@ export default function GlobalMotion() {
       if (raf) cancelAnimationFrame(raf);
       revealObserver?.disconnect();
       activeObserver?.disconnect();
+      scheduleObserver?.disconnect();
+      scheduleItemObserver?.disconnect();
+      prizeObserver?.disconnect();
+      separators.forEach((divider) => divider.remove());
     };
   }, []);
 
