@@ -181,7 +181,7 @@ function About() {
 
         <style>{`
           .about-action-buttons{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
-          .about-action-button{display:inline-flex;align-items:center;justify-content:center;gap:18px;padding:14px 20px;border:1px solid rgba(255,255,255,.16);border-radius:7px;background:linear-gradient(110deg,#ed1765,#ff7043);color:#fff;font:700 13px/1.2 inherit;letter-spacing:.04em;cursor:pointer;transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}
+          .about-action-button{display:inline-flex;align-items:center;justify-content:center;gap:18px;padding:14px 20px;border:1px solid rgba(255,255,255,.16);border-radius:7px;background:linear-gradient(110deg,#ed1765,#ff7043);color:#fff;font-family:inherit;font-size:13px;line-height:1.2;font-weight:700;letter-spacing:.04em;cursor:pointer;transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}
           .about-action-button:hover{transform:translateY(-3px);box-shadow:0 12px 30px rgba(237,23,101,.24)}
           .about-action-secondary{background:rgba(255,255,255,.035);border-color:rgba(237,23,101,.55);color:#f5f2f7}
           .about-action-secondary:hover{border-color:#ff7043}
