@@ -4,7 +4,7 @@
 BEGIN;
 CREATE OR REPLACE FUNCTION private.synapse_registration_rules()
 RETURNS jsonb LANGUAGE sql IMMUTABLE SET search_path = ''
-AS $ SELECT pg_catalog.jsonb_build_object('min_team_size', 4, 'max_team_size', 5, 'fee_per_person', 400); $;
+AS $$ SELECT pg_catalog.jsonb_build_object('min_team_size', 4, 'max_team_size', 5, 'fee_per_person', 400); $$;
 REVOKE ALL ON FUNCTION private.synapse_registration_rules() FROM PUBLIC, anon, authenticated;
 
 ALTER TABLE public.registrations
