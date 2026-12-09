@@ -147,7 +147,7 @@ function App() {
 
         <Countdown />
 
-        <About />
+        <About onRegister={openRegistration} />
 
         <Partners />
 
