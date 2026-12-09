@@ -1,0 +1,374 @@
+/*
+ * SYNAPSE '27 shared desktop layout
+ * Layout-only overrides: preserve the existing visual tokens and motion.
+ */
+:root {
+  --container-width: 1600px;
+}
+
+html,
+body,
+#root,
+.app {
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+.app :is(
+  .navbar-container,
+  .hero-container,
+  .about-container,
+  .partners-container,
+  .highlights-container,
+  .schedule-container,
+  .prizes-container,
+  .tracks-container,
+  .mentors-container,
+  .faq-container,
+  .final-cta-container,
+  .footer-container,
+  .stats-section,
+  .countdown-section
+) {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 1600px;
+  margin-inline: auto;
+  padding-inline: clamp(20px, 4vw, 72px);
+}
+
+/* Section backgrounds stay full-bleed; only their inner content is contained. */
+.app :is(
+  .stats-section,
+  .about-section,
+  .partners-section,
+  .highlights-section,
+  .schedule-section,
+  .prizes-section,
+  .tracks-section,
+  .mentors-section,
+  .faq-section,
+  .final-cta-section
+) {
+  padding-left: 0;
+  padding-right: 0;
+}
+
+.app .navbar-container {
+  height: 100%;
+  gap: clamp(18px, 2vw, 34px);
+}
+
+.app .hero-container {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  column-gap: clamp(32px, 5vw, 96px);
+  align-items: center;
+  padding-top: 76px;
+}
+
+.app .hero-content {
+  width: 100%;
+  min-width: 0;
+}
+
+.app .hero-glow-left {
+  left: 5%;
+  opacity: 0.18;
+}
+
+.app .stats-section {
+  z-index: 5;
+}
+
+.app .stats-section .stats-container {
+  width: 100%;
+  max-width: none;
+}
+
+.app .countdown-section {
+  width: 100%;
+  max-width: 1600px;
+  margin-inline: auto;
+}
+
+/* Schedule: the line is positioned from the same grid measurements as its markers. */
+.app .schedule-list {
+  --schedule-date-width: 280px;
+  --schedule-marker-width: 56px;
+  --schedule-column-gap: clamp(16px, 2vw, 32px);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+.app .schedule-list::before {
+  display: none;
+}
+
+.app .schedule-item {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(220px, var(--schedule-date-width)) var(--schedule-marker-width) minmax(0, 1fr) 35px;
+  column-gap: var(--schedule-column-gap);
+  row-gap: 0;
+  align-items: center;
+  min-height: 0;
+  padding: 28px 0;
+}
+
+.app .schedule-item::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  left: calc(var(--schedule-date-width) + var(--schedule-column-gap) + var(--schedule-marker-width) / 2);
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 0, 110, 0.45),
+    rgba(124, 58, 237, 0.2),
+    rgba(255, 0, 110, 0.35)
+  );
+  pointer-events: none;
+}
+
+.app .schedule-item:first-child::before {
+  top: 50%;
+}
+
+.app .schedule-item:last-child::before {
+  bottom: 50%;
+}
+
+.app .schedule-date {
+  min-width: 0;
+  padding-left: 0;
+  white-space: nowrap;
+}
+
+.app .schedule-date strong {
+  font-size: clamp(16px, 1.5vw, 22px);
+  white-space: nowrap;
+}
+
+.app .schedule-marker {
+  position: relative;
+  z-index: 1;
+  justify-self: center;
+  align-self: center;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  flex: 0 0 44px;
+  background: #090811;
+}
+
+.app .schedule-content {
+  min-width: 0;
+  padding-left: 0;
+}
+
+.app .schedule-arrow {
+  justify-self: end;
+}
+
+@media (max-width: 1280px) {
+  .app :is(
+    .navbar-container,
+    .hero-container,
+    .about-container,
+    .partners-container,
+    .highlights-container,
+    .schedule-container,
+    .prizes-container,
+    .tracks-container,
+    .mentors-container,
+    .faq-container,
+    .final-cta-container,
+    .footer-container,
+    .stats-section,
+    .countdown-section
+  ) {
+    padding-inline: clamp(32px, 3vw, 40px);
+  }
+
+  .app .hero-container {
+    column-gap: clamp(28px, 4vw, 56px);
+  }
+}
+
+@media (max-width: 1024px) {
+  .app :is(
+    .navbar-container,
+    .hero-container,
+    .about-container,
+    .partners-container,
+    .highlights-container,
+    .schedule-container,
+    .prizes-container,
+    .tracks-container,
+    .mentors-container,
+    .faq-container,
+    .final-cta-container,
+    .footer-container,
+    .stats-section,
+    .countdown-section
+  ) {
+    padding-inline: 24px;
+  }
+
+  .app .hero-container {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 28px;
+    justify-items: center;
+  }
+
+  .app .hero-content {
+    width: 100%;
+    max-width: 760px;
+    text-align: center;
+  }
+
+  .app .hero-meta,
+  .app .hero-actions {
+    justify-content: center;
+  }
+
+  .app .hero-background {
+    background-position: 68% center;
+  }
+
+  .app .schedule-list {
+    --schedule-date-width: 160px;
+    --schedule-marker-width: 48px;
+    --schedule-column-gap: 16px;
+  }
+
+  .app .schedule-item {
+    grid-template-columns: 160px 48px minmax(0, 1fr);
+    column-gap: 16px;
+  }
+
+  .app .schedule-item::before {
+    left: calc(160px + 16px + 24px);
+  }
+
+  .app .schedule-arrow {
+    display: none;
+  }
+
+  .app .schedule-marker {
+    width: 44px;
+    height: 44px;
+  }
+
+  .app .schedule-date strong {
+    font-size: clamp(15px, 1.6vw, 18px);
+  }
+}
+
+@media (max-width: 640px) {
+  .app :is(
+    .navbar-container,
+    .hero-container,
+    .about-container,
+    .partners-container,
+    .highlights-container,
+    .schedule-container,
+    .prizes-container,
+    .tracks-container,
+    .mentors-container,
+    .faq-container,
+    .final-cta-container,
+    .footer-container,
+    .stats-section,
+    .countdown-section
+  ) {
+    padding-inline: 20px;
+  }
+
+  .app .hero-container {
+    padding-top: 88px;
+  }
+
+  .app .hero-content {
+    text-align: left;
+  }
+
+  .app .hero-meta,
+  .app .hero-actions {
+    justify-content: flex-start;
+  }
+
+  .app .hero-background {
+    background-position: 70% center;
+  }
+
+  .app .schedule-list {
+    --schedule-marker-width: 48px;
+    --schedule-column-gap: 16px;
+  }
+
+  .app .schedule-item {
+    grid-template-columns: 48px minmax(0, 1fr);
+    column-gap: 16px;
+    row-gap: 8px;
+    padding: 24px 0;
+  }
+
+  .app .schedule-item::before {
+    left: 24px;
+  }
+
+  .app .schedule-date {
+    grid-column: 2;
+    grid-row: 1;
+    white-space: nowrap;
+  }
+
+  .app .schedule-date strong {
+    font-size: clamp(16px, 4.2vw, 19px);
+  }
+
+  .app .schedule-marker {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+    align-self: center;
+    justify-self: center;
+    width: 40px;
+    height: 40px;
+  }
+
+  .app .schedule-content {
+    grid-column: 2;
+    grid-row: 2;
+  }
+
+  .app .schedule-content h3 {
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 380px) {
+  .app :is(
+    .navbar-container,
+    .hero-container,
+    .about-container,
+    .partners-container,
+    .highlights-container,
+    .schedule-container,
+    .prizes-container,
+    .tracks-container,
+    .mentors-container,
+    .faq-container,
+    .final-cta-container,
+    .footer-container,
+    .stats-section,
+    .countdown-section
+  ) {
+    padding-inline: 16px;
+  }
+}
