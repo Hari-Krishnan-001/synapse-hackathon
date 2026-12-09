@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { CalendarDays, MapPin, Sparkles, Timer } from "lucide-react";
+import { CalendarDays, MapPin, Timer } from "lucide-react";
 import { useCountdown } from "../hooks/useCountdown";
 import "./Countdown.css";
 
@@ -103,7 +103,6 @@ function Countdown() {
         </div>}
 
         <div className="cd-topline">
-          <span className="cd-kicker"><Sparkles size={13} /> THE NEXT BIG THING IS ALMOST HERE</span>
           <span className="cd-date"><CalendarDays size={13} /> 09 JANUARY 2027 <b>·</b> 12:00 AM IST</span>
         </div>
 
