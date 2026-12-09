@@ -706,7 +706,7 @@ function RegistrationModal({ isOpen, onClose }) {
                       aria-describedby={emailErrors.leader ? "leader-email-error" : undefined}
                       required
                     />
-                    {emailErrors.leader && <small id="leader-email-error" className="registration-field-error" role="alert">{emailErrors.leader}</small>
+                    {emailErrors.leader && <small id="leader-email-error" className="registration-field-error" role="alert">{emailErrors.leader}</small>}
                   </label>
 
                   <label>
