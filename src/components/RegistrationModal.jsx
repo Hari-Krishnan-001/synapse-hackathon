@@ -12,7 +12,7 @@ import {
 } from "lucide-react";
 import { supabase } from "../lib/supabase";
 import "../styles/registration.css";
-import { REGISTRATION_FEE_PER_PERSON, REQUIRED_TEAM_SIZE } from "../lib/registrationConfig";
+import { REGISTRATION_FEE_PER_PERSON } from "../lib/registrationConfig";
 
 const WHATSAPP_GROUP_URL =
   "https://chat.whatsapp.com/F6seXvDO7b21g2Mt2gRQJi?s=cl&p=a&ilr=0";
@@ -32,25 +32,32 @@ function RegistrationModal({ isOpen, onClose }) {
   });
 
   const [members, setMembers] = useState([
-    {
-      name: "",
-      email: "",
-      phone: "",
-      idCard: null,
-    },
-    {
-      name: "",
-      email: "",
-      phone: "",
-      idCard: null,
-    },
-    {
-      name: "",
-      email: "",
-      phone: "",
-      idCard: null,
-    },
-  ]);
+  {
+    name: "",
+    email: "",
+    phone: "",
+    idCard: null
+  },
+  {
+    name: "",
+    email: "",
+    phone: "",
+    idCard: null
+  },
+  {
+    name: "",
+    email: "",
+    phone: "",
+    idCard: null
+  },
+  {
+    name: "",
+    email: "",
+    phone: "",
+    idCard: null
+  }
+]);
+  const [teamSize, setTeamSize] = useState(4);
 
   const [transactionId, setTransactionId] = useState("");
   const [paymentCompleted, setPaymentCompleted] = useState(false);
@@ -99,7 +106,8 @@ function RegistrationModal({ isOpen, onClose }) {
     };
   }, [isOpen]);
 
-  const totalParticipants = REQUIRED_TEAM_SIZE;
+  const activeMembers = members.slice(0, teamSize - 1);
+  const totalParticipants = teamSize;
   const totalAmount =
     totalParticipants * REGISTRATION_FEE_PER_PERSON;
 
@@ -115,7 +123,7 @@ function RegistrationModal({ isOpen, onClose }) {
   };
   const validateEmailField = (key, value) => setEmailErrors((previous) => ({ ...previous, [key]: getEmailError(value) }));
   const getTeamEmailErrors = () => {
-    const entries = [["leader", leader.email], ...members.map((member, index) => [String(index), member.email])];
+    const entries = [["leader", leader.email], ...activeMembers.map((member, index) => [String(index), member.email])];
     const errors = {};
     entries.forEach(([key, value]) => { const issue = getEmailError(value); if (issue) errors[key] = issue; });
     const seen = new Set();
@@ -278,19 +286,32 @@ function RegistrationModal({ isOpen, onClose }) {
     });
 
     setMembers([
-      {
-        name: "",
-        email: "",
-        phone: "",
-        idCard: null,
-      },
-      {
-        name: "",
-        email: "",
-        phone: "",
-        idCard: null,
-      },
-    ]);
+  {
+    name: "",
+    email: "",
+    phone: "",
+    idCard: null
+  },
+  {
+    name: "",
+    email: "",
+    phone: "",
+    idCard: null
+  },
+  {
+    name: "",
+    email: "",
+    phone: "",
+    idCard: null
+  },
+  {
+    name: "",
+    email: "",
+    phone: "",
+    idCard: null
+  }
+]);
+    setTeamSize(4);
 
     setTransactionId("");
     setPaymentCompleted(false);
@@ -361,7 +382,7 @@ function RegistrationModal({ isOpen, onClose }) {
       return;
     }
 
-    const incompleteMember = members.find(
+    const incompleteMember = activeMembers.find(
       (member) =>
         !member.name.trim() ||
         !member.email.trim() ||
@@ -373,18 +394,18 @@ function RegistrationModal({ isOpen, onClose }) {
       return;
     }
 
-    const invalidMemberIndex = members.findIndex((member) => !isValidIndianPhone(member.phone));
+    const invalidMemberIndex = activeMembers.findIndex((member) => !isValidIndianPhone(member.phone));
     if (invalidMemberIndex !== -1) {
       setError(`Enter a valid 10-digit Indian mobile number for Member ${invalidMemberIndex + 2} (starting with 6–9).`);
       return;
     }
 
-    const missingMemberId = members.find(
+    const missingMemberId = activeMembers.find(
       (member) => !member.idCard
     );
 
     if (missingMemberId) {
-      const missingIndex = members.findIndex(
+      const missingIndex = activeMembers.findIndex(
         (member) => !member.idCard
       );
 
@@ -430,14 +451,14 @@ function RegistrationModal({ isOpen, onClose }) {
         leaderPhone: leader.phone.trim(),
         transactionId: transactionId.trim(),
         paymentAmount: totalAmount,
-        members: members.map(({ name, email, phone }) => ({
+        members: activeMembers.map(({ name, email, phone }) => ({
           name: name.trim(),
           email: email.trim(),
           phone: phone.trim(),
         })),
       }));
       formData.append("leaderId", leader.idCard);
-      members.forEach((member, index) => {
+      activeMembers.forEach((member, index) => {
         formData.append(`memberId${index}`, member.idCard);
       });
       formData.append("paymentScreenshot", paymentScreenshot);
@@ -755,19 +776,31 @@ function RegistrationModal({ isOpen, onClose }) {
 
                     <span>
                       TEAM MEMBERS (
-                      {totalParticipants}/{REQUIRED_TEAM_SIZE})
+                      {totalParticipants}/5)
                     </span>
                   </div>
 
 
                 </div>
 
+                <div className="registration-team-size-picker" role="group" aria-label="Choose team size">
+                  <span>TEAM SIZE</span>
+                  {[4, 5].map((size) => (
+                    <button key={size} type="button"
+                      className={teamSize === size ? "registration-team-size-option active" : "registration-team-size-option"}
+                      aria-pressed={teamSize === size}
+                      onClick={() => { setTeamSize(size); setError(""); setEmailErrors({}); }}>
+                      {size} Members
+                    </button>
+                  ))}
+                </div>
+
                 <p className="registration-helper">
-                  Each team must have exactly {REQUIRED_TEAM_SIZE} participants, including the team leader.
+                  Teams must have 4 or 5 participants, including the team leader.
                 </p>
 
                 <div className="registration-members">
-                  {members.map(
+                  {activeMembers.map(
                     (member, index) => (
                       <div
                         className="registration-member"
