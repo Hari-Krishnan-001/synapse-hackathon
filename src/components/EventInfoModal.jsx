@@ -11,7 +11,7 @@ import {
 } from "../data/eventInfo";
 import "../styles/event-info-modal.css";
 
-const detailIcons = [CalendarDays, MapPin, Clock3, Monitor, Users, IndianRupee, Trophy];
+const detailIcons = [CalendarDays, MapPin, MapPin, Clock3, Monitor, Users, IndianRupee, Trophy];
 
 function EventDetails({ onRegister }) {
   const facts = [
