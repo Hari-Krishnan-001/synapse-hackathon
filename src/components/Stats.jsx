@@ -4,8 +4,8 @@ import { supabase } from "../lib/supabase";
 import "./Stats.css";
 
 const STAT_ITEMS = [
-  { key: "participants", icon: Users, fallbackTitle: "Registrations", fallbackLabel: "Open", label: "Participants" },
-  { key: "teams", icon: UsersRound, fallbackTitle: "4 Members", fallbackLabel: "/ Team", label: "Teams" },
+  { key: "participants", icon: Users, label: "Participants" },
+  { key: "teams", icon: UsersRound, label: "Teams" },
   { key: "mentors", icon: UserRoundCheck, fallbackTitle: "Expert", fallbackLabel: "Mentors" },
   { key: "prizePool", icon: Trophy, fixedValue: 45000, label: "Prize Pool", prefix: "₹" },
 ];
@@ -97,19 +97,13 @@ function Stats() {
           let label = stat.label;
 
           if (stat.key === "participants") {
-            if (participantsCount > 0) {
-              title = displayCounts.participants.toLocaleString("en-IN");
-            } else {
-              title = stat.fallbackTitle;
-              label = stat.fallbackLabel;
-            }
+            title = participantsCount === null
+              ? "—"
+              : displayCounts.participants.toLocaleString("en-IN");
           } else if (stat.key === "teams") {
-            if (teamsCount > 0) {
-              title = displayCounts.teams.toLocaleString("en-IN");
-            } else {
-              title = stat.fallbackTitle;
-              label = stat.fallbackLabel;
-            }
+            title = teamsCount === null
+              ? "—"
+              : displayCounts.teams.toLocaleString("en-IN");
           } else if (stat.key === "prizePool") {
             title = stat.prefix + stat.fixedValue.toLocaleString("en-IN");
           } else {
