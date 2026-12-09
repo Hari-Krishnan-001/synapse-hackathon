@@ -367,7 +367,7 @@ img {
   background-image: url("/images/hero-bg.webp");
 
   background-size: cover;
-  background-position: center calc(50% + 40px);
+  background-position: center calc(50% + 100px);
   background-repeat: no-repeat;
 
   transform: scale(1.01);
@@ -1908,7 +1908,7 @@ img {
   }
 
   .hero-background {
-    background-position: 65% calc(50% + 40px);
+    background-position: 65% calc(50% + 100px);
   }
 
   .hero-overlay {
