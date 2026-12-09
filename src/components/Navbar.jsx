@@ -47,7 +47,7 @@ function Navbar({ onAnnouncements }) {
             navigateTo(ROUTES.home);
           }}
         >
-          <img src="/images/logo.png" alt="Synapse Hackathon 2027" />
+          <img src="/images/logo.webp" alt="Synapse Hackathon 2027" />
           <span className="navbar-brand">
             <span className="navbar-brand-title">SYNAPSE</span>
             <span className="navbar-brand-subtitle">HACKATHON 2027</span>
@@ -59,7 +59,7 @@ function Navbar({ onAnnouncements }) {
             <a
               key={item.label}
               href={`#${item.route.hash}`}
-              className="navbar-link"
+              className="navbar-link" data-section={item.route.section}
               onClick={(event) => {
                 event.preventDefault();
                 navigateTo(item.route);

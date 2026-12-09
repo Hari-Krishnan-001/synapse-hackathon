@@ -29,7 +29,7 @@ function Footer() {
           <div className="footer-brand">
             <div className="footer-logo">
               <img
-                src="/images/logo.png"
+                src="/images/logo.webp"
                 alt="Synapse Hackathon"
               />
             </div>
