@@ -26,8 +26,9 @@ function CountdownUnit({ unit, value, progress, index }) {
   return (
     <div className="cd-unit" style={{ "--unit-index": index }}>
       <svg className="cd-ring" viewBox="0 0 84 84" aria-hidden="true">
+        <defs><linearGradient id={"cd-ring-gradient-" + unit.key} x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stopColor="var(--pink)" /><stop offset="100%" stopColor="var(--orange)" /></linearGradient></defs>
         <circle className="cd-ring-track" cx="42" cy="42" r="35" />
-        <circle className="cd-ring-progress" cx="42" cy="42" r="35" strokeDasharray={circumference} strokeDashoffset={offset} />
+        <circle className="cd-ring-progress" cx="42" cy="42" r="35" stroke={"url(#cd-ring-gradient-" + unit.key + ")"} strokeDasharray={circumference} strokeDashoffset={offset} />
       </svg>
       <span className="cd-number-window" aria-hidden="true">
         <span className="cd-number" key={displayValue}>{displayValue}</span>
