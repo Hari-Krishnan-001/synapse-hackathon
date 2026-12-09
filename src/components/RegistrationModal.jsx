@@ -548,7 +548,7 @@ function RegistrationModal({ isOpen, onClose }) {
             <p>
               Your team has been successfully
               registered for SYNAPSE Hackathon
-              2026.
+              2027.
             </p>
 
             <div className="registration-success-team">
@@ -602,7 +602,7 @@ function RegistrationModal({ isOpen, onClose }) {
           <>
             <div className="registration-header">
               <p className="registration-eyebrow">
-                SYNAPSE HACKATHON 2026
+                SYNAPSE HACKATHON 2027
               </p>
 
               <h2 id="registration-title">
@@ -611,7 +611,7 @@ function RegistrationModal({ isOpen, onClose }) {
 
               <p>
                 Build your team and secure your place
-                at SYNAPSE 2026. Registration fee: ₹400 per participant.
+                at SYNAPSE 2027. Registration fee: ₹400 per participant.
               </p>
             </div>
 
