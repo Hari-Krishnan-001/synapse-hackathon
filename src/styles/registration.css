@@ -1848,9 +1848,3 @@
 @media (max-width: 480px) {
   .registration-team-size-options { grid-template-columns: 1fr; }
 }
-
-.registration-field-error { display: block; margin-top: 6px; color: #dc2626; font-size: 12px; line-height: 1.4; }
-.registration-team-size-picker { display:flex; align-items:center; flex-wrap:wrap; gap:10px; margin:16px 0 12px; }
-.registration-team-size-picker > span { color:var(--text-muted, #9ca3af); font-size:11px; font-weight:700; letter-spacing:.08em; }
-.registration-team-size-option { border:1px solid rgba(255,255,255,.16); border-radius:8px; padding:9px 14px; background:rgba(255,255,255,.04); color:inherit; font:inherit; cursor:pointer; }
-.registration-team-size-option.active { border-color:var(--accent, #f5c542); background:rgba(245,197,66,.12); color:var(--accent, #f5c542); }

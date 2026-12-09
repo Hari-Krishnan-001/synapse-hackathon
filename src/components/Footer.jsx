@@ -75,7 +75,7 @@ function Footer() {
             <h4>CONTACT US</h4>
 
             <a
-              href="mailto:cep.synapse.2027@gmail.com"
+              href="mailto:cep.synapse.2026@gmail.com"
               target="_blank"
               rel="noreferrer"
             >

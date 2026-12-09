@@ -95,7 +95,7 @@ function Partners() {
           <div className="partners-line" />
           <p>INTERESTED IN PARTNERING WITH SYNAPSE?</p>
           <button type="button" onClick={() => {
-            window.location.href = "mailto:cep.synapse.2027@gmail.com?subject=Synapse%202027%20Sponsorship";
+            window.location.href = "mailto:cep.synapse.2026@gmail.com?subject=Synapse%202026%20Sponsorship";
           }}>
             BECOME A PARTNER <span>→</span>
           </button>
