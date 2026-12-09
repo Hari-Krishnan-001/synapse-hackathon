@@ -14,9 +14,9 @@ A React-based event website and coordinator dashboard for **SYNAPSE Hackathon 20
 - Team registration modal
 
 ### Team Registration
-The registration interface requires 4 or 5 participants (one leader and three or four members). The fee is ₹400 per participant: ₹1,600 for 4 members or ₹2,000 for 5. The fifth participant is stored in the `fifth_member` JSONB column; the full participant list remains in `members` for dashboard compatibility. Participant email addresses must be lowercase, validly formatted, unique within the team, and globally unique across every registration (including pending, approved, and rejected teams). The database uses transaction-scoped advisory locks while checking all existing leader/member email fields to prevent concurrent duplicate submissions. ID proofs and payment screenshot are uploaded to the private registration-documents bucket.
+The registration interface requires 4 or 5 participants in total, including the team leader (one leader plus three required members, with one optional fifth participant). The fee is ₹400 per participant: ₹1,600 for a 4-person team or ₹2,000 for a 5-person team. The displayed and submitted amount is calculated as `₹400 × actual participant count`. The fifth participant is stored in the `fifth_member` JSONB column; the full participant list remains in `members` for dashboard compatibility. Participant email addresses must be lowercase, validly formatted, unique within the team, and globally unique across every registration (including pending, approved, and rejected teams). The database uses transaction-scoped advisory locks while checking all existing leader/member email fields to prevent concurrent duplicate submissions. ID proofs and payment screenshot are uploaded to the private registration-documents bucket.
 
-Shared frontend constants are in src/lib/registrationConfig.js. Keep them synchronized with supabase/functions/submit-registration/index.ts and supabase/manual/01-role-and-registration.sql.
+Shared frontend constants and the `registrationFee(participantCount)` helper are in `src/lib/registrationConfig.js`. Keep them synchronized with supabase/functions/submit-registration/index.ts and supabase/manual/01-role-and-registration.sql.
 
 ### Staff Portal and Roles
 - **Admin:** Overview, Registrations, Team Verification, Announcements, Sponsors, and Mentors.
