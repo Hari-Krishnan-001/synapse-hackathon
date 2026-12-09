@@ -96,6 +96,7 @@ body,
 .app .schedule-list {
   --schedule-date-width: 280px;
   --schedule-marker-width: 56px;
+  --schedule-marker-center: 28px;
   --schedule-column-gap: clamp(16px, 2vw, 32px);
   position: relative;
   display: flex;
@@ -121,7 +122,7 @@ body,
   content: "";
   position: absolute;
   z-index: 0;
-  left: calc(var(--schedule-date-width) + var(--schedule-column-gap) + var(--schedule-marker-width) / 2);
+  left: calc(var(--schedule-date-width) + var(--schedule-column-gap) + var(--schedule-marker-center));
   top: 0;
   bottom: 0;
   width: 1px;
@@ -244,6 +245,7 @@ body,
   .app .schedule-list {
     --schedule-date-width: 160px;
     --schedule-marker-width: 48px;
+    --schedule-marker-center: 24px;
     --schedule-column-gap: 16px;
   }
 
@@ -309,6 +311,7 @@ body,
 
   .app .schedule-list {
     --schedule-marker-width: 48px;
+    --schedule-marker-center: 24px;
     --schedule-column-gap: 16px;
   }
 
