@@ -1,3 +1,4 @@
+import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import {
   CalendarDays,
   MapPin,
@@ -5,10 +6,38 @@ import {
   ArrowRight,
 } from "lucide-react";
 
+const ParticleField = lazy(() => import("./ParticleField"));
+
 function Hero({ onRegister }) {
+  const [loadParticles, setLoadParticles] = useState(false);
+  const registerRef = useRef(null);
+
+  useEffect(() => {
+    const frame = requestAnimationFrame(() => setLoadParticles(true));
+    return () => cancelAnimationFrame(frame);
+  }, []);
+
+  const handleRegisterPointer = (event) => {
+    if (event.pointerType === "touch" || !registerRef.current) return;
+    const bounds = registerRef.current.getBoundingClientRect();
+    const x = (event.clientX - bounds.left - bounds.width / 2) * 0.08;
+    const y = (event.clientY - bounds.top - bounds.height / 2) * 0.1;
+    registerRef.current.style.setProperty("--magnet-x", `${x}px`);
+    registerRef.current.style.setProperty("--magnet-y", `${y}px`);
+  };
+
+  const resetRegisterPointer = () => {
+    registerRef.current?.style.setProperty("--magnet-x", "0px");
+    registerRef.current?.style.setProperty("--magnet-y", "0px");
+  };
+
   return (
     <section className="hero" id="home">
       <div className="hero-background" />
+      <div className="hero-arena-pulse" aria-hidden="true">
+        <span /><span /><span />
+      </div>
+      {loadParticles && <Suspense fallback={null}><ParticleField /></Suspense>}
 
       <div className="hero-overlay" />
 
@@ -79,8 +108,11 @@ function Hero({ onRegister }) {
           <div className="hero-actions">
 
             <button
+              ref={registerRef}
               type="button"
               className="hero-register-button"
+              onPointerMove={handleRegisterPointer}
+              onPointerLeave={resetRegisterPointer}
               onClick={onRegister}
             >
               Register Now
