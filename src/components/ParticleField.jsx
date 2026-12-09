@@ -18,7 +18,7 @@ export default function ParticleField() {
     const mouse = { x: -10000, y: -10000 };
     let width = 0, height = 0, points = [], raf = 0;
     let visible = false, tabVisible = document.visibilityState === "visible";
-    let frameCount = 0, frameStart = 0, slowMode = false, disabled = false;
+    let frameCount = 0, frameStart = 0, slowMode = (navigator.hardwareConcurrency || 8) <= MOTION.lowPowerConcurrency, disabled = false;
     let nextPulse = 0, pulse = null;
     let pink = "#ff006e", orange = "#ff8a00";
 
@@ -90,7 +90,7 @@ export default function ParticleField() {
           const dx = point.x - mouse.x, dy = point.y - mouse.y;
           const d2 = dx * dx + dy * dy;
           if (d2 < 18000) {
-            const force = (1 - d2 / 18000) * 0.012;
+            const force = (1 - d2 / 18000) * (d2 < 5000 ? -0.006 : 0.012);
             point.x += dx * force;
             point.y += dy * force;
           }
@@ -105,12 +105,14 @@ export default function ParticleField() {
           const dx = a.x - b.x, dy = a.y - b.y;
           const distance = Math.hypot(dx, dy);
           if (distance >= maxDistance) continue;
-          ctx.strokeStyle = `rgba(255, 105, 125, ${0.2 * (1 - distance / maxDistance)})`;
+          ctx.strokeStyle = pink;
+          ctx.globalAlpha = 0.2 * (1 - distance / maxDistance);
           ctx.lineWidth = 0.55;
           ctx.beginPath();
           ctx.moveTo(a.x, a.y);
           ctx.lineTo(b.x, b.y);
           ctx.stroke();
+          ctx.globalAlpha = 1;
           if (pulse && pulse.from === a && pulse.to === b) {
             const progress = Math.min(1, (now - pulse.start) / 850);
             const x = a.x + (b.x - a.x) * progress;
@@ -150,8 +152,19 @@ export default function ParticleField() {
       const rect = canvas.getBoundingClientRect();
       mouse.x = event.clientX - rect.left;
       mouse.y = event.clientY - rect.top;
+      if (MOTION.heroParallax && finePointer.matches) {
+        const bounds = parent.getBoundingClientRect();
+        const px = (event.clientX - bounds.left) / bounds.width - 0.5;
+        const py = (event.clientY - bounds.top) / bounds.height - 0.5;
+        parent.style.setProperty("--hero-parallax-x", `${px * -24}px`);
+        parent.style.setProperty("--hero-parallax-y", `${py * -24}px`);
+      }
     };
-    const onPointerLeave = () => { mouse.x = mouse.y = -10000; };
+    const onPointerLeave = () => {
+      mouse.x = mouse.y = -10000;
+      parent.style.setProperty("--hero-parallax-x", "0px");
+      parent.style.setProperty("--hero-parallax-y", "0px");
+    };
     const onVisibility = () => {
       tabVisible = document.visibilityState === "visible";
       if (tabVisible) start(); else stop();

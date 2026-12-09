@@ -41,6 +41,12 @@ export default function GlobalMotion() {
       const y = ((event.clientY - rect.top) / rect.height) * 100;
       card.style.setProperty("--spot-x", `${x}%`);
       card.style.setProperty("--spot-y", `${y}%`);
+      if (!card.querySelector(":scope > .motion-spotlight")) {
+        const glow = document.createElement("span");
+        glow.className = "motion-spotlight";
+        glow.setAttribute("aria-hidden", "true");
+        card.appendChild(glow);
+      }
       if (MOTION.cardTilt) {
         const rotateY = ((event.clientX - rect.left) / rect.width - .5) * 12;
         const rotateX = -((event.clientY - rect.top) / rect.height - .5) * 12;
@@ -142,7 +148,7 @@ export default function GlobalMotion() {
           if (!entry.isIntersecting || animatedPrizeNodes.has(entry.target)) return;
           const node = entry.target;
           const original = node.textContent.trim();
-          const match = original.match(/^(\\D*?)([\\d,]+)(\\D*)$/);
+          const match = original.match(/^(\D*?)([\d,]+)(\D*)$/);
           if (!match) { observer.unobserve(node); return; }
           animatedPrizeNodes.add(node);
           observer.unobserve(node);

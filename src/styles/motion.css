@@ -8,6 +8,7 @@
 @keyframes motion-blob-b{to{transform:translate3d(-12vw,-12vh,0) scale(.88)}}
 .motion-neural-divider{position:fixed;z-index:0;left:0;right:0;bottom:0;height:1px;pointer-events:none;opacity:0; background:linear-gradient(90deg,transparent,var(--pink),var(--orange),transparent);animation:motion-divider-pulse 14s linear infinite}
 @keyframes motion-divider-pulse{0%,82%,100%{opacity:0;transform:scaleX(.2)}88%{opacity:.5;transform:scaleX(1)}}
+.hero-background{transform:translate3d(var(--hero-parallax-x,0px),var(--hero-parallax-y,0px),0) scale(1.04);transition:transform .18s ease-out}
 .synapse-particle-canvas{position:absolute;z-index:1;inset:0;width:100%;height:100%;pointer-events:none}
 .hero-content{z-index:3}
 .hero-load-reveal{animation:hero-load-in .7s cubic-bezier(.2,.75,.25,1) both;animation-delay:calc(var(--hero-reveal-index,0)*85ms)}
@@ -25,10 +26,12 @@
 .motion-reveal.is-revealed{opacity:1;transform:translate3d(0,0,0)}
 .motion-heading-line{transform:scaleY(0);transform-origin:top;transition:transform .75s cubic-bezier(.2,.75,.25,1)}
 .motion-reveal.is-revealed .motion-heading-line,.is-revealed .motion-heading-line{transform:scaleY(1)}
+.motion-spotlight{position:absolute;z-index:1;inset:0;pointer-events:none;opacity:0;transition:opacity .2s ease;background:radial-gradient(circle at var(--spot-x,50%) var(--spot-y,50%),rgba(255,0,110,.18),transparent 52%);mix-blend-mode:screen}
+.motion-card-active>.motion-spotlight{opacity:1}
 .motion-card-active{border-color:rgba(255,0,110,.45)!important;box-shadow:0 12px 36px rgba(0,0,0,.25),0 0 26px rgba(255,0,110,.13)!important}
 .motion-intro-splash{position:fixed;z-index:2000;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:var(--bg-primary);color:var(--text-primary);border:0;cursor:pointer;animation:splash-out .45s ease 0.62s forwards}
 .motion-intro-splash svg{width:74px;height:74px;overflow:visible}
-.motion-intro-splash path{fill:none;stroke:url(#unused);stroke:var(--pink);stroke-width:5;stroke-linecap:round;stroke-dasharray:180;stroke-dashoffset:180;animation:logo-draw .65s ease forwards;filter:drop-shadow(0 0 9px var(--pink))}
+.motion-intro-splash path{fill:none;stroke:var(--pink);stroke-width:5;stroke-linecap:round;stroke-dasharray:180;stroke-dashoffset:180;animation:logo-draw .65s ease forwards;filter:drop-shadow(0 0 9px var(--pink))}
 .motion-intro-splash span{font:700 12px/1 "Space Grotesk",sans-serif;letter-spacing:.34em}
 @keyframes logo-draw{to{stroke-dashoffset:0}}
 @keyframes splash-out{to{opacity:0;visibility:hidden;pointer-events:none}}
@@ -62,3 +65,12 @@
 .footer::before{content:"";position:absolute;top:0;left:0;width:100%;height:2px;background:var(--gradient-primary);transform:scaleX(0);transform-origin:left;animation:footer-line-draw 1.8s ease .3s forwards}
 @keyframes footer-line-draw{to{transform:scaleX(1)}}
 @media (prefers-reduced-motion:reduce){.motion-neural-separator::after,.partners-track,.prize-main-card.featured::after,.footer::before{animation:none!important}.partners-track{transform:none!important}.schedule-list::before{transform:none!important}.mentor-image{opacity:1;filter:grayscale(100%)!important}.mentor-image-wrapper::after{display:none}}
+
+/* Compact, blurred navbar state after the first scroll threshold. */
+.navbar.navbar-scrolled{height:56px;background:rgba(5,5,11,.94);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);border-bottom-color:rgba(255,0,110,.16);box-shadow:0 8px 30px rgba(0,0,0,.18);transition:height .25s ease,background .25s ease,box-shadow .25s ease}
+.navbar.navbar-scrolled .navbar-logo img{width:32px;height:32px}
+.navbar-link.active{color:var(--text-primary)}
+.navbar-link.active::after{transform:scaleX(1)}
+@media (max-width:1120px){.navbar.navbar-scrolled{height:54px}}
+.motion-card-active>.motion-spotlight{opacity:1}
+@media (prefers-reduced-motion:reduce){.hero-background{transform:scale(1.01)!important;transition:none!important}.motion-spotlight{display:none!important}}
