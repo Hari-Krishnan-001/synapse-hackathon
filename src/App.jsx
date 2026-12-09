@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
 import Stats from "./components/Stats";
+import Countdown from "./components/Countdown";
 import About from "./components/About";
 import Partners from "./components/Partners";
 import Highlights from "./components/Highlights";
@@ -140,6 +141,8 @@ function App() {
         <Hero onRegister={openRegistration} />
 
         <Stats />
+
+        <Countdown />
 
         <About />
 
