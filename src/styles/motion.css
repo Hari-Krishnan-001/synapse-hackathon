@@ -1,0 +1,36 @@
+/* SYNAPSE global motion layer — uses the existing brand tokens only. */
+.motion-scroll-progress{position:fixed;z-index:1200;inset:0 auto auto 0;width:100%;height:3px;transform:scaleX(0);transform-origin:left center;background:var(--gradient-primary);pointer-events:none;box-shadow:0 0 12px rgba(255,0,110,.55)}
+.motion-ambient{position:fixed;z-index:0;inset:0;overflow:hidden;pointer-events:none;opacity:.22}
+.motion-ambient span,.motion-ambient i{position:absolute;display:block;width:42vw;height:42vw;max-width:650px;max-height:650px;border-radius:50%;filter:blur(95px);will-change:transform}
+.motion-ambient span{left:-16vw;top:18%;background:var(--pink);opacity:.13;animation:motion-blob-a 38s ease-in-out infinite alternate}
+.motion-ambient i{right:-18vw;bottom:0;background:var(--orange);opacity:.1;animation:motion-blob-b 44s ease-in-out infinite alternate}
+@keyframes motion-blob-a{to{transform:translate3d(12vw,10vh,0) scale(1.12)}}
+@keyframes motion-blob-b{to{transform:translate3d(-12vw,-12vh,0) scale(.88)}}
+.motion-neural-divider{position:fixed;z-index:0;left:0;right:0;bottom:0;height:1px;pointer-events:none;opacity:0; background:linear-gradient(90deg,transparent,var(--pink),var(--orange),transparent);animation:motion-divider-pulse 14s linear infinite}
+@keyframes motion-divider-pulse{0%,82%,100%{opacity:0;transform:scaleX(.2)}88%{opacity:.5;transform:scaleX(1)}}
+.synapse-particle-canvas{position:absolute;z-index:1;inset:0;width:100%;height:100%;pointer-events:none}
+.hero-content{z-index:3}
+.hero-load-reveal{animation:hero-load-in .7s cubic-bezier(.2,.75,.25,1) both;animation-delay:calc(var(--hero-reveal-index,0)*85ms)}
+@keyframes hero-load-in{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+.hero-arena-pulse{position:absolute;z-index:1;left:70%;top:52%;width:min(42vw,520px);aspect-ratio:1;transform:translate(-50%,-50%);pointer-events:none;display:grid;place-items:center}
+.hero-arena-pulse span{position:absolute;inset:12%;border:1px solid rgba(255,0,110,.22);border-radius:50%;animation:arena-pulse 5s ease-out infinite}
+.hero-arena-pulse span:nth-child(2){animation-delay:1.65s;border-color:rgba(255,138,0,.2)}
+.hero-arena-pulse span:nth-child(3){animation-delay:3.3s}
+@keyframes arena-pulse{0%{opacity:0;transform:scale(.45)}18%{opacity:.35}100%{opacity:0;transform:scale(1.18)}}
+.hero-register-button{position:relative;overflow:hidden;transform:translate3d(var(--magnet-x,0px),var(--magnet-y,0px),0);transition:transform .18s ease,box-shadow .25s ease;animation:register-glow 4s ease-in-out infinite}
+.hero-register-button::after{content:"";position:absolute;inset:-30% auto -30% -60%;width:38%;transform:skewX(-22deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.32),transparent);animation:register-shimmer 5s ease-in-out infinite}
+@keyframes register-shimmer{0%,72%{left:-60%}90%,100%{left:130%}}
+@keyframes register-glow{50%{box-shadow:0 0 28px rgba(255,0,110,.38),0 0 48px rgba(255,138,0,.15)}}
+.motion-reveal{opacity:0;transform:translate3d(0,28px,0);transition:opacity .65s ease,transform .65s cubic-bezier(.2,.75,.25,1);transition-delay:calc(var(--reveal-index,0)*75ms)}
+.motion-reveal.is-revealed{opacity:1;transform:translate3d(0,0,0)}
+.motion-heading-line{transform:scaleY(0);transform-origin:top;transition:transform .75s cubic-bezier(.2,.75,.25,1)}
+.motion-reveal.is-revealed .motion-heading-line,.is-revealed .motion-heading-line{transform:scaleY(1)}
+.motion-card-active{border-color:rgba(255,0,110,.45)!important;box-shadow:0 12px 36px rgba(0,0,0,.25),0 0 26px rgba(255,0,110,.13)!important}
+.motion-intro-splash{position:fixed;z-index:2000;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:var(--bg-primary);color:var(--text-primary);border:0;cursor:pointer;animation:splash-out .45s ease 0.62s forwards}
+.motion-intro-splash svg{width:74px;height:74px;overflow:visible}
+.motion-intro-splash path{fill:none;stroke:url(#unused);stroke:var(--pink);stroke-width:5;stroke-linecap:round;stroke-dasharray:180;stroke-dashoffset:180;animation:logo-draw .65s ease forwards;filter:drop-shadow(0 0 9px var(--pink))}
+.motion-intro-splash span{font:700 12px/1 "Space Grotesk",sans-serif;letter-spacing:.34em}
+@keyframes logo-draw{to{stroke-dashoffset:0}}
+@keyframes splash-out{to{opacity:0;visibility:hidden;pointer-events:none}}
+@media (max-width:700px){.hero-arena-pulse{left:76%;top:48%;width:76vw;opacity:.6}.motion-ambient span,.motion-ambient i{width:72vw;height:72vw;filter:blur(70px)}}
+@media (prefers-reduced-motion:reduce){.motion-scroll-progress,.motion-ambient,.motion-neural-divider,.hero-arena-pulse,.hero-load-reveal,.motion-reveal,.motion-heading-line,.hero-register-button,.hero-register-button::after,.motion-intro-splash{animation:none!important;transition:none!important}.motion-reveal{opacity:1!important;transform:none!important}.motion-heading-line{transform:none!important}.motion-ambient,.motion-neural-divider,.hero-arena-pulse,.motion-intro-splash{display:none!important}.hero-register-button{transform:none!important}}

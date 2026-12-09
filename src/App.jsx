@@ -1,6 +1,8 @@
 import { useEffect, useState } from "react";
 
 import Navbar from "./components/Navbar";
+import GlobalMotion from "./components/GlobalMotion";
+import "./styles/motion.css";
 import Hero from "./components/Hero";
 import Stats from "./components/Stats";
 import Countdown from "./components/Countdown";
@@ -132,6 +134,7 @@ function App() {
 
   return (
     <div className="app">
+      <GlobalMotion />
       <Navbar
         onRegister={openRegistration}
         onAnnouncements={openAnnouncements}
