@@ -4,7 +4,7 @@
   margin-top: -28px;
   padding: 0 24px;
 }
-.app .stats-container {
+.app .stats-section .stats-container {
   width: min(100%, 1120px);
   min-height: 98px;
   margin: 0 auto;
@@ -31,7 +31,7 @@
   transition: opacity .55s ease, transform .55s cubic-bezier(.2,.75,.25,1);
   transition-delay: calc(var(--stat-index) * 80ms);
 }
-.stats-is-visible .app .stats-section .stat-item { opacity: 1; transform: translateY(0); }
+.app .stats-section .stats-container.stats-is-visible .stat-item { opacity: 1; transform: translateY(0); }
 .app .stats-section .stat-icon {
   width: 42px;
   height: 42px;
@@ -60,7 +60,7 @@
 }
 @media (max-width: 760px) {
   .app .stats-section { margin-top: -18px; padding: 0 16px; }
-  .app .stats-container { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px 0; padding: 12px 10px; }
+  .app .stats-section .stats-container { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px 0; padding: 12px 10px; }
   .app .stats-section .stat-item { justify-content: flex-start; padding: 8px 9px; gap: 9px; min-height: 62px; }
   .app .stats-section .stat-icon { width: 34px; height: 34px; flex-basis: 34px; }
   .app .stats-section .stat-icon svg { width: 23px; height: 23px; }
@@ -70,7 +70,7 @@
 }
 @media (max-width: 360px) {
   .app .stats-section { padding: 0 12px; }
-  .app .stats-container { padding: 10px 7px; }
+  .app .stats-section .stats-container { padding: 10px 7px; }
   .app .stats-section .stat-item { gap: 7px; padding-inline: 6px; }
   .app .stats-section .stat-icon { width: 30px; height: 30px; flex-basis: 30px; }
   .app .stats-section .stat-icon svg { width: 20px; height: 20px; }
