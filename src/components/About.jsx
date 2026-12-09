@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import EventDetailsModal from "./EventDetailsModal";
 
 function About() {
   const [activeInfo, setActiveInfo] = useState(null);
@@ -140,7 +141,11 @@ function About() {
 
         </div>
 
-        {activeInfo && (
+        {activeInfo === "event" && (
+          <EventDetailsModal onClose={() => setActiveInfo(null)} />
+        )}
+
+        {activeInfo === "instructions" && (
           <div
             className="about-modal-backdrop"
             onMouseDown={(event) => {
@@ -150,30 +155,15 @@ function About() {
             <section className="about-info-modal" role="dialog" aria-modal="true" aria-labelledby="about-modal-title">
               <button className="about-modal-close" type="button" onClick={() => setActiveInfo(null)} aria-label="Close dialog">×</button>
               <p className="about-modal-eyebrow">SYNAPSE HACKATHON 2027</p>
-              {activeInfo === "event" ? (
-                <>
-                  <h2 id="about-modal-title">Event Details</h2>
-                  <p className="about-modal-intro">A space to turn bold ideas into meaningful technology.</p>
-                  <div className="about-modal-grid">
-                    <article><span>01 / FORMAT</span><h3>Team Hackathon</h3><p>Collaborate in a team, develop a solution, and present your working prototype.</p></article>
-                    <article><span>02 / TEAM SIZE</span><h3>4–5 Members</h3><p>Each team must have four or five participants, including the team leader.</p></article>
-                    <article><span>03 / EXPERIENCE</span><h3>Build & Learn</h3><p>Work through a focused hackathon experience with guidance and feedback.</p></article>
-                    <article><span>04 / FINAL STAGE</span><h3>Project Presentation</h3><p>Present your solution and explain the problem, approach, and impact to the judges.</p></article>
-                  </div>
-                </>
-              ) : (
-                <>
-                  <h2 id="about-modal-title">Instructions and More</h2>
-                  <p className="about-modal-intro">A few important points to help your team get ready.</p>
-                  <ol className="about-modal-steps">
-                    <li><span>01</span><div><h3>Form your team</h3><p>Register four or five members, including one team leader.</p></div></li>
-                    <li><span>02</span><div><h3>Choose your problem</h3><p>Build around a real-world problem and keep your solution relevant to the hackathon.</p></div></li>
-                    <li><span>03</span><div><h3>Build responsibly</h3><p>Use original work, respect intellectual property, and follow the event organisers’ instructions.</p></div></li>
-                    <li><span>04</span><div><h3>Be presentation-ready</h3><p>Prepare a working demonstration and clearly explain your idea, implementation, and impact.</p></div></li>
-                  </ol>
-                  <p className="about-modal-note">These are placeholder details for now. Official dates, venue, submission rules, and detailed guidelines will be added when confirmed.</p>
-                </>
-              )}
+              <h2 id="about-modal-title">Instructions and More</h2>
+              <p className="about-modal-intro">A few important points to help your team get ready.</p>
+              <ol className="about-modal-steps">
+                <li><span>01</span><div><h3>Form your team</h3><p>Register four or five members, including one team leader.</p></div></li>
+                <li><span>02</span><div><h3>Choose your problem</h3><p>Build around a real-world problem and keep your solution relevant to the hackathon.</p></div></li>
+                <li><span>03</span><div><h3>Build responsibly</h3><p>Use original work, respect intellectual property, and follow the event organisers’ instructions.</p></div></li>
+                <li><span>04</span><div><h3>Be presentation-ready</h3><p>Prepare a working demonstration and clearly explain your idea, implementation, and impact.</p></div></li>
+              </ol>
+              <p className="about-modal-note">These are placeholder details for now. Official dates, venue, submission rules, and detailed guidelines will be added when confirmed.</p>
               <button className="about-modal-done" type="button" onClick={() => setActiveInfo(null)}>Got it <span aria-hidden="true">→</span></button>
             </section>
           </div>
