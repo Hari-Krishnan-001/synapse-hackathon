@@ -168,8 +168,10 @@
 .eim-accordion-number { color: var(--pink); font: 700 10px "Space Grotesk",sans-serif; }
 .eim-accordion-item h3 button svg { color: #ff76aa; transition: transform .22s ease; }
 .eim-accordion-item.is-expanded h3 button svg { transform: rotate(180deg); }
-.eim-accordion-panel[hidden] { display: none; }
-.eim-accordion-inner { transform-origin: top; animation: eim-accordion-in .22s ease both; }
+.eim-accordion-panel { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .24s ease; }
+.eim-accordion-panel.is-open { grid-template-rows: 1fr; }
+.eim-accordion-inner { min-height: 0; overflow: hidden; transform-origin: top; }
+.eim-accordion-panel.is-open .eim-accordion-inner { animation: eim-accordion-in .22s ease both; }
 .eim-accordion-inner ul { display: grid; gap: 9px; padding: 0 20px 17px 46px; color: #c3bdcb; font-size: 11px; line-height: 1.55; }
 @keyframes eim-accordion-in { from { opacity: 0; transform: translateY(-5px) scaleY(.96); } to { opacity: 1; transform: translateY(0) scaleY(1); } }
 .eim-panel :focus-visible { outline: 2px solid #ff9b4a; outline-offset: 3px; }
