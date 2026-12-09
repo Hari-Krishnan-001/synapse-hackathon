@@ -114,9 +114,9 @@ function RegistrationModal({ isOpen, onClose }) {
   const getEmailError = (value) => {
     if (!value.trim()) return "Email address is required.";
     if (value !== value.trim()) return "Remove spaces before or after the email address.";
-    if (value !== value.toLowerCase()) return "Use lowercase letters only.";
-    if (!/^[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$/.test(value)) return "Invalid email format. Use name@example.com.";
-    const domain = value.split("@")[1];
+    const normalized = value.trim().toLowerCase();
+    if (!/^[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$/.test(normalized)) return "Invalid email format. Use name@example.com.";
+    const domain = normalized.split("@")[1];
     if (!domain || domain.startsWith(".") || domain.endsWith(".") || domain.includes("..")) return "Invalid email domain.";
     return "";
   };
@@ -446,13 +446,13 @@ function RegistrationModal({ isOpen, onClose }) {
         teamName: teamName.trim(),
         college: college.trim(),
         leaderName: leader.name.trim(),
-        leaderEmail: leader.email.trim(),
+        leaderEmail: leader.email.trim().toLowerCase(),
         leaderPhone: leader.phone.trim(),
         transactionId: transactionId.trim(),
         paymentAmount: totalAmount,
         members: activeMembers.map(({ name, email, phone }) => ({
           name: name.trim(),
-          email: email.trim(),
+          email: email.trim().toLowerCase(),
           phone: phone.trim(),
         })),
       }));
