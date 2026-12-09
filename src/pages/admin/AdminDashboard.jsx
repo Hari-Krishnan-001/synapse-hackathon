@@ -6,7 +6,7 @@ import AdminContentManager from "./AdminContentManager";
 import AdminMentors from "./AdminMentors";
 import AdminRegistrations from "./AdminRegistrations";
 import "./admin.css";
-import { REGISTRATION_FEE_PER_PERSON, REQUIRED_TEAM_SIZE } from "../../lib/registrationConfig";
+import { REGISTRATION_FEE_PER_PERSON, MIN_TEAM_SIZE, MAX_TEAM_SIZE } from "../../lib/registrationConfig";
 
 const STORAGE_BUCKET = "registration-documents";
 function AdminDashboard({ user, staffRole, onLogout }) {
@@ -193,8 +193,8 @@ function AdminDashboard({ user, staffRole, onLogout }) {
   const validateTeamForApproval = () => {
     if (!team || !user || team.status !== "pending") return false;
     const participantCount = members.length + 1;
-    if (participantCount !== REQUIRED_TEAM_SIZE) {
-      setError(`A team must have exactly ${REQUIRED_TEAM_SIZE} participants before approval.`);
+    if (participantCount < MIN_TEAM_SIZE || participantCount > MAX_TEAM_SIZE) {
+      setError(`A team must have ${MIN_TEAM_SIZE} or ${MAX_TEAM_SIZE} participants before approval.`);
       return false;
     }
     if (!team.leaderIdCardUrl || members.some((member) => !member.idCardUrl)) {
