@@ -30,7 +30,7 @@ export function useCountdown(target = SYNAPSE_EVENT_START) {
       const next = calculateTimeLeft(target);
       setTimeLeft(next);
       if (next.done && intervalId !== null) {
-        if (intervalId !== null) window.clearInterval(intervalId);
+        window.clearInterval(intervalId);
         intervalId = null;
       }
       if (lastSpokenMinute.current !== next.totalMinutes) {
@@ -45,7 +45,7 @@ export function useCountdown(target = SYNAPSE_EVENT_START) {
     };
     document.addEventListener("visibilitychange", handleVisibilityChange);
     return () => {
-      window.clearInterval(intervalId);
+      if (intervalId !== null) window.clearInterval(intervalId);
       document.removeEventListener("visibilitychange", handleVisibilityChange);
     };
   }, [target]);
