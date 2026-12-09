@@ -107,6 +107,17 @@ function Hero({ onRegister }) {
               Watch Trailer
             </button>
 
+            <a
+              className="hero-location-button"
+              href="https://www.google.com/maps/search/?api=1&query=College+of+Engineering+Perumon%2C+Kollam%2C+Kerala"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Open College of Engineering Perumon in Google Maps"
+            >
+              <MapPin size={17} />
+              College Location
+            </a>
+
           </div>
 
         </div>
