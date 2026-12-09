@@ -8,7 +8,22 @@ import {
 function Hero({ onRegister }) {
   return (
     <section className="hero" id="home">
-      <div className="hero-background" />
+      <video
+        className="hero-background"
+        autoPlay
+        muted
+        loop
+        playsInline
+        preload="metadata"
+        poster="/images/hero-bg.webp"
+        aria-hidden="true"
+        tabIndex={-1}
+      >
+        <source
+          src="/images/Neon_cube_rotating_on_platform_05dbc0a7.webm"
+          type="video/webm"
+        />
+      </video>
 
       <div className="hero-overlay" />
 
