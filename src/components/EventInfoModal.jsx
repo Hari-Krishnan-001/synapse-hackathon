@@ -137,6 +137,7 @@ export default function EventInfoModal({ type, onClose, onRegister }) {
   const lastFocusRef = useRef(null);
   const onCloseRef = useRef(onClose);
   const onRegisterRef = useRef(onRegister);
+  const beginCloseRef = useRef(null);
 
   onCloseRef.current = onClose;
   onRegisterRef.current = onRegister;
@@ -162,7 +163,7 @@ export default function EventInfoModal({ type, onClose, onRegister }) {
     const handleKeyDown = (event) => {
       if (event.key === "Escape") {
         event.preventDefault();
-        onCloseRef.current?.();
+        beginCloseRef.current?.();
         return;
       }
       if (event.key !== "Tab" || !panelRef.current) return;
@@ -209,6 +210,8 @@ export default function EventInfoModal({ type, onClose, onRegister }) {
       if (afterClose) onRegisterRef.current?.();
     }, 240);
   };
+
+  beginCloseRef.current = beginClose;
 
   if (typeof document === "undefined") return null;
 
