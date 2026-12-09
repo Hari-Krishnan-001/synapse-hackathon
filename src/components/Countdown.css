@@ -93,7 +93,6 @@
   .cd-main { grid-template-columns:minmax(190px,1fr) auto;gap:10px; }
   .cd-clock,.cd-unit-wrap { gap:3px; }
   .cd-unit { width:76px;flex-basis:76px; }
-  .cd-copy h2 { font-size:19px; }
 }
 @media (max-width:760px) {
   .app .countdown-section { width:calc(100% - 28px);margin:12px auto 30px; }
