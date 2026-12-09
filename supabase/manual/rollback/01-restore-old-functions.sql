@@ -91,4 +91,5 @@ DROP FUNCTION IF EXISTS private.synapse_registration_rules();
 ALTER TABLE public.registrations
   DROP COLUMN IF EXISTS rejection_reason,
   DROP COLUMN IF EXISTS reviewed_by,
-  DROP COLUMN IF EXISTS reviewed_at;
+  DROP COLUMN IF EXISTS reviewed_at,
+  DROP COLUMN IF EXISTS fifth_member;
