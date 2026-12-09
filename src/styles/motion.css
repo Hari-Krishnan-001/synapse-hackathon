@@ -84,3 +84,9 @@
 .motion-no-footer-line .footer::before{display:none!important}
 .motion-no-navbar-scroll .navbar.navbar-scrolled{height:initial;background:rgba(5,5,11,.88);box-shadow:none}
 @media (max-width:1120px){.motion-no-navbar-scroll .navbar.navbar-scrolled{height:60px}}
+.motion-no-mentor .mentor-image{opacity:1!important;filter:grayscale(100%) blur(0)!important}
+.motion-disabled .motion-scroll-progress,.motion-disabled .motion-ambient,.motion-disabled .motion-neural-divider,.motion-disabled .hero-arena-pulse,.motion-disabled .hero-register-button::after,.motion-disabled .partners-track,.motion-disabled .prize-main-card.featured::after,.motion-disabled .footer::before{animation:none!important;transition:none!important}
+.motion-disabled .motion-intro-splash{display:none!important}
+.motion-disabled .hero-register-button{animation:none!important;transform:none!important}
+.motion-disabled .motion-reveal{opacity:1!important;transform:none!important}
+.motion-disabled .mentor-image{opacity:1!important;filter:grayscale(100%)!important}

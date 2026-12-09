@@ -7,7 +7,10 @@ export default function GlobalMotion() {
   const [splashVisible, setSplashVisible] = useState(false);
 
   useEffect(() => {
-    if (!MOTION.enabled) return undefined;
+    if (!MOTION.enabled) {
+      document.documentElement.classList.add("motion-disabled");
+      return () => document.documentElement.classList.remove("motion-disabled");
+    }
     const root = document.documentElement;
     const featureFlags = {"motion-no-ambient":!MOTION.ambientBackground,"motion-no-neural":!MOTION.neuralDividers,"motion-no-hero-pulse":!MOTION.arenaPulse,"motion-no-headline":!MOTION.headlineReveal,"motion-no-register":!MOTION.magneticRegister,"motion-no-progress":!MOTION.scrollProgress,"motion-no-navbar-scroll":!MOTION.navbarScroll,"motion-no-mentor":!MOTION.mentorEffects,"motion-no-sponsor":!MOTION.sponsorMarquee,"motion-no-footer-line":!MOTION.footerLine};
     Object.entries(featureFlags).forEach(([name,disabled])=>root.classList.toggle(name,disabled));
@@ -132,7 +135,7 @@ export default function GlobalMotion() {
       scheduleObserver.observe(scheduleList);
     }
     let scheduleItemObserver;
-    if (!reduceMotion.matches && "IntersectionObserver" in window) {
+    if (!reduceMotion.matches && MOTION.scheduleDraw && "IntersectionObserver" in window) {
       scheduleItemObserver = new IntersectionObserver((entries, observer) => {
         entries.forEach((entry) => {
           if (!entry.isIntersecting) return;
