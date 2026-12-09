@@ -147,6 +147,13 @@ export default function EventDetailsModal({ onClose }) {
     closeTimerRef.current = window.setTimeout(onClose, reducedMotion ? 0 : 260);
   };
 
+  const handleCardPointerMove = (event) => {
+    if (event.pointerType === "touch") return;
+    const bounds = event.currentTarget.getBoundingClientRect();
+    event.currentTarget.style.setProperty("--spot-x", `${event.clientX - bounds.left}px`);
+    event.currentTarget.style.setProperty("--spot-y", `${event.clientY - bounds.top}px`);
+  };
+
   const handleBackdropMouseDown = (event) => {
     if (event.target === event.currentTarget) requestClose();
   };
@@ -208,7 +215,7 @@ export default function EventDetailsModal({ onClose }) {
         </div>
 
         <div className="event-details-content-grid">
-          <article className="event-details-card event-details-info-card event-details-enter">
+          <article className="event-details-card event-details-info-card event-details-enter" onPointerMove={handleCardPointerMove}>
             <div className="event-details-card-heading">
               <span className="event-details-card-icon"><CalendarDays size={19} /></span>
               <div><p className="event-details-card-kicker">THE ESSENTIALS</p><h3>Event Information</h3></div>
@@ -232,7 +239,7 @@ export default function EventDetailsModal({ onClose }) {
           </article>
 
           <div className="event-details-side-stack">
-            <article className="event-details-card event-details-list-card event-details-enter">
+            <article className="event-details-card event-details-list-card event-details-enter" onPointerMove={handleCardPointerMove}>
               <div className="event-details-card-heading">
                 <span className="event-details-card-icon"><Trophy size={19} /></span>
                 <div><p className="event-details-card-kicker">THE EXPERIENCE</p><h3>What to Expect?</h3></div>
