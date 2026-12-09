@@ -126,7 +126,7 @@ function Partners() {
             type="button"
             onClick={() => {
               window.location.href =
-                "mailto:cep.synapse.2026@gmail.com?subject=Synapse%202026%20Sponsorship";
+                "mailto:cep.synapse.2026@gmail.com?subject=Synapse%202027%20Sponsorship";
             }}
           >
             BECOME A PARTNER
