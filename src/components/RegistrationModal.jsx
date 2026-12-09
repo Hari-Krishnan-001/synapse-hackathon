@@ -11,13 +11,13 @@ import {
   FileText,
 } from "lucide-react";
 import { supabase } from "../lib/supabase";
+import { REGISTRATION_FEE_PER_PERSON, ALLOWED_TEAM_SIZES } from "../lib/registrationConfig";
 import "../styles/registration.css";
 
 const WHATSAPP_GROUP_URL =
   "https://chat.whatsapp.com/F6seXvDO7b21g2Mt2gRQJi?s=cl&p=a&ilr=0";
 
 const UPI_ID = "917736053914@federal";
-const REGISTRATION_FEE_PER_PERSON = 400;
 const MAX_FILE_SIZE = 5 * 1024 * 1024;
 
 function RegistrationModal({ isOpen, onClose }) {
@@ -32,7 +32,7 @@ function RegistrationModal({ isOpen, onClose }) {
   });
 
   const [members, setMembers] = useState(
-    Array.from({ length: 4 }, () => ({
+    Array.from({ length: Math.max(...ALLOWED_TEAM_SIZES) - 1 }, () => ({
       name: "",
       email: "",
       phone: "",
@@ -242,7 +242,7 @@ function RegistrationModal({ isOpen, onClose }) {
       idCard: null,
     });
 
-    setMembers(Array.from({ length: 4 }, () => ({ name: "", email: "", phone: "", idCard: null })));
+    setMembers(Array.from({ length: Math.max(...ALLOWED_TEAM_SIZES) - 1 }, () => ({ name: "", email: "", phone: "", idCard: null })));
     setTeamSize(4);
 
     setTransactionId("");
@@ -690,7 +690,7 @@ function RegistrationModal({ isOpen, onClose }) {
                   Select whether your team has 4 or 5 participants, including the team leader.
                 </p>
                 <div className="registration-team-size-options" role="group" aria-label="Select team size">
-                  {[4, 5].map((size) => (
+                  {ALLOWED_TEAM_SIZES.map((size) => (
                     <button
                       key={size}
                       type="button"
