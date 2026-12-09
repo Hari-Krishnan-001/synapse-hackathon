@@ -797,7 +797,7 @@ function RegistrationModal({ isOpen, onClose }) {
                   <button
                     type="button"
                     className="registration-team-size-option"
-                    onClick={() => { setTeamSize(MIN_TEAM_SIZE); setError(""); setEmailErrors({}); }}
+                    onClick={() => { setMembers((previous) => previous.map((member, index) => index === MAX_TEAM_SIZE - 2 ? { name: "", email: "", phone: "", idCard: null } : member)); setTeamSize(MIN_TEAM_SIZE); setError(""); setEmailErrors({}); }}
                   >
                     − Remove 5th participant
                   </button>
