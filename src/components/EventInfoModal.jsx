@@ -2,8 +2,8 @@ import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import {
   X, CalendarDays, MapPin, Clock3, Monitor, Users, IndianRupee,
-  Trophy, Layers3, ListChecks, Scale, Mail, Phone, ArrowRight,
-  Laptop, ChevronDown, Info,
+  Trophy, Layers3, Scale, Mail, Phone, ArrowRight,
+  ChevronDown, Info,
 } from "lucide-react";
 import {
   eventFacts, prizeBreakdown, eventTracks, scheduleHighlights,
@@ -114,7 +114,7 @@ function Instructions() {
                   <span>{section.title}</span><ChevronDown size={18} />
                 </button>
               </h3>
-              <div className="eim-accordion-panel" id={panelId} hidden={!isOpen}>
+              <div className={`eim-accordion-panel ${isOpen ? "is-open" : ""}`} id={panelId} aria-hidden={!isOpen}>
                 <div className="eim-accordion-inner">
                   <ul>{section.points.map((point) => <li key={point}>{point}</li>)}</ul>
                 </div>
