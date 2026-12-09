@@ -25,16 +25,21 @@ export function useCountdown(target = SYNAPSE_EVENT_START) {
   const lastSpokenMinute = useRef(null);
 
   useEffect(() => {
+    let intervalId = null;
     const update = () => {
       const next = calculateTimeLeft(target);
       setTimeLeft(next);
+      if (next.done && intervalId !== null) {
+        if (intervalId !== null) window.clearInterval(intervalId);
+        intervalId = null;
+      }
       if (lastSpokenMinute.current !== next.totalMinutes) {
         lastSpokenMinute.current = next.totalMinutes;
         setSpokenTime(describeTime(next));
       }
     };
     update();
-    const intervalId = window.setInterval(update, 1000);
+    if (!calculateTimeLeft(target).done) intervalId = window.setInterval(update, 1000);
     const handleVisibilityChange = () => {
       if (document.visibilityState === "visible") update();
     };
