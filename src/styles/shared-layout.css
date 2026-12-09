@@ -317,7 +317,7 @@ body,
 
   .app .schedule-item {
     grid-template-columns: 48px minmax(0, 1fr);
-    column-gap: 16px;
+    column-gap: 24px;
     row-gap: 8px;
     padding: 24px 0;
   }
