@@ -44,6 +44,16 @@ test("Edge Function shared rules reject invalid participant counts and mismatche
   }
 });
 
+test("Edge Function shared rules accept unique emails with capital letters after normalization", () => {
+  const mixedCaseEmails = emailsFor(4);
+  mixedCaseEmails[0] = "Leader@Example.com";
+  assert.equal(validateRegistrationRules({
+    participantCount: 4,
+    paymentAmount: 1600,
+    emails: mixedCaseEmails,
+  }), null);
+});
+
 test("Edge Function shared rules reject duplicate emails after case normalization", () => {
   const duplicateEmails = ["Leader@example.com", "member@example.com", "MEMBER@example.com", "fourth@example.com"];
   assert.match(validateRegistrationRules({
