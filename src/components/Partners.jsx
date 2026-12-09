@@ -77,6 +77,8 @@ function Partners() {
               {marqueeSponsors.map((sponsor, index) => (
                 <SponsorCard sponsor={sponsor} index={index % sponsors.length} duplicate={index >= sponsors.length} key={`${sponsor.id}-${index}`} />
               ))}
+              <div className="partner-card partner-more-card"><span className="partner-more-plus">+</span><strong>MORE PARTNERS</strong><span className="partner-arrow" aria-hidden="true">↗</span></div>
+              <div className="partner-card partner-more-card" aria-hidden="true"><span className="partner-more-plus">+</span><strong>MORE PARTNERS</strong><span className="partner-arrow">↗</span></div>
             </div>
           </div>
         ) : (

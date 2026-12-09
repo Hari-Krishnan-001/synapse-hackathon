@@ -9,10 +9,13 @@ export default function GlobalMotion() {
   useEffect(() => {
     if (!MOTION.enabled) return undefined;
     const root = document.documentElement;
+    const featureFlags = {"motion-no-ambient":!MOTION.ambientBackground,"motion-no-neural":!MOTION.neuralDividers,"motion-no-hero-pulse":!MOTION.arenaPulse,"motion-no-headline":!MOTION.headlineReveal,"motion-no-register":!MOTION.magneticRegister,"motion-no-progress":!MOTION.scrollProgress,"motion-no-navbar-scroll":!MOTION.navbarScroll,"motion-no-mentor":!MOTION.mentorEffects,"motion-no-sponsor":!MOTION.sponsorMarquee,"motion-no-footer-line":!MOTION.footerLine};
+    Object.entries(featureFlags).forEach(([name,disabled])=>root.classList.toggle(name,disabled));
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
     let raf = 0;
     let scrollPending = false;
     let splashTimer = 0;
+    const prizeFrames = new Set();
     let splashStarted = false;
 
     const updateProgress = () => {
@@ -156,18 +159,23 @@ export default function GlobalMotion() {
           const target = Number(match[2].replace(/,/g, ""));
           const start = performance.now();
           const duration = 1050;
+          let frameId = 0;
           const animate = (now) => {
+            prizeFrames.delete(frameId);
             const progress = Math.min(1, (now - start) / duration);
             const eased = 1 - Math.pow(1 - progress, 4);
             const value = Math.round(target * eased);
             node.textContent = prefix + value.toLocaleString("en-IN") + suffix;
-            if (progress < 1) requestAnimationFrame(animate);
-            else node.textContent = original;
+            if (progress < 1) {
+              frameId = requestAnimationFrame(animate);
+              prizeFrames.add(frameId);
+            } else node.textContent = original;
           };
-          requestAnimationFrame(animate);
+          frameId = requestAnimationFrame(animate);
+          prizeFrames.add(frameId);
         });
       }, { threshold: 0.6 });
-      document.querySelectorAll(".prize-main-card h3,.special-award small").forEach((node) => prizeObserver.observe(node));
+      document.querySelectorAll(".prize-main-card h3,.special-award small,.prize-total,.prize-item-info strong").forEach((node) => prizeObserver.observe(node));
     }
 
     const activeSections = ["about", "tracks", "schedule", "prizes", "mentors", "sponsors"];
@@ -224,6 +232,8 @@ export default function GlobalMotion() {
       document.removeEventListener("pointerdown", skipSplash);
       window.clearTimeout(splashTimer);
       if (raf) cancelAnimationFrame(raf);
+      prizeFrames.forEach((frameId) => cancelAnimationFrame(frameId));
+      prizeFrames.clear();
       revealObserver?.disconnect();
       activeObserver?.disconnect();
       scheduleObserver?.disconnect();

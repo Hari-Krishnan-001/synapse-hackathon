@@ -74,3 +74,13 @@
 @media (max-width:1120px){.navbar.navbar-scrolled{height:54px}}
 .motion-card-active>.motion-spotlight{opacity:1}
 @media (prefers-reduced-motion:reduce){.hero-background{transform:scale(1.01)!important;transition:none!important}.motion-spotlight{display:none!important}}
+.motion-no-ambient .motion-ambient,.motion-no-neural .motion-neural-separator,.motion-no-neural .motion-neural-divider,.motion-no-hero-pulse .hero-arena-pulse{display:none!important}
+.motion-no-headline .hero-load-reveal{animation:none!important;opacity:1!important;transform:none!important}
+.motion-no-register .hero-register-button,.motion-no-register .hero-register-button::after{animation:none!important;transition:none!important}
+.motion-no-register .hero-register-button{transform:none!important}
+.motion-no-progress .motion-scroll-progress{display:none!important}
+.motion-no-mentor .mentor-image-wrapper::after{display:none!important}
+.motion-no-sponsor .partners-track{animation:none!important;transform:none!important}
+.motion-no-footer-line .footer::before{display:none!important}
+.motion-no-navbar-scroll .navbar.navbar-scrolled{height:initial;background:rgba(5,5,11,.88);box-shadow:none}
+@media (max-width:1120px){.motion-no-navbar-scroll .navbar.navbar-scrolled{height:60px}}
