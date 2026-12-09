@@ -1038,7 +1038,7 @@ function AdminDashboard({ user, staffRole, onLogout }) {
                     <div>
 
                       <span>
-                        SUBMITTED AMOUNT
+                        EXPECTED AMOUNT (CALCULATED)
                       </span>
 
                       <strong>
@@ -1065,7 +1065,7 @@ function AdminDashboard({ user, staffRole, onLogout }) {
                         : ""
                     }
                   >
-                    "MANUAL PAYMENT VERIFICATION REQUIRED"
+                    MANUAL PAYMENT VERIFICATION REQUIRED
                   </strong>
 
                 </div>
@@ -1242,7 +1242,7 @@ function AdminDashboard({ user, staffRole, onLogout }) {
                 className="admin-modal-description"
               >
                 You are about to approve this team
-                for Synapse Hackathon 2026.
+                for Synapse Hackathon 2027.
               </p>
 
 
