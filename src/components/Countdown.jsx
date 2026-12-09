@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { CalendarDays, MapPin, Timer } from "lucide-react";
+import { CalendarDays, MapPin } from "lucide-react";
 import { useCountdown } from "../hooks/useCountdown";
 import "./Countdown.css";
 
@@ -108,7 +108,6 @@ function Countdown() {
 
         <div className="cd-main">
           <div className="cd-copy">
-            <span className="cd-icon"><Timer size={18} /></span>
             <div className="cd-copy-text">
               <p className="cd-eyebrow">THE COUNTDOWN IS ON</p>
               <h2>{time.done ? "SYNAPSE IS LIVE" : finalDay ? "FINAL 24 HOURS" : "GET READY TO BUILD."}</h2>
