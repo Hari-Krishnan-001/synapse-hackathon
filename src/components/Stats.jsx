@@ -4,7 +4,7 @@ import { supabase } from "../lib/supabase";
 import "./Stats.css";
 
 const STAT_ITEMS = [
-  { key: "participants", icon: Users, fallbackTitle: "Registrations", fallbackLabel: "Open Now", label: "Participants" },
+  { key: "participants", icon: Users, fallbackTitle: "Registrations", fallbackLabel: "Open", label: "Participants" },
   { key: "teams", icon: UsersRound, fallbackTitle: "4 Members", fallbackLabel: "/ Team", label: "Teams" },
   { key: "mentors", icon: UserRoundCheck, fallbackTitle: "Expert", fallbackLabel: "Mentors" },
   { key: "prizePool", icon: Trophy, fixedValue: 45000, label: "Prize Pool", prefix: "₹" },
