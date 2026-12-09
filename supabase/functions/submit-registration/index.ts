@@ -28,7 +28,7 @@ Deno.serve(async (req: Request) => {
   if (req.method !== "POST") return json({ error: "Method not allowed" }, 405);
 
   const contentLength = Number(req.headers.get("content-length") || 0);
-  if (contentLength > 27 * 1024 * 1024) return json({ error: "The uploaded request is too large." }, 413);
+  if (contentLength > 32 * 1024 * 1024) return json({ error: "The uploaded request is too large." }, 413);
 
   const supabaseUrl = Deno.env.get("SUPABASE_URL");
   const serviceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
@@ -51,6 +51,13 @@ Deno.serve(async (req: Request) => {
       const value = payload[key];
       if (typeof value !== "string" || !value.trim()) return json({ error: `Invalid or missing field: ${key}` }, 400);
       if (value.trim().length > 200) return json({ error: `${key} is too long.` }, 400);
+    }
+
+    if (typeof payload.leaderEmail === "string") payload.leaderEmail = payload.leaderEmail.trim().toLowerCase();
+    if (Array.isArray(payload.members)) {
+      payload.members = payload.members.map((m) =>
+        m && typeof m.email === "string" ? { ...m, email: m.email.trim().toLowerCase() } : m
+      );
     }
 
     if (!Array.isArray(payload.members) || payload.members.length + 1 < MIN_TEAM_SIZE || payload.members.length + 1 > MAX_TEAM_SIZE) {
