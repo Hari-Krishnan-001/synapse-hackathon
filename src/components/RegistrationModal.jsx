@@ -11,8 +11,8 @@ import {
   FileText,
 } from "lucide-react";
 import { supabase } from "../lib/supabase";
-import { REGISTRATION_FEE_PER_PERSON, ALLOWED_TEAM_SIZES } from "../lib/registrationConfig";
 import "../styles/registration.css";
+import { MIN_TEAM_SIZE, MAX_TEAM_SIZE, DEFAULT_TEAM_SIZE, REGISTRATION_FEE_PER_PERSON, registrationFee } from "../lib/registrationConfig";
 
 const WHATSAPP_GROUP_URL =
   "https://chat.whatsapp.com/F6seXvDO7b21g2Mt2gRQJi?s=cl&p=a&ilr=0";
@@ -31,15 +31,33 @@ function RegistrationModal({ isOpen, onClose }) {
     idCard: null,
   });
 
-  const [members, setMembers] = useState(
-    Array.from({ length: Math.max(...ALLOWED_TEAM_SIZES) - 1 }, () => ({
-      name: "",
-      email: "",
-      phone: "",
-      idCard: null,
-    }))
-  );
-  const [teamSize, setTeamSize] = useState(4);
+  const [members, setMembers] = useState([
+  {
+    name: "",
+    email: "",
+    phone: "",
+    idCard: null
+  },
+  {
+    name: "",
+    email: "",
+    phone: "",
+    idCard: null
+  },
+  {
+    name: "",
+    email: "",
+    phone: "",
+    idCard: null
+  },
+  {
+    name: "",
+    email: "",
+    phone: "",
+    idCard: null
+  }
+]);
+  const [teamSize, setTeamSize] = useState(DEFAULT_TEAM_SIZE);
 
   const [transactionId, setTransactionId] = useState("");
   const [paymentCompleted, setPaymentCompleted] = useState(false);
@@ -49,6 +67,8 @@ function RegistrationModal({ isOpen, onClose }) {
   const [success, setSuccess] = useState(false);
   const [generatedTeamCode, setGeneratedTeamCode] = useState("");
   const [error, setError] = useState("");
+  const [emailErrors, setEmailErrors] = useState({});
+
   const [copied, setCopied] = useState(false);
 
   useEffect(() => {
@@ -86,12 +106,34 @@ function RegistrationModal({ isOpen, onClose }) {
     };
   }, [isOpen]);
 
-  const totalParticipants = teamSize;
   const activeMembers = members.slice(0, teamSize - 1);
-  const totalAmount =
-    totalParticipants * REGISTRATION_FEE_PER_PERSON;
+  const totalParticipants = teamSize;
+  const totalAmount = registrationFee(totalParticipants);
 
   const isValidIndianPhone = (value) => /^[6-9]\d{9}$/.test(String(value || "").replace(/\D/g, ""));
+  const getEmailError = (value) => {
+    if (!value.trim()) return "Email address is required.";
+    if (value !== value.trim()) return "Remove spaces before or after the email address.";
+    if (value !== value.toLowerCase()) return "Use lowercase letters only.";
+    if (!/^[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$/.test(value)) return "Invalid email format. Use name@example.com.";
+    const domain = value.split("@")[1];
+    if (!domain || domain.startsWith(".") || domain.endsWith(".") || domain.includes("..")) return "Invalid email domain.";
+    return "";
+  };
+  const validateEmailField = (key, value) => setEmailErrors((previous) => ({ ...previous, [key]: getEmailError(value) }));
+  const getTeamEmailErrors = () => {
+    const entries = [["leader", leader.email], ...activeMembers.map((member, index) => [String(index), member.email])];
+    const errors = {};
+    entries.forEach(([key, value]) => { const issue = getEmailError(value); if (issue) errors[key] = issue; });
+    const seen = new Set();
+    entries.forEach(([key, value]) => {
+      const normalized = value.trim().toLowerCase();
+      if (!normalized) return;
+      if (seen.has(normalized)) errors[key] = "This email is already used by another participant in this team.";
+      else seen.add(normalized);
+    });
+    return errors;
+  };
 
   if (!isOpen) {
     return null;
@@ -209,7 +251,7 @@ function RegistrationModal({ isOpen, onClose }) {
     setPaymentScreenshot(file);
   };
 
-  // Teams can register with four or five participants, including the leader.
+  // Three participant records are required; the fourth member record is optional for a five-person team.
 
   const copyUpiId = async () => {
     try {
@@ -242,14 +284,40 @@ function RegistrationModal({ isOpen, onClose }) {
       idCard: null,
     });
 
-    setMembers(Array.from({ length: Math.max(...ALLOWED_TEAM_SIZES) - 1 }, () => ({ name: "", email: "", phone: "", idCard: null })));
-    setTeamSize(4);
+    setMembers([
+  {
+    name: "",
+    email: "",
+    phone: "",
+    idCard: null
+  },
+  {
+    name: "",
+    email: "",
+    phone: "",
+    idCard: null
+  },
+  {
+    name: "",
+    email: "",
+    phone: "",
+    idCard: null
+  },
+  {
+    name: "",
+    email: "",
+    phone: "",
+    idCard: null
+  }
+]);
+    setTeamSize(DEFAULT_TEAM_SIZE);
 
     setTransactionId("");
     setPaymentCompleted(false);
     setPaymentScreenshot(null);
 
     setError("");
+    setEmailErrors({});
     setSuccess(false);
     setGeneratedTeamCode("");
     setCopied(false);
@@ -287,9 +355,9 @@ function RegistrationModal({ isOpen, onClose }) {
       return;
     }
 
-    if (!leader.email.trim()) {
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(leader.email.trim())) {
       setError(
-        "Please enter the team leader's email."
+        "Please enter a valid email address for the team leader."
       );
       return;
     }
@@ -303,6 +371,13 @@ function RegistrationModal({ isOpen, onClose }) {
       setError(
         "Please upload the team leader's ID proof."
       );
+      return;
+    }
+
+    const currentEmailErrors = getTeamEmailErrors();
+    setEmailErrors(currentEmailErrors);
+    if (Object.keys(currentEmailErrors).length) {
+      setError("Please correct the highlighted email fields.");
       return;
     }
 
@@ -362,6 +437,7 @@ function RegistrationModal({ isOpen, onClose }) {
       return;
     }
 
+    if (loading) return;
     setLoading(true);
 
     try {
@@ -418,10 +494,18 @@ function RegistrationModal({ isOpen, onClose }) {
         submissionError
       );
 
-      setError(
-        submissionError?.message ||
-          "Registration failed. Please try again."
-      );
+      const submissionMessage = submissionError?.message || "Registration failed. Please try again.";
+      setError(submissionMessage);
+      const duplicateMatch = submissionMessage.match(/Email (.+) is already registered/i);
+      if (duplicateMatch) {
+        const duplicateEmail = duplicateMatch[1].trim().toLowerCase();
+        const nextEmailErrors = {};
+        if (leader.email.trim().toLowerCase() === duplicateEmail) nextEmailErrors.leader = "This email is already registered with another team.";
+        members.forEach((member, index) => {
+          if (member.email.trim().toLowerCase() === duplicateEmail) nextEmailErrors[String(index)] = "This email is already registered with another team.";
+        });
+        setEmailErrors(nextEmailErrors);
+      }
     } finally {
       setLoading(false);
     }
@@ -551,7 +635,7 @@ function RegistrationModal({ isOpen, onClose }) {
                       value={teamName}
                       onChange={(event) =>
                         setTeamName(
-                          event.target.value
+                          event.target.value.replace(/\D/g, "").slice(0, 10)
                         )
                       }
                       placeholder="Enter team name"
@@ -599,7 +683,7 @@ function RegistrationModal({ isOpen, onClose }) {
                           event.target.value
                         )
                       }
-                      placeholder="Leader name"
+                      placeholder="Leader name" maxLength={100}
                       required
                     />
                   </label>
@@ -610,15 +694,18 @@ function RegistrationModal({ isOpen, onClose }) {
                     <input
                       type="email"
                       value={leader.email}
-                      onChange={(event) =>
-                        updateLeader(
-                          "email",
-                          event.target.value
-                        )
-                      }
-                      placeholder="leader@example.com"
+                      onChange={(event) => {
+                        updateLeader("email", event.target.value);
+                        validateEmailField("leader", event.target.value);
+                      }}
+                      onBlur={() => validateEmailField("leader", leader.email)}
+                      placeholder="leader@example.com" maxLength={254}
+                      autoCapitalize="none" autoCorrect="off" spellCheck={false}
+                      aria-invalid={Boolean(emailErrors.leader)}
+                      aria-describedby={emailErrors.leader ? "leader-email-error" : undefined}
                       required
                     />
+                    {emailErrors.leader && <small id="leader-email-error" className="registration-field-error" role="alert">{emailErrors.leader}</small>}
                   </label>
 
                   <label>
@@ -680,34 +767,6 @@ function RegistrationModal({ isOpen, onClose }) {
                 </div>
               </section>
 
-              {/* TEAM SIZE */}
-              <section className="registration-section">
-                <div className="registration-section-title">
-                  <Users size={18} />
-                  <span>TEAM SIZE</span>
-                </div>
-                <p className="registration-helper">
-                  Select whether your team has 4 or 5 participants, including the team leader.
-                </p>
-                <div className="registration-team-size-options" role="group" aria-label="Select team size">
-                  {ALLOWED_TEAM_SIZES.map((size) => (
-                    <button
-                      key={size}
-                      type="button"
-                      className={`registration-team-size-option ${teamSize === size ? "active" : ""}`}
-                      aria-pressed={teamSize === size}
-                      onClick={() => {
-                        setTeamSize(size);
-                        setError("");
-                      }}
-                    >
-                      <strong>{size} Members</strong>
-                      <span>{size === 4 ? "1 leader + 3 members" : "1 leader + 4 members"}</span>
-                    </button>
-                  ))}
-                </div>
-              </section>
-
               {/* TEAM MEMBERS */}
               <section className="registration-section">
                 <div className="registration-members-heading">
@@ -715,7 +774,8 @@ function RegistrationModal({ isOpen, onClose }) {
                     <Users size={18} />
 
                     <span>
-                      TEAM MEMBERS ({activeMembers.length})
+                      TEAM MEMBERS (
+                      {totalParticipants}/5)
                     </span>
                   </div>
 
@@ -723,8 +783,25 @@ function RegistrationModal({ isOpen, onClose }) {
                 </div>
 
                 <p className="registration-helper">
-                  Choose a team size of 4 or 5 participants, including the team leader. Each participant must provide their details and ID proof.
+                  Teams must have {MIN_TEAM_SIZE} or {MAX_TEAM_SIZE} participants in total, including the team leader.
                 </p>
+                {teamSize === MIN_TEAM_SIZE ? (
+                  <button
+                    type="button"
+                    className="registration-team-size-option"
+                    onClick={() => { setTeamSize(MAX_TEAM_SIZE); setError(""); setEmailErrors({}); }}
+                  >
+                    + Add 5th participant
+                  </button>
+                ) : (
+                  <button
+                    type="button"
+                    className="registration-team-size-option"
+                    onClick={() => { setMembers((previous) => previous.map((member, index) => index === MAX_TEAM_SIZE - 2 ? { name: "", email: "", phone: "", idCard: null } : member)); setTeamSize(MIN_TEAM_SIZE); setError(""); setEmailErrors({}); }}
+                  >
+                    − Remove 5th participant
+                  </button>
+                )}
 
                 <div className="registration-members">
                   {activeMembers.map(
@@ -754,10 +831,11 @@ function RegistrationModal({ isOpen, onClose }) {
                                 updateMember(
                                   index,
                                   "name",
-                                  event.target.value
+                                  event.target.value.slice(0, 100)
                                 )
                               }
                               placeholder="Member name"
+                              maxLength={100}
                               required
                             />
                           </label>
@@ -774,13 +852,14 @@ function RegistrationModal({ isOpen, onClose }) {
                                 updateMember(
                                   index,
                                   "email",
-                                  event.target.value
+                                  event.target.value.slice(0, 254)
                                 )
                               }
-                              placeholder="member@example.com"
+                              placeholder="member@example.com" maxLength={254}
                               required
                             />
-                          </label>
+                          {emailErrors[String(index)] && <small className="registration-field-error" role="alert">{emailErrors[String(index)]}</small>}
+                              </label>
 
                           <label>
                             <span>Phone</span>
