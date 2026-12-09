@@ -31,7 +31,7 @@
 .cd-card::before {
   content: "";
   position: absolute;
-  z-index: -1;
+  z-index: 3;
   inset: 0;
   padding: 1.5px;
   border-radius: inherit;
@@ -46,7 +46,7 @@
 .cd-card::after {
   content: "";
   position: absolute;
-  z-index: -1;
+  z-index: 0;
   inset: 0;
   opacity: .25;
   background-image: linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px);
@@ -85,11 +85,12 @@
 .cd-footer { padding-top: 14px; border-top: 1px solid var(--border-soft); color: var(--text-muted); font-size: 8px; }
 .cd-footer > span:last-child { display: inline-flex; align-items: center; gap: 6px; text-align: right; }
 .cd-footer-rule { flex: 1; height: 1px; background: var(--gradient-primary); opacity: .35; }
-.cd-particles { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: -1; }
+.cd-particles { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; }
+.cd-topline, .cd-main, .cd-footer { position: relative; z-index: 1; }
 .cd-particle { position: absolute; width: var(--particle-size); height: var(--particle-size); border-radius: 50%; background: var(--coral); opacity: .35; box-shadow: 0 0 10px var(--pink); animation: cd-drift var(--particle-duration) ease-in-out var(--particle-delay) infinite alternate; }
 .cd-particle:nth-child(3n) { background: var(--orange); box-shadow: 0 0 10px var(--orange); }
 @keyframes cd-drift { from { opacity: .12; transform: translate3d(-7px,9px,0); } to { opacity: .62; transform: translate3d(12px,-16px,0); } }
-.cd-sheen { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(110deg,transparent 35%,rgba(255,255,255,.055) 48%,transparent 61%); transform: translateX(-120%); animation: cd-sheen 8s ease-in-out 2s infinite; }
+.cd-sheen { position: absolute; z-index: 2; inset: 0; pointer-events: none; background: linear-gradient(110deg,transparent 35%,rgba(255,255,255,.055) 48%,transparent 61%); transform: translateX(-120%); animation: cd-sheen 8s ease-in-out 2s infinite; }
 @keyframes cd-sheen { 0%,62% { transform: translateX(-120%); } 82%,100% { transform: translateX(120%); } }
 .cd-burst { position: absolute; z-index: 4; left: 50%; top: 50%; width: 1px; height: 1px; pointer-events: none; }
 .cd-burst i { position: absolute; width: 5px; height: 5px; border-radius: 2px; background: var(--pink); box-shadow: 0 0 12px var(--pink); animation: cd-burst-out 900ms ease-out var(--burst-delay) both; }
