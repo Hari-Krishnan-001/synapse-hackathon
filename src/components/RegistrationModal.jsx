@@ -31,26 +31,15 @@ function RegistrationModal({ isOpen, onClose }) {
     idCard: null,
   });
 
-  const [members, setMembers] = useState([
-    {
+  const [members, setMembers] = useState(
+    Array.from({ length: 4 }, () => ({
       name: "",
       email: "",
       phone: "",
       idCard: null,
-    },
-    {
-      name: "",
-      email: "",
-      phone: "",
-      idCard: null,
-    },
-    {
-      name: "",
-      email: "",
-      phone: "",
-      idCard: null,
-    },
-  ]);
+    }))
+  );
+  const [teamSize, setTeamSize] = useState(4);
 
   const [transactionId, setTransactionId] = useState("");
   const [paymentCompleted, setPaymentCompleted] = useState(false);
@@ -97,7 +86,8 @@ function RegistrationModal({ isOpen, onClose }) {
     };
   }, [isOpen]);
 
-  const totalParticipants = members.length + 1;
+  const totalParticipants = teamSize;
+  const activeMembers = members.slice(0, teamSize - 1);
   const totalAmount =
     totalParticipants * REGISTRATION_FEE_PER_PERSON;
 
@@ -219,7 +209,7 @@ function RegistrationModal({ isOpen, onClose }) {
     setPaymentScreenshot(file);
   };
 
-  // Team size is fixed at four participants: one leader and three members.
+  // Teams can register with four or five participants, including the leader.
 
   const copyUpiId = async () => {
     try {
@@ -252,20 +242,8 @@ function RegistrationModal({ isOpen, onClose }) {
       idCard: null,
     });
 
-    setMembers([
-      {
-        name: "",
-        email: "",
-        phone: "",
-        idCard: null,
-      },
-      {
-        name: "",
-        email: "",
-        phone: "",
-        idCard: null,
-      },
-    ]);
+    setMembers(Array.from({ length: 4 }, () => ({ name: "", email: "", phone: "", idCard: null })));
+    setTeamSize(4);
 
     setTransactionId("");
     setPaymentCompleted(false);
@@ -328,7 +306,7 @@ function RegistrationModal({ isOpen, onClose }) {
       return;
     }
 
-    const incompleteMember = members.find(
+    const incompleteMember = activeMembers.find(
       (member) =>
         !member.name.trim() ||
         !member.email.trim() ||
@@ -340,18 +318,18 @@ function RegistrationModal({ isOpen, onClose }) {
       return;
     }
 
-    const invalidMemberIndex = members.findIndex((member) => !isValidIndianPhone(member.phone));
+    const invalidMemberIndex = activeMembers.findIndex((member) => !isValidIndianPhone(member.phone));
     if (invalidMemberIndex !== -1) {
       setError(`Enter a valid 10-digit Indian mobile number for Member ${invalidMemberIndex + 2} (starting with 6–9).`);
       return;
     }
 
-    const missingMemberId = members.find(
+    const missingMemberId = activeMembers.find(
       (member) => !member.idCard
     );
 
     if (missingMemberId) {
-      const missingIndex = members.findIndex(
+      const missingIndex = activeMembers.findIndex(
         (member) => !member.idCard
       );
 
@@ -396,14 +374,14 @@ function RegistrationModal({ isOpen, onClose }) {
         leaderPhone: leader.phone.trim(),
         transactionId: transactionId.trim(),
         paymentAmount: totalAmount,
-        members: members.map(({ name, email, phone }) => ({
+        members: activeMembers.map(({ name, email, phone }) => ({
           name: name.trim(),
           email: email.trim(),
           phone: phone.trim(),
         })),
       }));
       formData.append("leaderId", leader.idCard);
-      members.forEach((member, index) => {
+      activeMembers.forEach((member, index) => {
         formData.append(`memberId${index}`, member.idCard);
       });
       formData.append("paymentScreenshot", paymentScreenshot);
@@ -702,6 +680,34 @@ function RegistrationModal({ isOpen, onClose }) {
                 </div>
               </section>
 
+              {/* TEAM SIZE */}
+              <section className="registration-section">
+                <div className="registration-section-title">
+                  <Users size={18} />
+                  <span>TEAM SIZE</span>
+                </div>
+                <p className="registration-helper">
+                  Select whether your team has 4 or 5 participants, including the team leader.
+                </p>
+                <div className="registration-team-size-options" role="group" aria-label="Select team size">
+                  {[4, 5].map((size) => (
+                    <button
+                      key={size}
+                      type="button"
+                      className={`registration-team-size-option ${teamSize === size ? "active" : ""}`}
+                      aria-pressed={teamSize === size}
+                      onClick={() => {
+                        setTeamSize(size);
+                        setError("");
+                      }}
+                    >
+                      <strong>{size} Members</strong>
+                      <span>{size === 4 ? "1 leader + 3 members" : "1 leader + 4 members"}</span>
+                    </button>
+                  ))}
+                </div>
+              </section>
+
               {/* TEAM MEMBERS */}
               <section className="registration-section">
                 <div className="registration-members-heading">
@@ -710,7 +716,7 @@ function RegistrationModal({ isOpen, onClose }) {
 
                     <span>
                       TEAM MEMBERS (
-                      {members.length + 1}/4)
+                      {teamSize}/5)
                     </span>
                   </div>
 
@@ -718,11 +724,11 @@ function RegistrationModal({ isOpen, onClose }) {
                 </div>
 
                 <p className="registration-helper">
-                  Each team must have exactly 4 participants, including the team leader.
+                  Choose a team size of 4 or 5 participants, including the team leader. Each participant must provide their details and ID proof.
                 </p>
 
                 <div className="registration-members">
-                  {members.map(
+                  {activeMembers.map(
                     (member, index) => (
                       <div
                         className="registration-member"
@@ -749,7 +755,7 @@ function RegistrationModal({ isOpen, onClose }) {
                                 updateMember(
                                   index,
                                   "name",
-                                  event.target.value.replace(/\D/g, "").slice(0, 10)
+                                  event.target.value
                                 )
                               }
                               placeholder="Member name"
@@ -769,7 +775,7 @@ function RegistrationModal({ isOpen, onClose }) {
                                 updateMember(
                                   index,
                                   "email",
-                                  event.target.value.replace(/\D/g, "").slice(0, 10)
+                                  event.target.value
                                 )
                               }
                               placeholder="member@example.com"
@@ -793,8 +799,7 @@ function RegistrationModal({ isOpen, onClose }) {
                                 updateMember(
                                   index,
                                   "phone",
-                                  event.target
-                                    .value
+                                  event.target.value.replace(/\D/g, "").slice(0, 10)
                                 )
                               }
                               placeholder="10-digit mobile number"
