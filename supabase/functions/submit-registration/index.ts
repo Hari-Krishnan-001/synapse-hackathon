@@ -1,7 +1,7 @@
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 
-// Keep synchronized with src/lib/registrationConfig.js and
-// supabase/manual/01-role-and-registration.sql.
+// Keep synchronized with src/lib/registrationConfig.js (MIN_TEAM_SIZE, MAX_TEAM_SIZE,
+// REGISTRATION_FEE_PER_PERSON, registrationFee) and supabase/manual/01-role-and-registration.sql.
 const MIN_TEAM_SIZE = 4;
 const MAX_TEAM_SIZE = 5;
 const REGISTRATION_FEE_PER_PERSON = 400;
@@ -52,7 +52,7 @@ Deno.serve(async (req: Request) => {
       if (value.trim().length > 200) return json({ error: `${key} is too long.` }, 400);
     }
 
-    if (!Array.isArray(payload.members) || (payload.members.length !== MIN_TEAM_SIZE - 1 && payload.members.length !== MAX_TEAM_SIZE - 1)) {
+    if (!Array.isArray(payload.members) || payload.members.length + 1 < MIN_TEAM_SIZE || payload.members.length + 1 > MAX_TEAM_SIZE) {
       return json({ error: `A team must contain ${MIN_TEAM_SIZE} or ${MAX_TEAM_SIZE} participants including the leader.` }, 400);
     }
 
@@ -69,7 +69,8 @@ Deno.serve(async (req: Request) => {
       return json({ error: "Each participant must use a different email address." }, 400);
     }
 
-    const expectedPayment = people.length * REGISTRATION_FEE_PER_PERSON;
+    const participantCount = people.length;
+    const expectedPayment = REGISTRATION_FEE_PER_PERSON * participantCount;
     if (Number(payload.paymentAmount) !== expectedPayment) {
       return json({ error: `The registration fee must be ₹${expectedPayment} for a team of ${people.length}.` }, 400);
     }
