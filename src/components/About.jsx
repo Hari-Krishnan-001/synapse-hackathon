@@ -1,8 +1,22 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import EventDetailsModal from "./EventDetailsModal";
 
 function About() {
   const [activeInfo, setActiveInfo] = useState(null);
+
+  useEffect(() => {
+    if (activeInfo !== "instructions") return undefined;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const handleKeyDown = (event) => {
+      if (event.key === "Escape") setActiveInfo(null);
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [activeInfo]);
 
   return (
     <section className="about-section" id="about">
