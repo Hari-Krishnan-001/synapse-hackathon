@@ -787,6 +787,111 @@ img {
 }
 
 /* =========================================
+   STATS
+========================================= */
+
+.stats-section {
+  position: relative;
+
+  z-index: 5;
+
+  margin-top: -28px;
+
+  padding: 0 24px;
+}
+
+.stats-container {
+  width: min(100%, 1120px);
+
+  min-height: 92px;
+
+  margin: 0 auto;
+
+  padding: 12px 18px;
+
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+
+  align-items: center;
+
+  background:
+    linear-gradient(
+      135deg,
+      rgba(20, 16, 30, 0.95),
+      rgba(9, 8, 15, 0.97)
+    );
+
+  border: 1px solid rgba(255, 0, 110, 0.24);
+
+  border-radius: 7px;
+
+  box-shadow:
+    0 20px 60px rgba(0, 0, 0, 0.35),
+    inset 0 0 30px rgba(255, 0, 110, 0.025);
+}
+
+.stat-item {
+  position: relative;
+
+  min-height: 66px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 14px;
+}
+
+.stat-icon {
+  width: 48px;
+  height: 48px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  color: var(--pink);
+
+  filter:
+    drop-shadow(0 0 6px rgba(255, 0, 110, 0.3))
+    drop-shadow(0 0 15px rgba(255, 0, 110, 0.1));
+}
+
+.stat-content h2 {
+  font-family: "Space Grotesk", sans-serif;
+
+  color: var(--coral);
+
+  font-size: 24px;
+  font-weight: 700;
+
+  line-height: 1.1;
+}
+
+.stat-content p {
+  margin-top: 4px;
+
+  color: #d0ccd7;
+
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.stat-divider {
+  position: absolute;
+
+  right: 0;
+  top: 50%;
+
+  width: 1px;
+  height: 44px;
+
+  transform: translateY(-50%);
+
+  background: rgba(255, 255, 255, 0.15);
+}
+
+/* =========================================
    PARTNERS
 ========================================= */
 
@@ -5172,4 +5277,292 @@ html::-webkit-scrollbar,body::-webkit-scrollbar{width:0;height:0;display:none}
 
 @media (max-width: 640px) {
   .special-awards-grid { grid-template-columns: 1fr; }
+}
+
+
+/* =========================================
+   SYNAPSE EVENT COUNTDOWN
+========================================= */
+.countdown-section {
+  position: relative;
+  z-index: 4;
+  width: min(100% - 48px, var(--container-width));
+  margin: 18px auto 46px;
+}
+
+.countdown-shell {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: 18px 26px 14px;
+  background:
+    radial-gradient(ellipse at 18% 50%, rgba(255, 0, 110, .105), transparent 42%),
+    radial-gradient(ellipse at 88% 20%, rgba(124, 58, 237, .13), transparent 40%),
+    linear-gradient(115deg, rgba(17, 12, 27, .98), rgba(7, 7, 15, .98));
+  border: 1px solid rgba(255, 0, 110, .28);
+  border-radius: 9px;
+  box-shadow: 0 16px 45px rgba(0, 0, 0, .24), inset 0 0 35px rgba(255, 255, 255, .018);
+}
+
+.countdown-shell::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: -1px;
+  left: -35%;
+  width: 35%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #ff006e, #ff8a00, transparent);
+  filter: drop-shadow(0 0 7px rgba(255, 0, 110, .9));
+  animation: countdown-scan 5s ease-in-out infinite;
+}
+
+.countdown-shell::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: 210px;
+  height: 210px;
+  right: 19%;
+  top: -155px;
+  border: 1px solid rgba(255, 0, 110, .13);
+  border-radius: 50%;
+  box-shadow: 0 0 0 18px rgba(255, 0, 110, .025), 0 0 0 38px rgba(124, 58, 237, .025);
+  pointer-events: none;
+}
+
+.countdown-topline,
+.countdown-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.countdown-kicker,
+.countdown-date,
+.countdown-footer {
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: .13em;
+}
+
+.countdown-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #ff5c9a;
+}
+
+.countdown-kicker svg {
+  color: #ff8a00;
+  filter: drop-shadow(0 0 7px rgba(255, 0, 110, .7));
+}
+
+.countdown-date {
+  color: #aaa4b6;
+}
+
+.countdown-main {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+  padding: 14px 0 16px;
+}
+
+.countdown-heading {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+}
+
+.countdown-icon {
+  width: 46px;
+  height: 46px;
+  flex: 0 0 46px;
+  display: grid;
+  place-items: center;
+  color: #ff4c91;
+  background: linear-gradient(145deg, rgba(255, 0, 110, .16), rgba(124, 58, 237, .12));
+  border: 1px solid rgba(255, 0, 110, .28);
+  border-radius: 12px;
+  box-shadow: 0 0 22px rgba(255, 0, 110, .08);
+}
+
+.countdown-heading p {
+  margin-bottom: 5px;
+  color: #a39bad;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: .16em;
+}
+
+.countdown-heading h2 {
+  color: #fff;
+  font: 800 clamp(17px, 2vw, 24px)/1.15 "Space Grotesk", sans-serif;
+  letter-spacing: -.035em;
+}
+
+.countdown-clock {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(62px, 78px));
+  gap: 9px;
+}
+
+.countdown-unit {
+  position: relative;
+  min-height: 67px;
+  padding: 8px 6px 6px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(180deg, rgba(255, 255, 255, .055), rgba(255, 255, 255, .018));
+  border: 1px solid rgba(255, 255, 255, .09);
+  border-radius: 6px;
+}
+
+.countdown-unit:not(:last-child)::after {
+  content: ":";
+  position: absolute;
+  right: -8px;
+  top: 16px;
+  color: rgba(255, 92, 138, .65);
+  font-weight: 800;
+}
+
+.countdown-value {
+  color: #fff;
+  font: 800 27px/1 "Space Grotesk", sans-serif;
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 0 18px rgba(255, 0, 110, .24);
+  animation: countdown-number-in .32s cubic-bezier(.2,.8,.2,1) both;
+}
+
+.countdown-unit-label {
+  margin-top: 7px;
+  color: #8f899b;
+  font-size: 7px;
+  font-weight: 800;
+  letter-spacing: .14em;
+}
+
+.countdown-live {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 18px;
+  color: #fff;
+  background: rgba(255, 0, 110, .1);
+  border: 1px solid rgba(255, 0, 110, .32);
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .1em;
+}
+
+.countdown-live-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #ff3d87;
+  box-shadow: 0 0 0 5px rgba(255, 0, 110, .12), 0 0 14px #ff006e;
+  animation: countdown-live-pulse 1.5s ease-in-out infinite;
+}
+
+.countdown-footer {
+  padding-top: 10px;
+  color: #777182;
+  border-top: 1px solid rgba(255, 255, 255, .07);
+  font-size: 7px;
+}
+
+.countdown-footer-line {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(255, 0, 110, .35), rgba(124, 58, 237, .12), transparent);
+}
+
+@keyframes countdown-scan {
+  0% { transform: translateX(0); opacity: 0; }
+  12%, 82% { opacity: 1; }
+  100% { transform: translateX(390%); opacity: 0; }
+}
+
+@keyframes countdown-number-in {
+  from { opacity: .35; transform: translateY(7px) scale(.94); filter: blur(2px); }
+  to { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+}
+
+@keyframes countdown-live-pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: .55; transform: scale(.82); }
+}
+
+@media (max-width: 760px) {
+  .countdown-section {
+    width: min(100% - 32px, var(--container-width));
+    margin: 12px auto 36px;
+  }
+
+  .countdown-shell {
+    padding: 16px 16px 12px;
+  }
+
+  .countdown-main {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .countdown-clock {
+    width: 100%;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .countdown-unit {
+    min-height: 62px;
+  }
+
+  .countdown-value {
+    font-size: clamp(21px, 6vw, 27px);
+  }
+}
+
+@media (max-width: 420px) {
+  .countdown-topline {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 7px;
+  }
+
+  .countdown-footer {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 7px;
+  }
+
+  .countdown-footer-line {
+    width: 100%;
+    flex: none;
+  }
+
+  .countdown-clock {
+    gap: 5px;
+  }
+
+  .countdown-unit:not(:last-child)::after {
+    right: -5px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .countdown-shell::before,
+  .countdown-value,
+  .countdown-live-dot {
+    animation: none !important;
+  }
 }
