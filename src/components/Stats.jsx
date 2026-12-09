@@ -14,6 +14,7 @@ function Stats() {
   const sectionRef = useRef(null);
   const hasAnimated = useRef(false);
   const animationFrame = useRef(null);
+  const mountedRef = useRef(true);
   const [participantsCount, setParticipantsCount] = useState(null);
   const [teamsCount, setTeamsCount] = useState(null);
   const [isVisible, setIsVisible] = useState(false);
@@ -21,6 +22,7 @@ function Stats() {
 
   const fetchCounts = useCallback(async () => {
     const { data, error } = await supabase.rpc("get_synapse_public_stats");
+    if (!mountedRef.current) return;
     if (error) {
       console.error("Failed to fetch public registration stats:", error);
       setParticipantsCount(0);
@@ -33,10 +35,14 @@ function Stats() {
   }, []);
 
   useEffect(() => {
+    mountedRef.current = true;
     fetchCounts();
     const handleRegistrationComplete = () => fetchCounts();
     window.addEventListener("registration-complete", handleRegistrationComplete);
-    return () => window.removeEventListener("registration-complete", handleRegistrationComplete);
+    return () => {
+      mountedRef.current = false;
+      window.removeEventListener("registration-complete", handleRegistrationComplete);
+    };
   }, [fetchCounts]);
 
   useEffect(() => {
