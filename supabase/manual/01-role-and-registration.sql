@@ -46,7 +46,7 @@ BEGIN
     WHERE nullif(trim(member->>'name'), '') IS NULL OR length(trim(member->>'name')) > 100
        OR nullif(trim(member->>'email'), '') IS NULL OR length(trim(member->>'email')) > 254
        OR trim(member->>'email') <> lower(trim(member->>'email'))
-       OR trim(member->>'email') !~ '^[a-z0-9._%+-]+@[a-z0-9-]+(\.[a-z0-9-]+)*\.[a-z]{2,}
+       OR trim(member->>'email') !~ '^[a-z0-9._%+-]+@[a-z0-9-]+(\\.[a-z0-9-]+)*\\.[a-z]{2,}
        OR nullif(trim(member->>'phone'), '') IS NULL
        OR nullif(trim(member->>'id_card_path'), '') IS NULL
        OR member->>'role' NOT IN ('leader', 'member')
