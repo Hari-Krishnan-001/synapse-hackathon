@@ -81,7 +81,7 @@ function PrizeAmount({ reducedMotion }) {
 
 function BulletList({ items, className = "" }) {
   return (
-    <ul className={\`event-details-bullets \${className}\`}>
+    <ul className={`event-details-bullets ${className}`}>
       {items.map((item, index) => (
         <li key={item} style={{ "--item-index": index }}>
           <span className="event-details-bullet" aria-hidden="true" />
@@ -106,7 +106,7 @@ export default function EventDetailsModal({ onClose }) {
     const previousPaddingRight = document.body.style.paddingRight;
     const scrollbarWidth = window.innerWidth - document.documentElement.clientWidth;
     document.body.style.overflow = "hidden";
-    if (scrollbarWidth > 0) document.body.style.paddingRight = \`\${scrollbarWidth}px\`;
+    if (scrollbarWidth > 0) document.body.style.paddingRight = `${scrollbarWidth}px`;
     closeRef.current?.focus();
 
     const handleKeyDown = (event) => {
@@ -153,12 +153,12 @@ export default function EventDetailsModal({ onClose }) {
 
   return createPortal(
     <div
-      className={\`event-details-backdrop \${closing ? "is-closing" : ""}\`}
+      className={`event-details-backdrop ${closing ? "is-closing" : ""}`}
       onMouseDown={handleBackdropMouseDown}
     >
       <section
         ref={dialogRef}
-        className={\`event-details-modal \${closing ? "is-closing" : ""}\`}
+        className={`event-details-modal ${closing ? "is-closing" : ""}`}
         role="dialog"
         aria-modal="true"
         aria-labelledby="event-details-title"
