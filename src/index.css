@@ -706,6 +706,50 @@ img {
     0 0 20px rgba(255, 0, 110, 0.12);
 }
 
+.hero-location-button {
+  min-width: 174px;
+  height: 46px;
+  padding: 0 18px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  color: #ffffff;
+  background: rgba(5, 5, 11, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 5px;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
+}
+
+.hero-location-button svg {
+  flex-shrink: 0;
+  color: var(--pink);
+  filter: drop-shadow(0 0 6px rgba(255, 0, 110, 0.4));
+}
+
+.hero-location-button:hover {
+  transform: translateY(-2px);
+  background: rgba(255, 0, 110, 0.08);
+  border-color: rgba(255, 0, 110, 0.65);
+  box-shadow: 0 0 20px rgba(255, 0, 110, 0.12);
+}
+
+.hero-location-button:focus-visible {
+  outline: 2px solid var(--pink);
+  outline-offset: 4px;
+}
+
+@media (max-width: 700px) {
+  .hero-actions {
+    flex-wrap: wrap;
+  }
+}
+
 .trailer-icon {
   width: 22px;
   height: 22px;
