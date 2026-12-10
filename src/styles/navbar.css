@@ -528,3 +528,33 @@
     .mobile-navigation > a, .mobile-navigation .mobile-special-link { transition: none !important; }
   }
 }
+
+/* MOBILE ONLY — stronger scope wins over the legacy shared mobile-navigation rules. */
+@media (max-width: 1120px) {
+  .navbar .mobile-navigation {
+    position: fixed;
+    top: 60px;
+    left: 0;
+    right: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    width: 100%;
+    background: #07070d;
+    padding: 12px 20px calc(20px + env(safe-area-inset-bottom));
+  }
+
+  .navbar .mobile-navigation > a {
+    display: flex;
+    min-height: 52px;
+    padding: 0 5px;
+    border-radius: 0;
+    background: transparent;
+  }
+
+  .navbar .mobile-navigation .mobile-special-link {
+    width: 100%;
+    min-height: 52px;
+    margin: 0;
+  }
+}
