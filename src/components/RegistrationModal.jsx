@@ -41,6 +41,7 @@ function RegistrationModal({ isOpen, onClose }) {
 
   const [transactionId, setTransactionId] = useState("");
   const [paymentCompleted, setPaymentCompleted] = useState(false);
+  const [paymentConfirmShake, setPaymentConfirmShake] = useState(false);
   const [paymentScreenshot, setPaymentScreenshot] = useState(null);
 
   const [loading, setLoading] = useState(false);
@@ -371,6 +372,8 @@ function RegistrationModal({ isOpen, onClose }) {
     }
 
     if (!paymentCompleted) {
+      setPaymentConfirmShake(false);
+      window.setTimeout(() => setPaymentConfirmShake(true), 20);
       setError(
         "Please complete the payment and confirm it below."
       );
@@ -1072,11 +1075,12 @@ function RegistrationModal({ isOpen, onClose }) {
                       onChange={(event) =>
                         setPaymentCompleted(
                           event.target.checked
-                        )
+                        );
+                        setPaymentConfirmShake(false)
                       }
                     />
 
-                    <span>
+                    <span className={paymentConfirmShake ? "registration-payment-confirm-text is-shaking" : "registration-payment-confirm-text"}>
                       I have completed the payment
                       of{" "}
                       <strong>
