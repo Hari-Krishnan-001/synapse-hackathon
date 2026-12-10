@@ -83,8 +83,8 @@ function Partners() {
 
         <div className="partners-grid" aria-label="Our sponsors and partners">
           {sponsors.length > 0 ? (
-            <div className="partners-track">
-              {[0, 1].map((copy) => (
+            <div className={`partners-track${sponsors.length === 1 ? " partners-track-static" : ""}`}>
+              {(sponsors.length > 1 ? [0, 1] : [0]).map((copy) => (
                 <div
                   className="partners-group"
                   key={copy}
