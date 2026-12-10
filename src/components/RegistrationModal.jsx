@@ -452,7 +452,7 @@ function RegistrationModal({ isOpen, onClose }) {
         }
       }}
     >
-      <div className="registration-modal">
+      <div className={`registration-modal${success ? " registration-modal--success" : ""}`}>
         <button
           type="button"
           className="registration-close"
@@ -464,45 +464,56 @@ function RegistrationModal({ isOpen, onClose }) {
 
         {success ? (
           <div className="registration-success">
-            <div className="registration-success-icon">
-              ✓
+            <div className="registration-success-orbit" aria-hidden="true">
+              <span></span>
+              <span></span>
+              <span></span>
             </div>
 
-            <p className="registration-eyebrow">
+            <div className="registration-success-icon">
+              <Check size={34} strokeWidth={2.2} />
+            </div>
+
+            <p className="registration-eyebrow registration-success-kicker">
               REGISTRATION COMPLETE
             </p>
 
             <h2>You're in!</h2>
 
-            <p>
-              Your team has been successfully
-              registered for SYNAPSE Hackathon
-              2026.
+            <p className="registration-success-message">
+              Your team is officially registered for SYNAPSE '27.
+              Get ready to build, innovate, and make an impact.
             </p>
 
-            <div className="registration-success-team">
-              <span>TEAM</span>
-              <strong>{teamName}</strong>
-            </div>
-
-            <div className="registration-success-team">
-              <span>TEAM CODE</span>
+            <div className="registration-success-code-card">
+              <span>YOUR TEAM CODE</span>
               <strong>{generatedTeamCode}</strong>
+              <small>Keep this code safe for future updates.</small>
             </div>
 
-            <div className="registration-success-team">
-              <span>PARTICIPANTS</span>
-              <strong>{totalParticipants}</strong>
-            </div>
+            <div className="registration-success-details">
+              <div className="registration-success-team">
+                <span>TEAM NAME</span>
+                <strong>{teamName}</strong>
+              </div>
 
-            <div className="registration-success-team">
-              <span>PAYMENT</span>
-              <strong>₹{totalAmount}</strong>
-            </div>
+              <div className="registration-success-team">
+                <span>PARTICIPANTS</span>
+                <strong>{totalParticipants}</strong>
+              </div>
 
-            <div className="registration-success-team">
-              <span>PAYMENT STATUS</span>
-              <strong>SUBMITTED</strong>
+              <div className="registration-success-team">
+                <span>REGISTRATION FEE</span>
+                <strong>₹{totalAmount.toLocaleString("en-IN")}</strong>
+              </div>
+
+              <div className="registration-success-team">
+                <span>PAYMENT STATUS</span>
+                <strong className="registration-payment-status">
+                  <span className="registration-status-dot"></span>
+                  SUBMITTED
+                </strong>
+              </div>
             </div>
 
             <div className="registration-success-actions">
@@ -526,8 +537,14 @@ function RegistrationModal({ isOpen, onClose }) {
                 <ArrowRight size={18} />
               </button>
             </div>
+
+            <p className="registration-success-footnote">
+              <span></span>
+              SEE YOU AT COLLEGE OF ENGINEERING PERUMON
+              <span></span>
+            </p>
           </div>
-        ) : (
+
           <>
             <div className="registration-header">
               <p className="registration-eyebrow">
