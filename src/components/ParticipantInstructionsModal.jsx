@@ -88,6 +88,7 @@ function ImportantNotesList() {
 
 export default function ParticipantInstructionsModal({ onClose }) {
   const dialogRef = useRef(null);
+  const scrollBodyRef = useRef(null);
   const closeRef = useRef(null);
   const previousFocusRef = useRef(null);
   const closeTimerRef = useRef(null);
@@ -95,7 +96,6 @@ export default function ParticipantInstructionsModal({ onClose }) {
   const onCloseRef = useRef(onClose);
   const reducedMotionRef = useRef(false);
   const [closing, setClosing] = useState(false);
-  const [progress, setProgress] = useState(0);
 
   useEffect(() => {
     const media = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -169,7 +169,7 @@ export default function ParticipantInstructionsModal({ onClose }) {
   }, [requestClose]);
 
   useEffect(() => {
-    const root = dialogRef.current;
+    const root = scrollBodyRef.current;
     if (!root) return undefined;
     const targets = root.querySelectorAll(".instructions-reveal");
     if (!("IntersectionObserver" in window)) {
@@ -191,11 +191,6 @@ export default function ParticipantInstructionsModal({ onClose }) {
     return () => observer.disconnect();
   }, []);
 
-  const handleScroll = (event) => {
-    const element = event.currentTarget;
-    const range = element.scrollHeight - element.clientHeight;
-    setProgress(range > 0 ? Math.min(100, (element.scrollTop / range) * 100) : 100);
-  };
 
   const handleCardPointerMove = (event) => {
     if (event.pointerType === "touch") return;
@@ -237,7 +232,6 @@ export default function ParticipantInstructionsModal({ onClose }) {
         aria-modal="true"
         aria-labelledby="participant-instructions-title"
         aria-describedby="participant-instructions-intro"
-        onScroll={handleScroll}
       >
         <div className="event-details-fx" aria-hidden="true">
           <span className="event-details-orb event-details-orb-one" />
@@ -246,10 +240,7 @@ export default function ParticipantInstructionsModal({ onClose }) {
           <span className="event-details-grid-texture" />
         </div>
 
-        <div className="instructions-progress" aria-hidden="true">
-          <span style={{ width: progress + "%" }} />
-        </div>
-
+        <div ref={scrollBodyRef} className="instructions-scroll-body">
         <header className="event-details-header instructions-header">
           <div className="event-details-heading-copy">
             <p className="event-details-eyebrow"><span />SYNAPSE '27</p>
@@ -309,6 +300,7 @@ export default function ParticipantInstructionsModal({ onClose }) {
             Got it <ArrowRight size={17} />
           </button>
         </footer>
+        </div>
       </section>
     </div>,
     document.body
