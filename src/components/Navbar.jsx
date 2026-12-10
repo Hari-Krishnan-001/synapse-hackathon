@@ -127,7 +127,6 @@ function Navbar({ onAnnouncements }) {
         className={`mobile-navigation ${menuOpen ? "is-open" : ""}`}
         aria-label="Mobile navigation"
         aria-hidden={!menuOpen}
-        inert={!menuOpen}
       >
         {navItems.map((item) => (
           <a
@@ -144,10 +143,10 @@ function Navbar({ onAnnouncements }) {
           </a>
         ))}
         <div className="mobile-navigation-actions">
-          <button type="button" className="mobile-special-link mobile-announcements" onClick={handleAnnouncements}>
+          <button type="button" className="mobile-special-link mobile-announcements" onClick={handleAnnouncements} tabIndex={menuOpen ? 0 : -1}>
             <Megaphone size={17} /> Announcements
           </button>
-          <button type="button" className="mobile-special-link mobile-admin" onClick={handleAdminLogin}>
+          <button type="button" className="mobile-special-link mobile-admin" onClick={handleAdminLogin} tabIndex={menuOpen ? 0 : -1}>
             <ShieldCheck size={17} /> Admin login
           </button>
         </div>
