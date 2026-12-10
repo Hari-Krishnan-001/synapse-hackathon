@@ -522,11 +522,9 @@
   .menu-button { width: 36px; height: 36px; border-radius: 12px; }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  @media (max-width: 1120px) {
-    .menu-icon span, .mobile-navigation, .mobile-navigation-backdrop,
-    .mobile-navigation > a, .mobile-navigation .mobile-special-link { transition: none !important; }
-  }
+@media (max-width: 1120px) and (prefers-reduced-motion: reduce) {
+  .menu-icon span, .mobile-navigation, .mobile-navigation-backdrop,
+  .mobile-navigation > a, .mobile-navigation .mobile-special-link { transition: none !important; }
 }
 
 /* MOBILE ONLY — stronger scope wins over the legacy shared mobile-navigation rules. */
