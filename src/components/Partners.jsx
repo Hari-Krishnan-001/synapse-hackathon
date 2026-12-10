@@ -35,6 +35,7 @@ function SponsorCard({ sponsor, index, duplicate = false }) {
 
 function Partners() {
   const [sponsors, setSponsors] = useState([]);
+  const [contactEmail, setContactEmail] = useState("");
 
   useEffect(() => {
     let active = true;
@@ -50,6 +51,14 @@ function Partners() {
       if (active) setSponsors(data || []);
     };
     loadSponsors();
+    supabase
+      .from("site_contact_config")
+      .select("contact_email")
+      .eq("id", "synapse")
+      .maybeSingle()
+      .then(({ data, error }) => {
+        if (!error && active) setContactEmail(data?.contact_email || "");
+      });
     return () => { active = false; };
   }, []);
 
@@ -62,7 +71,7 @@ function Partners() {
           <div className="section-heading-line" />
           <div>
             <p className="section-label">POWERED BY INNOVATION</p>
-            <h2>OUR SPONSORS</h2>
+            <h2>OUR SPONSORS &amp; PARTNERS</h2>
           </div>
         </div>
         <p className="partners-intro">
@@ -95,7 +104,8 @@ function Partners() {
           <div className="partners-line" />
           <p>INTERESTED IN PARTNERING WITH SYNAPSE?</p>
           <button type="button" onClick={() => {
-            window.location.href = "mailto:cep.synapse.2026@gmail.com?subject=Synapse%202026%20Sponsorship";
+            if (!contactEmail) return;
+            window.location.href = `mailto:${contactEmail.trim()}?subject=Synapse%202027%20Sponsorship%20%26%20Partnership`;
           }}>
             BECOME A PARTNER <span>→</span>
           </button>
