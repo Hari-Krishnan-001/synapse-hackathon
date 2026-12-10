@@ -123,11 +123,9 @@ function Hero({ onRegister }) {
             <button
               type="button"
               className="hero-trailer-button"
-              onClick={() => {
-                console.log(
-                  "Trailer button clicked"
-                );
-              }}
+              disabled
+              aria-label="Watch trailer — coming soon"
+              title="The trailer will be available soon"
             >
               <span className="trailer-icon">
                 <Play
@@ -136,7 +134,7 @@ function Hero({ onRegister }) {
                 />
               </span>
 
-              Watch Trailer
+              Coming Soon
             </button>
 
             <a
