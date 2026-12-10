@@ -96,15 +96,11 @@ export default function ParticipantInstructionsModal({ onClose }) {
   const reducedMotionRef = useRef(false);
   const [closing, setClosing] = useState(false);
   const [progress, setProgress] = useState(0);
-  const [reducedMotion, setReducedMotion] = useState(false);
 
   useEffect(() => {
     const media = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const update = () => setReducedMotion(media.matches);
-    update();
     reducedMotionRef.current = media.matches;
     const handleMotionChange = () => {
-      update();
       reducedMotionRef.current = media.matches;
     };
     media.addEventListener?.("change", handleMotionChange);
