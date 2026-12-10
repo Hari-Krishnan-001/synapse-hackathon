@@ -1,5 +1,5 @@
-import { useState } from "react";
-import { Megaphone, ShieldCheck } from "lucide-react";
+import { useEffect, useState } from "react";
+import { Megaphone, ShieldCheck, ChevronRight } from "lucide-react";
 import { ROUTES } from "../lib/routes";
 import "../styles/navbar.css";
 
@@ -14,6 +14,16 @@ const navItems = [
 
 function Navbar({ onAnnouncements }) {
   const [menuOpen, setMenuOpen] = useState(false);
+
+  // MOBILE ONLY: lock background scrolling while the mobile menu is open.
+  useEffect(() => {
+    if (!menuOpen || !window.matchMedia("(max-width: 1120px)").matches) return undefined;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = previousOverflow;
+    };
+  }, [menuOpen]);
 
   const navigateTo = (route) => {
     setMenuOpen(false);
@@ -93,37 +103,55 @@ function Navbar({ onAnnouncements }) {
 
         <button
           type="button"
-          className="menu-button"
-          aria-label="Toggle navigation menu"
+          className={`menu-button ${menuOpen ? "is-open" : ""}`}
+          aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
           aria-expanded={menuOpen}
+          aria-controls="mobile-navigation"
           onClick={() => setMenuOpen((open) => !open)}
         >
           <span className="menu-icon"><span /><span /><span /></span>
         </button>
       </div>
 
-      {menuOpen && (
-        <nav className="mobile-navigation" aria-label="Mobile navigation">
-          {navItems.map((item) => (
-            <a
-              key={item.label}
-              href={`#${item.route.hash}`}
-              onClick={(event) => {
-                event.preventDefault();
-                navigateTo(item.route);
-              }}
-            >
-              {item.label}
-            </a>
-          ))}
-          <button type="button" className="mobile-special-link" onClick={handleAnnouncements}>
+      {/* MOBILE ONLY: backdrop and menu remain hidden at desktop widths. */}
+      <button
+        type="button"
+        className={`mobile-navigation-backdrop ${menuOpen ? "is-open" : ""}`}
+        aria-label="Close navigation menu"
+        tabIndex={menuOpen ? 0 : -1}
+        onClick={() => setMenuOpen(false)}
+      />
+
+      <nav
+        id="mobile-navigation"
+        className={`mobile-navigation ${menuOpen ? "is-open" : ""}`}
+        aria-label="Mobile navigation"
+        aria-hidden={!menuOpen}
+        inert={!menuOpen}
+      >
+        {navItems.map((item) => (
+          <a
+            key={item.label}
+            href={`#${item.route.hash}`}
+            onClick={(event) => {
+              event.preventDefault();
+              navigateTo(item.route);
+            }}
+            tabIndex={menuOpen ? 0 : -1}
+          >
+            <span>{item.label}</span>
+            <ChevronRight size={17} aria-hidden="true" />
+          </a>
+        ))}
+        <div className="mobile-navigation-actions">
+          <button type="button" className="mobile-special-link mobile-announcements" onClick={handleAnnouncements}>
             <Megaphone size={17} /> Announcements
           </button>
-          <button type="button" className="mobile-special-link" onClick={handleAdminLogin}>
+          <button type="button" className="mobile-special-link mobile-admin" onClick={handleAdminLogin}>
             <ShieldCheck size={17} /> Admin login
           </button>
-        </nav>
-      )}
+        </div>
+      </nav>
     </header>
   );
 }
