@@ -91,6 +91,9 @@ export default function ParticipantInstructionsModal({ onClose }) {
   const closeRef = useRef(null);
   const previousFocusRef = useRef(null);
   const closeTimerRef = useRef(null);
+  const closingRef = useRef(false);
+  const onCloseRef = useRef(onClose);
+  const reducedMotionRef = useRef(false);
   const [closing, setClosing] = useState(false);
   const [progress, setProgress] = useState(0);
   const [reducedMotion, setReducedMotion] = useState(false);
@@ -99,18 +102,26 @@ export default function ParticipantInstructionsModal({ onClose }) {
     const media = window.matchMedia("(prefers-reduced-motion: reduce)");
     const update = () => setReducedMotion(media.matches);
     update();
-    media.addEventListener?.("change", update);
-    return () => media.removeEventListener?.("change", update);
+    reducedMotionRef.current = media.matches;
+    const handleMotionChange = () => {
+      update();
+      reducedMotionRef.current = media.matches;
+    };
+    media.addEventListener?.("change", handleMotionChange);
+    return () => media.removeEventListener?.("change", handleMotionChange);
   }, []);
 
+  onCloseRef.current = onClose;
+
   const requestClose = useCallback(() => {
-    if (closing) return;
+    if (closingRef.current) return;
+    closingRef.current = true;
     setClosing(true);
     closeTimerRef.current = window.setTimeout(() => {
       if (window.location.hash === "#" + ROUTES.instructions.hash) window.history.back();
-      onClose();
-    }, reducedMotion ? 0 : 260);
-  }, [closing, onClose, reducedMotion]);
+      onCloseRef.current();
+    }, reducedMotionRef.current ? 0 : 260);
+  }, []);
 
   useEffect(() => {
     previousFocusRef.current = document.activeElement;
