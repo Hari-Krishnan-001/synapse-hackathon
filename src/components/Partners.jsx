@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { supabase } from "../lib/supabase";
 
-function SponsorCard({ sponsor, index }) {
+function SponsorCard({ sponsor }) {
   const logo = (
     <div className="partner-logo-wrapper">
       <img
@@ -82,8 +82,8 @@ function Partners() {
         </p>
 
         <div className="partners-grid" aria-label="Our sponsors">
-          {sponsors.map((sponsor, index) => (
-            <SponsorCard sponsor={sponsor} index={index} key={sponsor.id} />
+          {sponsors.map((sponsor) => (
+            <SponsorCard sponsor={sponsor} key={sponsor.id} />
           ))}
           <div className="partner-card partner-more-card">
             <span className="partner-more-plus">+</span>
