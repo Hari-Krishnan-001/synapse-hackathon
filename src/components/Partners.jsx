@@ -89,6 +89,7 @@ function Partners() {
                   className="partners-group"
                   key={copy}
                   aria-hidden={copy === 1 ? "true" : undefined}
+                  inert={copy === 1}
                 >
                   {sponsors.map((sponsor) => (
                     <SponsorCard
