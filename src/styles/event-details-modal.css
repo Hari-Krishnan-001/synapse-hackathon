@@ -259,3 +259,10 @@
     line-height: 1.55;
   }
 }
+
+/* MOBILE ONLY — keep Event Details in normal document flow while its modal scrolls. */
+@media (max-width: 767px) {
+  .event-details-modal:not(.participant-instructions-modal) {
+    display: block;
+  }
+}
