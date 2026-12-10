@@ -1,34 +1,37 @@
 import { useEffect, useState } from "react";
 import { supabase } from "../lib/supabase";
 
-function SponsorCard({ sponsor, index, duplicate = false }) {
-  return (
-    <div className="partner-card" key={duplicate ? `copy-${sponsor.id}` : sponsor.id}>
-      <span className="partner-number">{String(index + 1).padStart(2, "0")}</span>
-      <div className="partner-logo-wrapper">
-        <img
-          src={sponsor.logo_url}
-          alt={duplicate ? "" : `${sponsor.name} logo`}
-          className="partner-logo"
-          loading="lazy"
-          style={{ width: "100%", height: "100%", objectFit: "contain" }}
-          onError={(event) => {
-            event.currentTarget.style.display = "none";
-            event.currentTarget.parentElement.classList.add("partner-logo-fallback");
-          }}
-        />
-        <span className="partner-fallback-name">{sponsor.name}</span>
-      </div>
-      {sponsor.website_url ? (
-        <a
-          className="partner-arrow"
-          href={sponsor.website_url}
-          target="_blank"
-          rel="noopener noreferrer"
-          tabIndex={duplicate ? -1 : undefined}
-          aria-label={duplicate ? undefined : `Visit ${sponsor.name} website`}
-        >↗</a>
-      ) : <span className="partner-arrow" aria-hidden="true">↗</span>}
+function SponsorCard({ sponsor, index }) {
+  const logo = (
+    <div className="partner-logo-wrapper">
+      <img
+        src={sponsor.logo_url}
+        alt={`${sponsor.name} logo`}
+        className="partner-logo"
+        loading="lazy"
+        onError={(event) => {
+          event.currentTarget.style.display = "none";
+          event.currentTarget.parentElement.classList.add("partner-logo-fallback");
+        }}
+      />
+      <span className="partner-fallback-name">{sponsor.name}</span>
+    </div>
+  );
+
+  return sponsor.website_url ? (
+    <a
+      className="partner-card partner-card-link"
+      href={sponsor.website_url}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={`Visit ${sponsor.name} website`}
+      key={sponsor.id}
+    >
+      {logo}
+    </a>
+  ) : (
+    <div className="partner-card" key={sponsor.id}>
+      {logo}
     </div>
   );
 }
@@ -62,8 +65,6 @@ function Partners() {
     return () => { active = false; };
   }, []);
 
-  const marqueeSponsors = sponsors.length ? [...sponsors, ...sponsors] : [];
-
   return (
     <section className="partners-section" id="sponsors">
       <div className="partners-container">
@@ -80,25 +81,19 @@ function Partners() {
           next generation of builders.
         </p>
 
-        {sponsors.length > 0 ? (
-          <div className="partners-marquee" aria-label="Our sponsors">
-            <div className="partners-track">
-              {marqueeSponsors.map((sponsor, index) => (
-                <SponsorCard sponsor={sponsor} index={index % sponsors.length} duplicate={index >= sponsors.length} key={`${sponsor.id}-${index}`} />
-              ))}
-              <div className="partner-card partner-more-card"><span className="partner-more-plus">+</span><strong>MORE PARTNERS</strong><span className="partner-arrow" aria-hidden="true">↗</span></div>
-              <div className="partner-card partner-more-card" aria-hidden="true"><span className="partner-more-plus">+</span><strong>MORE PARTNERS</strong><span className="partner-arrow">↗</span></div>
-            </div>
+        <div className="partners-grid" aria-label="Our sponsors">
+          {sponsors.map((sponsor, index) => (
+            <SponsorCard sponsor={sponsor} index={index} key={sponsor.id} />
+          ))}
+          <div className="partner-card partner-more-card">
+            <span className="partner-more-plus">+</span>
+            <strong>MORE PARTNERS</strong>
           </div>
-        ) : (
-          <div className="partners-grid">
-            <div className="partner-card partner-more-card">
-              <span className="partner-more-plus">+</span>
-              <strong>MORE PARTNERS</strong>
-              <span className="partner-arrow">↗</span>
-            </div>
+          <div className="partner-card partner-more-card" aria-hidden="true">
+            <span className="partner-more-plus">+</span>
+            <strong>MORE PARTNERS</strong>
           </div>
-        )}
+        </div>
 
         <div className="partners-bottom">
           <div className="partners-line" />
