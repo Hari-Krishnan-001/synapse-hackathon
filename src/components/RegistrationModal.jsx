@@ -9,6 +9,8 @@ import {
   Check,
   Upload,
   FileText,
+  Mail,
+  ShieldCheck,
 } from "lucide-react";
 import { supabase } from "../lib/supabase";
 import "../styles/registration.css";
@@ -464,67 +466,110 @@ function RegistrationModal({ isOpen, onClose }) {
 
         {success ? (
           <div className="registration-success">
-            <div className="registration-success-icon">
-              ✓
+            <div className="registration-success-hero">
+              <div className="registration-success-icon">
+                <Check size={34} strokeWidth={2.4} />
+              </div>
+              <p className="registration-eyebrow">SYNAPSE '27 · REGISTRATION CONFIRMED</p>
+              <h2>You're officially in!</h2>
+              <p className="registration-success-lead">
+                Your team registration has been received successfully.
+                Get ready to build, innovate, and make an impact.
+              </p>
+              <div className="registration-email-notice">
+                <span className="registration-email-icon"><Mail size={17} /></span>
+                <span>
+                  A confirmation email will be sent to
+                  <strong>{leader.email}</strong>
+                </span>
+              </div>
             </div>
 
-            <p className="registration-eyebrow">
-              REGISTRATION COMPLETE
-            </p>
+            <div className="registration-success-summary">
+              <div className="registration-success-summary-heading">
+                <div>
+                  <span className="registration-success-kicker">REGISTRATION SUMMARY</span>
+                  <h3>{teamName}</h3>
+                  <p>{college}</p>
+                </div>
+                <div className="registration-team-code">
+                  <span>TEAM CODE</span>
+                  <strong>{generatedTeamCode}</strong>
+                </div>
+              </div>
 
-            <h2>You're in!</h2>
+              <div className="registration-success-metrics">
+                <div className="registration-success-metric">
+                  <span>TEAM SIZE</span>
+                  <strong>{totalParticipants}</strong>
+                  <small>Participants</small>
+                </div>
+                <div className="registration-success-metric">
+                  <span>REGISTRATION FEE</span>
+                  <strong>₹{totalAmount.toLocaleString("en-IN")}</strong>
+                  <small>₹400 per participant</small>
+                </div>
+                <div className="registration-success-metric registration-payment-state">
+                  <span>PAYMENT STATUS</span>
+                  <strong><Check size={15} /> SUBMITTED</strong>
+                  <small>Awaiting verification</small>
+                </div>
+              </div>
 
-            <p>
-              Your team has been successfully
-              registered for SYNAPSE Hackathon
-              2026.
-            </p>
-
-            <div className="registration-success-team">
-              <span>TEAM</span>
-              <strong>{teamName}</strong>
+              <div className="registration-success-members">
+                <div className="registration-success-members-heading">
+                  <div>
+                    <span className="registration-success-kicker">THE TEAM</span>
+                    <h4>Participant details</h4>
+                  </div>
+                  <span className="registration-member-count">{totalParticipants} MEMBERS</span>
+                </div>
+                <div className="registration-success-member-list">
+                  <div className="registration-success-member leader-member">
+                    <span className="registration-member-avatar">L</span>
+                    <span className="registration-member-name">
+                      <strong>{leader.name}</strong>
+                      <small>Team Leader</small>
+                    </span>
+                    <span className="registration-member-role">LEADER</span>
+                  </div>
+                  {activeMembers.map((member, index) => (
+                    <div className="registration-success-member" key={index}>
+                      <span className="registration-member-avatar">{member.name.trim().charAt(0).toUpperCase()}</span>
+                      <span className="registration-member-name">
+                        <strong>{member.name}</strong>
+                        <small>Team Member {index + 1}</small>
+                      </span>
+                      <span className="registration-member-role">MEMBER</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
             </div>
 
-            <div className="registration-success-team">
-              <span>TEAM CODE</span>
-              <strong>{generatedTeamCode}</strong>
-            </div>
-
-            <div className="registration-success-team">
-              <span>PARTICIPANTS</span>
-              <strong>{totalParticipants}</strong>
-            </div>
-
-            <div className="registration-success-team">
-              <span>PAYMENT</span>
-              <strong>₹{totalAmount}</strong>
-            </div>
-
-            <div className="registration-success-team">
-              <span>PAYMENT STATUS</span>
-              <strong>SUBMITTED</strong>
-            </div>
-
-            <div className="registration-success-actions">
-              <a
-                href={siteConfig?.whatsapp_group_url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="registration-whatsapp-button"
-              >
-                <MessageCircle size={18} />
-                Join WhatsApp Group
-                <ArrowRight size={18} />
-              </a>
-
-              <button
-                type="button"
-                className="registration-submit"
-                onClick={handleClose}
-              >
-                Done
-                <ArrowRight size={18} />
-              </button>
+            <div className="registration-success-footer">
+              <p><ShieldCheck size={16} /> Keep your team code safe for future communication.</p>
+              <div className="registration-success-actions">
+                {siteConfig?.whatsapp_group_url && (
+                  <a
+                    href={siteConfig.whatsapp_group_url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="registration-whatsapp-button"
+                  >
+                    <MessageCircle size={18} />
+                    Join WhatsApp Group
+                    <ArrowRight size={18} />
+                  </a>
+                )}
+                <button
+                  type="button"
+                  className="registration-submit"
+                  onClick={handleClose}
+                >
+                  Done <ArrowRight size={18} />
+                </button>
+              </div>
             </div>
           </div>
         ) : (
