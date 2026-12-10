@@ -5,11 +5,11 @@ import "../styles/navbar.css";
 
 const navItems = [
   { label: "ABOUT", route: ROUTES.about },
-  { label: "TRACKS", route: ROUTES.tracks },
+  { label: "SPONSORS", route: ROUTES.sponsors },
   { label: "SCHEDULE", route: ROUTES.schedule },
   { label: "PRIZES", route: ROUTES.prizes },
+  { label: "TRACKS", route: ROUTES.tracks },
   { label: "MENTORS", route: ROUTES.mentors },
-  { label: "SPONSORS", route: ROUTES.sponsors },
 ];
 
 function Navbar({ onAnnouncements }) {
