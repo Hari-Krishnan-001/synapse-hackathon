@@ -560,7 +560,8 @@
 
 /* MOBILE MENU SAFETY — the panel and backdrop never render visually on desktop. */
 .navbar .mobile-navigation,
-.navbar .mobile-navigation-backdrop {
+.navbar .mobile-navigation-backdrop,
+.navbar .mobile-navigation-actions {
   display: none;
 }
 
@@ -571,5 +572,9 @@
 
   .navbar .mobile-navigation-backdrop.is-open {
     display: block;
+  }
+
+  .navbar .mobile-navigation.is-open .mobile-navigation-actions {
+    display: grid;
   }
 }
