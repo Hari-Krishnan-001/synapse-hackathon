@@ -4389,148 +4389,69 @@ img {
 
 .partner-card {
   position: relative;
-
   min-height: 145px;
-
-  padding: 20px;
-
+  padding: 0;
   display: flex;
   align-items: center;
   justify-content: center;
-
   overflow: hidden;
-
-  background:
-    linear-gradient(
-      145deg,
-      rgba(19, 16, 29, 0.98),
-      rgba(8, 7, 14, 0.98)
-    );
-
+  background: linear-gradient(145deg, rgba(19, 16, 29, 0.98), rgba(8, 7, 14, 0.98));
   border: 1px solid rgba(255, 255, 255, 0.08);
-
   border-radius: 7px;
-
-  transition:
-    transform 0.3s ease,
-    border-color 0.3s ease,
-    box-shadow 0.3s ease;
+  transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
 }
 
 .partner-card:hover {
   transform: translateY(-5px);
-
-  border-color:
-    rgba(255, 0, 110, 0.35);
-
-  box-shadow:
-    0 20px 45px rgba(0, 0, 0, 0.35),
-    0 0 25px rgba(255, 0, 110, 0.06);
+  border-color: rgba(255, 0, 110, 0.35);
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.35), 0 0 25px rgba(255, 0, 110, 0.06);
 }
 
-/* NUMBER */
-
-.partner-number {
-  position: absolute;
-
-  top: 12px;
-  left: 14px;
-
-  color: rgba(255, 255, 255, 0.15);
-
-  font-family: "Space Grotesk", sans-serif;
-
-  font-size: 8px;
-
-  font-weight: 700;
+.partner-card-link {
+  cursor: pointer;
+  text-decoration: none;
 }
-
-/* LOGO */
 
 .partner-logo-wrapper {
-  width: 92%;
-  height: 88px;
-
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
   display: flex;
   align-items: center;
   justify-content: center;
-
-  position: relative;
+  overflow: hidden;
 }
 
 .partner-logo {
   display: block;
-
-  max-width: 100%;
-  max-height: 82px;
-
-  width: auto;
-  height: auto;
-
-  object-fit: contain;
-
-  filter:
-    grayscale(100%)
-    brightness(1.7);
-
-  opacity: 0.85;
-
-  transition:
-    filter 0.3s ease,
-    opacity 0.3s ease,
-    transform 0.3s ease;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  object-fit: cover;
+  filter: none;
+  opacity: 1;
+  transition: transform 0.3s ease;
 }
 
 .partner-card:hover .partner-logo {
-  filter:
-    grayscale(0%)
-    brightness(1);
-
-  opacity: 1;
-
-  transform: scale(1.04);
+  transform: scale(1.035);
 }
 
 .partner-fallback-name {
   display: none;
-
   color: #ffffff;
-
   font-family: "Space Grotesk", sans-serif;
-
   font-size: 14px;
-
   font-weight: 700;
-
   letter-spacing: 0.04em;
+  text-align: center;
+  padding: 16px;
 }
 
 .partner-logo-fallback .partner-fallback-name {
   display: block;
-}
-
-/* ARROW */
-
-.partner-arrow {
-  position: absolute;
-
-  right: 13px;
-  bottom: 11px;
-
-  color: #5e5a67;
-
-  font-size: 14px;
-
-  transition:
-    color 0.25s ease,
-    transform 0.25s ease;
-}
-
-.partner-card:hover .partner-arrow {
-  color: var(--pink);
-
-  transform:
-    translate(2px, -2px);
 }
 
 /* MORE PARTNERS */
