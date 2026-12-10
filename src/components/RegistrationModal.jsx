@@ -1079,15 +1079,16 @@ function RegistrationModal({ isOpen, onClose }) {
                     <input
                       type="checkbox"
                       checked={paymentCompleted}
-                      onChange={(event) =>
-                        setPaymentCompleted(
-                          event.target.checked
-                        );
-                        setPaymentConfirmShake(false)
-                      }
+                      onChange={(event) => {
+                        setPaymentCompleted(event.target.checked);
+                        setPaymentConfirmShake(false);
+                      }}
                     />
 
-                    <span className={paymentConfirmShake ? "registration-payment-confirm-text is-shaking" : "registration-payment-confirm-text"}>
+                    <span
+                      className={paymentConfirmShake ? "registration-payment-confirm-text is-shaking" : "registration-payment-confirm-text"}
+                      aria-live="polite"
+                    >
                       I have completed the payment
                       of{" "}
                       <strong>
