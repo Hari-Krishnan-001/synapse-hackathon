@@ -2210,3 +2210,21 @@
     animation: none !important;
   }
 }
+
+
+/* Shake the payment confirmation text when submission is attempted unchecked. */
+.registration-payment-confirm-text.is-shaking {
+  animation: paymentConfirmationShake 0.48s ease-in-out;
+}
+
+@keyframes paymentConfirmationShake {
+  0%, 100% { transform: translateX(0); }
+  15%, 45%, 75% { transform: translateX(-5px); }
+  30%, 60%, 90% { transform: translateX(5px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .registration-payment-confirm-text.is-shaking {
+    animation: none;
+  }
+}
