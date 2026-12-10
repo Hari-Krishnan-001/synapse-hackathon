@@ -15,18 +15,45 @@ const navItems = [
 function Navbar({ onAnnouncements }) {
   const [menuOpen, setMenuOpen] = useState(false);
 
-  // MOBILE ONLY: lock background scrolling while the mobile menu is open.
+  // MOBILE ONLY: close the menu and release the scroll lock when leaving the mobile breakpoint.
   useEffect(() => {
-    if (!menuOpen || !window.matchMedia("(max-width: 1120px)").matches) return undefined;
-    const previousOverflow = document.body.style.overflow;
+    const mobileQuery = window.matchMedia("(max-width: 1120px)");
+    const handleViewportChange = () => {
+      if (!mobileQuery.matches) {
+        setMenuOpen(false);
+        document.body.style.overflow = "";
+      }
+    };
+
+    mobileQuery.addEventListener("change", handleViewportChange);
+    handleViewportChange();
+
+    return () => {
+      mobileQuery.removeEventListener("change", handleViewportChange);
+      document.body.style.overflow = "";
+    };
+  }, []);
+
+  // MOBILE ONLY: keep page scrolling locked only while the open mobile panel is mounted.
+  useEffect(() => {
+    if (!menuOpen || !window.matchMedia("(max-width: 1120px)").matches) {
+      document.body.style.overflow = "";
+      return undefined;
+    }
+
     document.body.style.overflow = "hidden";
     return () => {
-      document.body.style.overflow = previousOverflow;
+      document.body.style.overflow = "";
     };
   }, [menuOpen]);
 
-  const navigateTo = (route) => {
+  const closeMenu = () => {
     setMenuOpen(false);
+    document.body.style.overflow = "";
+  };
+
+  const navigateTo = (route) => {
+    closeMenu();
     window.location.hash = route.hash;
     const section = document.getElementById(route.section);
     if (section) {
@@ -36,12 +63,12 @@ function Navbar({ onAnnouncements }) {
   };
 
   const handleAdminLogin = () => {
-    setMenuOpen(false);
+    closeMenu();
     window.location.hash = ROUTES.admin.hash;
   };
 
   const handleAnnouncements = () => {
-    setMenuOpen(false);
+    closeMenu();
     onAnnouncements?.();
   };
 
@@ -113,44 +140,44 @@ function Navbar({ onAnnouncements }) {
         </button>
       </div>
 
-      {/* MOBILE ONLY: backdrop and menu remain hidden at desktop widths. */}
-      <button
-        type="button"
-        className={`mobile-navigation-backdrop ${menuOpen ? "is-open" : ""}`}
-        aria-label="Close navigation menu"
-        tabIndex={menuOpen ? 0 : -1}
-        onClick={() => setMenuOpen(false)}
-      />
+      {menuOpen && (
+        <>
+          <button
+            type="button"
+            className="mobile-navigation-backdrop is-open"
+            aria-label="Close navigation menu"
+            onClick={closeMenu}
+          />
 
-      <nav
-        id="mobile-navigation"
-        className={`mobile-navigation ${menuOpen ? "is-open" : ""}`}
-        aria-label="Mobile navigation"
-        aria-hidden={!menuOpen}
-      >
-        {navItems.map((item) => (
-          <a
-            key={item.label}
-            href={`#${item.route.hash}`}
-            onClick={(event) => {
-              event.preventDefault();
-              navigateTo(item.route);
-            }}
-            tabIndex={menuOpen ? 0 : -1}
+          <nav
+            id="mobile-navigation"
+            className="mobile-navigation is-open"
+            aria-label="Mobile navigation"
           >
-            <span>{item.label}</span>
-            <ChevronRight size={17} aria-hidden="true" />
-          </a>
-        ))}
-        <div className="mobile-navigation-actions">
-          <button type="button" className="mobile-special-link mobile-announcements" onClick={handleAnnouncements} tabIndex={menuOpen ? 0 : -1}>
-            <Megaphone size={17} /> Announcements
-          </button>
-          <button type="button" className="mobile-special-link mobile-admin" onClick={handleAdminLogin} tabIndex={menuOpen ? 0 : -1}>
-            <ShieldCheck size={17} /> Admin login
-          </button>
-        </div>
-      </nav>
+            {navItems.map((item) => (
+              <a
+                key={item.label}
+                href={`#${item.route.hash}`}
+                onClick={(event) => {
+                  event.preventDefault();
+                  navigateTo(item.route);
+                }}
+              >
+                <span>{item.label}</span>
+                <ChevronRight size={17} aria-hidden="true" />
+              </a>
+            ))}
+            <div className="mobile-navigation-actions">
+              <button type="button" className="mobile-special-link mobile-announcements" onClick={handleAnnouncements}>
+                <Megaphone size={17} /> Announcements
+              </button>
+              <button type="button" className="mobile-special-link mobile-admin" onClick={handleAdminLogin}>
+                <ShieldCheck size={17} /> Admin login
+              </button>
+            </div>
+          </nav>
+        </>
+      )}
     </header>
   );
 }

@@ -272,9 +272,8 @@ img {
   background: #ffffff;
 }
 
-/* =========================================
-   MOBILE NAVIGATION
-========================================= */
+/* MOBILE ONLY — legacy navigation styling, restricted to the hamburger breakpoint. */
+@media (max-width: 1120px) {
 
 .mobile-navigation {
   position: absolute;
@@ -339,6 +338,9 @@ img {
   letter-spacing: 0.05em;
 
   cursor: pointer;
+}
+
+
 }
 
 /* =========================================
