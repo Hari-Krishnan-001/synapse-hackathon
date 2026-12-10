@@ -1,3 +1,5 @@
+import { useEffect, useState } from "react";
+import { supabase } from "../lib/supabase";
 import {
   Mail,
   Instagram,
@@ -9,14 +11,20 @@ import "../styles/contact.css";
 import { ROUTES } from "../lib/routes";
 
 function Footer() {
-  const whatsappGroup =
-    "https://chat.whatsapp.com/F6seXvDO7b21g2Mt2gRQJi?s=cl&p=a&ilr=0";
+  const [contactConfig, setContactConfig] = useState(null);
 
-  const coordinator1WhatsApp =
-    "https://wa.me/917736053914";
-
-  const coordinator2WhatsApp =
-    "https://wa.me/917356328522";
+  useEffect(() => {
+    let active = true;
+    supabase
+      .from("site_contact_config")
+      .select("*")
+      .eq("id", "synapse")
+      .maybeSingle()
+      .then(({ data, error }) => {
+        if (active && !error) setContactConfig(data);
+      });
+    return () => { active = false; };
+  }, []);
 
   return (
     <footer className="footer" id="contact">
@@ -75,7 +83,7 @@ function Footer() {
             <h4>CONTACT US</h4>
 
             <a
-              href="mailto:cep.synapse.2026@gmail.com"
+              href={contactConfig?.contact_email ? `mailto:${contactConfig.contact_email}` : undefined}
               target="_blank"
               rel="noreferrer"
             >
@@ -84,7 +92,7 @@ function Footer() {
             </a>
 
             <a
-              href={whatsappGroup}
+              href={contactConfig?.whatsapp_group_url}
               target="_blank"
               rel="noreferrer"
             >
@@ -93,7 +101,7 @@ function Footer() {
             </a>
 
             <a
-              href="https://www.instagram.com/cep.synapse/?igsi=MWR5bHhsemw4a2p1Zg=="
+              href={contactConfig?.instagram_url}
               target="_blank"
               rel="noreferrer"
             >
@@ -113,16 +121,16 @@ function Footer() {
 
             <div className="faculty-coordinator">
               <div>
-                <h5>Anish A Aziz</h5>
-                <p>Assistant Professor, CS Department</p>
+                <h5>{contactConfig?.faculty_coordinator_name || "Faculty Coordinator"}</h5>
+                <p>{contactConfig?.faculty_coordinator_role || ""}</p>
               </div>
 
               <a
-                href="https://www.linkedin.com/in/anish-a-aziz/"
+                href={contactConfig?.faculty_coordinator_linkedin}
                 target="_blank"
                 rel="noreferrer"
                 className="coordinator-social"
-                aria-label="Anish A Aziz LinkedIn"
+                aria-label="Faculty coordinator LinkedIn"
               >
                 <Linkedin size={16} />
               </a>
@@ -136,14 +144,14 @@ function Footer() {
             <div className="event-coordinators">
 
               <div className="event-coordinator">
-                <span>Harikrishnan U S</span>
+                <span>{contactConfig?.coordinator_1_name || "Coordinator 1"}</span>
 
                 <a
-                  href={coordinator1WhatsApp}
+                  href={contactConfig?.coordinator_1_phone ? `https://wa.me/${contactConfig.coordinator_1_phone.replace(/\D/g, "")}` : undefined}
                   target="_blank"
                   rel="noreferrer"
                   className="whatsapp-contact"
-                  aria-label="Contact Harikrishnan U S on WhatsApp"
+                  aria-label="Contact Coordinator 1 on WhatsApp"
                 >
                   <MessageCircle size={15} />
                   WHATSAPP
@@ -151,14 +159,14 @@ function Footer() {
               </div>
 
               <div className="event-coordinator">
-                <span>Adwayth Arun</span>
+                <span>{contactConfig?.coordinator_2_name || "Coordinator 2"}</span>
 
                 <a
-                  href={coordinator2WhatsApp}
+                  href={contactConfig?.coordinator_2_phone ? `https://wa.me/${contactConfig.coordinator_2_phone.replace(/\D/g, "")}` : undefined}
                   target="_blank"
                   rel="noreferrer"
                   className="whatsapp-contact"
-                  aria-label="Contact Adwayth Arun on WhatsApp"
+                  aria-label="Contact Coordinator 2 on WhatsApp"
                 >
                   <MessageCircle size={15} />
                   WHATSAPP
