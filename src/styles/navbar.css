@@ -556,3 +556,20 @@
     margin: 0;
   }
 }
+
+
+/* MOBILE MENU SAFETY — the panel and backdrop never render visually on desktop. */
+.navbar .mobile-navigation,
+.navbar .mobile-navigation-backdrop {
+  display: none;
+}
+
+@media (max-width: 1120px) {
+  .navbar .mobile-navigation.is-open {
+    display: flex;
+  }
+
+  .navbar .mobile-navigation-backdrop.is-open {
+    display: block;
+  }
+}
