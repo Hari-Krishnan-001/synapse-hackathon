@@ -2213,8 +2213,13 @@
 
 
 /* Shake the payment confirmation text when submission is attempted unchecked. */
+.registration-payment-confirm-text {
+  display: inline-block;
+  transform-origin: center;
+}
+
 .registration-payment-confirm-text.is-shaking {
-  animation: paymentConfirmationShake 0.48s ease-in-out;
+  animation: paymentConfirmationShake 0.52s ease-in-out both;
 }
 
 @keyframes paymentConfirmationShake {
