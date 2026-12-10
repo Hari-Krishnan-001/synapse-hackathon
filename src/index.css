@@ -5567,3 +5567,46 @@ html::-webkit-scrollbar,body::-webkit-scrollbar{width:0;height:0;display:none}
     animation: none !important;
   }
 }
+
+/* MOBILE ONLY — hero actions: register full width, secondary actions share one row. */
+@media (max-width: 700px) {
+  .hero-actions {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: stretch;
+    gap: 10px;
+    width: 100%;
+  }
+
+  .hero-actions > .hero-register-button {
+    grid-column: 1 / -1;
+    width: 100%;
+    min-width: 0;
+  }
+
+  .hero-actions > .hero-trailer-button,
+  .hero-actions > .hero-location-button {
+    width: 100%;
+    min-width: 0;
+    height: 46px;
+    padding-inline: clamp(5px, 2vw, 10px);
+    gap: clamp(4px, 1.4vw, 7px);
+    white-space: nowrap;
+    font-size: clamp(9px, 2.8vw, 12px);
+    letter-spacing: .015em;
+    line-height: 1;
+  }
+
+  .hero-actions > .hero-trailer-button .trailer-icon {
+    width: 17px;
+    height: 17px;
+    flex: 0 0 17px;
+  }
+
+  .hero-actions > .hero-trailer-button .trailer-icon svg,
+  .hero-actions > .hero-location-button svg {
+    width: 15px;
+    height: 15px;
+    flex: 0 0 15px;
+  }
+}
