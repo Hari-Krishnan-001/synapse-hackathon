@@ -13,10 +13,6 @@ import {
 import { supabase } from "../lib/supabase";
 import "../styles/registration.css";
 
-const WHATSAPP_GROUP_URL =
-  "https://chat.whatsapp.com/F6seXvDO7b21g2Mt2gRQJi?s=cl&p=a&ilr=0";
-
-const UPI_ID = "917736053914@federal";
 const REGISTRATION_FEE_PER_PERSON = 400;
 const MAX_FILE_SIZE = 5 * 1024 * 1024;
 
@@ -50,6 +46,17 @@ function RegistrationModal({ isOpen, onClose }) {
   const [generatedTeamCode, setGeneratedTeamCode] = useState("");
   const [error, setError] = useState("");
   const [copied, setCopied] = useState(false);
+  const [siteConfig, setSiteConfig] = useState(null);
+
+  useEffect(() => {
+    if (!isOpen) return undefined;
+    let active = true;
+    supabase.from("site_contact_config").select("*").eq("id", "synapse").maybeSingle()
+      .then(({ data, error: configError }) => {
+        if (active && !configError) setSiteConfig(data);
+      });
+    return () => { active = false; };
+  }, [isOpen]);
 
   useEffect(() => {
     if (!isOpen) return undefined;
@@ -213,7 +220,8 @@ function RegistrationModal({ isOpen, onClose }) {
 
   const copyUpiId = async () => {
     try {
-      await navigator.clipboard.writeText(UPI_ID);
+      if (!siteConfig?.upi_id) throw new Error("Payment details are not available.");
+      await navigator.clipboard.writeText(siteConfig.upi_id);
       setCopied(true);
 
       setTimeout(() => {
@@ -267,6 +275,11 @@ function RegistrationModal({ isOpen, onClose }) {
   const handleSubmit = async (event) => {
     event.preventDefault();
     setError("");
+
+    if (!siteConfig?.upi_id || !siteConfig?.payment_qr_url) {
+      setError("Payment details are temporarily unavailable. Please try again later.");
+      return;
+    }
 
     if (!teamName.trim()) {
       setError("Please enter a team name.");
@@ -494,7 +507,7 @@ function RegistrationModal({ isOpen, onClose }) {
 
             <div className="registration-success-actions">
               <a
-                href={WHATSAPP_GROUP_URL}
+                href={siteConfig?.whatsapp_group_url}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="registration-whatsapp-button"
@@ -896,7 +909,7 @@ function RegistrationModal({ isOpen, onClose }) {
                 <div className="registration-payment-card">
                   <div className="registration-payment-qr">
                     <img
-                      src="/payment-qr.png"
+                      src={siteConfig?.payment_qr_url || ""}
                       alt="Synapse Hackathon UPI Payment QR Code"
                     />
                   </div>
@@ -911,7 +924,7 @@ function RegistrationModal({ isOpen, onClose }) {
                         <span>UPI ID</span>
 
                         <strong>
-                          {UPI_ID}
+                          {siteConfig?.upi_id || "Loading payment details…"}
                         </strong>
                       </div>
 
@@ -938,7 +951,7 @@ function RegistrationModal({ isOpen, onClose }) {
                     <p className="registration-payment-name">
                       Account Name:{" "}
                       <strong>
-                        HARIKRISHNAN US
+                        {siteConfig?.upi_payee_name || "Payment account"}
                       </strong>
                     </p>
                   </div>
