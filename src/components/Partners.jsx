@@ -81,17 +81,15 @@ function Partners() {
           next generation of builders.
         </p>
 
-        <div className="partners-grid" aria-label="Our sponsors">
-          {sponsors.map((sponsor) => (
-            <SponsorCard sponsor={sponsor} key={sponsor.id} />
-          ))}
-          <div className="partner-card partner-more-card">
-            <span className="partner-more-plus">+</span>
-            <strong>MORE PARTNERS</strong>
-          </div>
-          <div className="partner-card partner-more-card" aria-hidden="true">
-            <span className="partner-more-plus">+</span>
-            <strong>MORE PARTNERS</strong>
+        <div className="partners-grid" aria-label="Our sponsors and partners">
+          <div className="partners-track">
+            {sponsors.map((sponsor) => (
+              <SponsorCard sponsor={sponsor} key={sponsor.id} />
+            ))}
+            <div className="partner-card partner-more-card">
+              <span className="partner-more-plus">+</span>
+              <strong>MORE PARTNERS</strong>
+            </div>
           </div>
         </div>
 
