@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   X,
   Users,
@@ -50,6 +50,13 @@ function RegistrationModal({ isOpen, onClose }) {
   const [error, setError] = useState("");
   const [copied, setCopied] = useState(false);
   const [siteConfig, setSiteConfig] = useState(null);
+  const modalRef = useRef(null);
+
+  useEffect(() => {
+    if (success && modalRef.current) {
+      modalRef.current.scrollTo({ top: 0, behavior: "auto" });
+    }
+  }, [success]);
 
   useEffect(() => {
     if (!isOpen) return undefined;
@@ -457,7 +464,7 @@ function RegistrationModal({ isOpen, onClose }) {
         }
       }}
     >
-      <div className="registration-modal">
+      <div ref={modalRef} className={success ? "registration-modal registration-modal-success" : "registration-modal"}>
         <button
           type="button"
           className="registration-close"
