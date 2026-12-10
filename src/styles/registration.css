@@ -2444,3 +2444,117 @@
     animation: none !important;
   }
 }
+
+
+/* Final success-view overrides: remove the artificial badge and fit the summary. */
+.registration-modal.registration-modal-success {
+  width: min(920px, 100%);
+  max-height: calc(100dvh - 24px);
+  padding: 14px 22px;
+}
+
+.registration-modal.registration-modal-success .registration-success {
+  min-height: 0;
+  justify-content: flex-start;
+  padding: 0 4px;
+}
+
+.registration-modal.registration-modal-success .registration-success-hero {
+  padding: 0 8px 8px;
+}
+
+.registration-modal.registration-modal-success .registration-success-icon {
+  width: 36px;
+  height: 36px;
+  flex: 0 0 36px;
+  display: grid;
+  place-items: center;
+  margin: 0 0 6px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: #65dda5;
+  box-shadow: none;
+  animation: none;
+}
+
+.registration-modal.registration-modal-success .registration-success-icon svg {
+  width: 31px;
+  height: 31px;
+  stroke-width: 2.5;
+}
+
+.registration-modal.registration-modal-success .registration-success h2 {
+  font-size: clamp(27px, 3vw, 34px);
+}
+
+.registration-modal.registration-modal-success .registration-success-lead {
+  margin-top: 5px;
+  line-height: 1.4;
+}
+
+.registration-modal.registration-modal-success .registration-email-notice {
+  margin-top: 8px;
+  padding: 7px 10px;
+}
+
+.registration-modal.registration-modal-success .registration-success-summary {
+  padding: 11px 14px;
+}
+
+.registration-modal.registration-modal-success .registration-success-summary-heading {
+  padding-bottom: 8px;
+}
+
+.registration-modal.registration-modal-success .registration-success-metrics {
+  padding: 8px 0;
+  gap: 7px;
+}
+
+.registration-modal.registration-modal-success .registration-success-metric {
+  padding: 7px 9px;
+}
+
+.registration-modal.registration-modal-success .registration-success-members {
+  padding-top: 8px;
+}
+
+.registration-modal.registration-modal-success .registration-success-members-heading {
+  margin-bottom: 6px;
+}
+
+.registration-modal.registration-modal-success .registration-success-member {
+  min-height: 0;
+  padding: 5px 8px;
+}
+
+.registration-modal.registration-modal-success .registration-success-footer {
+  margin-top: 7px;
+}
+
+.registration-modal.registration-modal-success .registration-success-actions {
+  margin-top: 7px;
+}
+
+.registration-modal.registration-modal-success .registration-success-actions .registration-whatsapp-button,
+.registration-modal.registration-modal-success .registration-success-actions .registration-submit {
+  min-height: 38px;
+}
+
+@media (max-width: 600px) {
+  .registration-modal.registration-modal-success {
+    max-height: calc(100dvh - 16px);
+    padding: 46px 12px 12px;
+  }
+
+  .registration-modal.registration-modal-success .registration-success {
+    padding: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .registration-modal.registration-modal-success .registration-success-icon {
+    animation: none !important;
+  }
+}
