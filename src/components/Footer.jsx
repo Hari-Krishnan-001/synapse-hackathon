@@ -83,9 +83,11 @@ function Footer() {
             <h4>CONTACT US</h4>
 
             <a
-              href={contactConfig?.contact_email ? `mailto:${contactConfig.contact_email}` : undefined}
-              target="_blank"
-              rel="noreferrer"
+              href={contactConfig?.contact_email ? `mailto:${contactConfig.contact_email.trim()}` : undefined}
+              aria-disabled={!contactConfig?.contact_email}
+              onClick={(event) => {
+                if (!contactConfig?.contact_email) event.preventDefault();
+              }}
             >
               <Mail size={13} />
               EMAIL
