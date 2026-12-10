@@ -4389,8 +4389,19 @@ img {
   align-items: stretch;
   gap: 12px;
   width: max-content;
-  animation: partners-track-drift 16s ease-in-out infinite alternate;
+  animation: partners-track-loop 24s linear infinite;
   will-change: transform;
+}
+
+.partners-group {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: stretch;
+  gap: 12px;
+}
+
+.partners-track-static {
+  animation: none;
 }
 
 .partners-grid:hover .partners-track,
@@ -4398,9 +4409,9 @@ img {
   animation-play-state: paused;
 }
 
-@keyframes partners-track-drift {
+@keyframes partners-track-loop {
   from { transform: translateX(0); }
-  to { transform: translateX(-12%); }
+  to { transform: translateX(calc(-50% - 6px)); }
 }
 
 .partner-card {
@@ -4626,7 +4637,7 @@ img {
     margin-bottom: 32px;
   }
 
-  .partners-track {
+  .partners-group {
     gap: 10px;
   }
 
@@ -4654,7 +4665,7 @@ img {
     padding: 65px 12px 70px;
   }
 
-  .partners-track {
+  .partners-group {
     gap: 8px;
   }
 
