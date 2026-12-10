@@ -22,6 +22,7 @@ function AdminDashboard({ user, onLogout }) {
 
   const [loading, setLoading] = useState(false);
   const [approving, setApproving] = useState(false);
+  const [rejecting, setRejecting] = useState(false);
 
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
@@ -29,6 +30,7 @@ function AdminDashboard({ user, onLogout }) {
   // Approval confirmation modal
   const [showApprovalModal, setShowApprovalModal] =
     useState(false);
+  const [showRejectModal, setShowRejectModal] = useState(false);
 
   // Document preview modal
   const [previewDocument, setPreviewDocument] =
@@ -248,6 +250,18 @@ function AdminDashboard({ user, onLogout }) {
     setShowApprovalModal(false);
   };
 
+  const openRejectModal = () => {
+    if (!team || team.status !== "pending" || rejecting) return;
+    setError("");
+    setSuccess("");
+    setShowRejectModal(true);
+  };
+
+  const closeRejectModal = () => {
+    if (rejecting) return;
+    setShowRejectModal(false);
+  };
+
   /*
    * =========================================================
    * DOCUMENT PREVIEW
@@ -280,7 +294,7 @@ function AdminDashboard({ user, onLogout }) {
 
   useEffect(() => {
     const modalOpen =
-      showApprovalModal || Boolean(previewDocument);
+      showApprovalModal || showRejectModal || Boolean(previewDocument);
 
     if (!modalOpen) {
       document.body.style.overflow = "";
@@ -299,6 +313,11 @@ function AdminDashboard({ user, onLogout }) {
 
       if (showApprovalModal && !approving) {
         closeApprovalModal();
+        return;
+      }
+
+      if (showRejectModal && !rejecting) {
+        closeRejectModal();
       }
     };
 
@@ -317,8 +336,10 @@ function AdminDashboard({ user, onLogout }) {
     };
   }, [
     showApprovalModal,
+    showRejectModal,
     previewDocument,
     approving,
+    rejecting,
   ]);
 
   /*
@@ -348,6 +369,35 @@ function AdminDashboard({ user, onLogout }) {
       setError(err.message || "Unable to approve the team.");
     } finally {
       setApproving(false);
+    }
+  };
+
+  const confirmRejection = async () => {
+    if (!team || !user || rejecting || team.status !== "pending") return;
+    setRejecting(true);
+    setError("");
+    setSuccess("");
+
+    try {
+      const { data: staffRole, error: authError } = await supabase.rpc("get_my_staff_role");
+      if (authError || !["admin", "coordinator"].includes(staffRole)) {
+        throw new Error("You are not authorized to reject teams.");
+      }
+
+      const { error: rejectionError } = await supabase.rpc(
+        "reject_synapse_team",
+        { p_team_code: team.team_code }
+      );
+      if (rejectionError) throw rejectionError;
+
+      setTeam((previous) => ({ ...previous, status: "rejected" }));
+      setShowRejectModal(false);
+      setSuccess(`${team.team_name} has been rejected.`);
+    } catch (err) {
+      console.error(err);
+      setError(err.message || "Unable to reject the team.");
+    } finally {
+      setRejecting(false);
     }
   };
 
@@ -1116,58 +1166,48 @@ function AdminDashboard({ user, onLogout }) {
               {team.status === "approved" ? (
 
                 <div className="admin-approved-state">
+                  <strong>✓ TEAM APPROVED</strong>
+                  <span>This team is officially participating in Synapse Hackathon 2027.</span>
+                </div>
 
-                  <strong>
-                    ✓ TEAM APPROVED
-                  </strong>
+              ) : team.status === "rejected" ? (
 
-                  <span>
-                    This team is officially
-                    participating in Synapse
-                    Hackathon 2026.
-                  </span>
-
+                <div className="admin-rejected-state">
+                  <strong>✕ TEAM REJECTED</strong>
+                  <span>This registration has been rejected and recorded.</span>
                 </div>
 
               ) : (
 
                 <>
-
                   <div>
-
-                    <span>
-                      FINAL CHECK
-                    </span>
-
-                    <h3>
-                      Approve this team for
-                      participation?
-                    </h3>
-
+                    <span>FINAL CHECK</span>
+                    <h3>Verify this team's participation?</h3>
                     <p>
-                      Verify the submitted team
-                      details, every participant's
-                      ID proof, transaction ID,
-                      payment screenshot and
-                      payment amount before
-                      approval.
+                      Approve only after verifying participant details, ID proofs,
+                      transaction ID, payment screenshot and payment amount. You can
+                      also reject this registration if it does not meet the requirements.
                     </p>
-
                   </div>
 
-                  <button
-                    type="button"
-                    className="admin-approve-button"
-                    onClick={approveTeam}
-                    disabled={approving}
-                  >
-                    APPROVE TEAM
-
-                    <span>
-                      ✓
-                    </span>
-                  </button>
-
+                  <div className="admin-approval-actions">
+                    <button
+                      type="button"
+                      className="admin-reject-button"
+                      onClick={openRejectModal}
+                      disabled={approving || rejecting}
+                    >
+                      REJECT TEAM <span>✕</span>
+                    </button>
+                    <button
+                      type="button"
+                      className="admin-approve-button"
+                      onClick={approveTeam}
+                      disabled={approving || rejecting}
+                    >
+                      APPROVE TEAM <span>✓</span>
+                    </button>
+                  </div>
                 </>
 
               )}
@@ -1188,6 +1228,76 @@ function AdminDashboard({ user, onLogout }) {
       {/* =====================================================
           APPROVAL CONFIRMATION MODAL
       ===================================================== */}
+
+      {showRejectModal && team && (
+        <div
+          className="admin-modal-overlay"
+          onMouseDown={(e) => {
+            if (e.target === e.currentTarget && !rejecting) closeRejectModal();
+          }}
+        >
+          <div
+            className="admin-approval-modal"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="reject-modal-title"
+            aria-describedby="reject-modal-description"
+          >
+            <div className="admin-modal-header">
+              <div className="admin-modal-icon admin-reject-modal-icon">!</div>
+              <button
+                type="button"
+                className="admin-modal-close"
+                onClick={closeRejectModal}
+                disabled={rejecting}
+                aria-label="Close rejection dialog"
+              >
+                ×
+              </button>
+            </div>
+
+            <div className="admin-modal-content">
+              <span className="admin-modal-eyebrow admin-reject-eyebrow">CONFIRM REJECTION</span>
+              <h2 id="reject-modal-title">Reject this team?</h2>
+              <p id="reject-modal-description" className="admin-modal-description">
+                This will mark the registration as rejected and add it to the
+                Rejected Teams record. The team will no longer appear as pending
+                or approved.
+              </p>
+              <div className="admin-modal-summary">
+                <div className="admin-modal-summary-row">
+                  <span>TEAM</span><strong>{team.team_name}</strong>
+                </div>
+                <div className="admin-modal-summary-row">
+                  <span>TEAM CODE</span><strong>{team.team_code}</strong>
+                </div>
+                <div className="admin-modal-summary-row">
+                  <span>PARTICIPANTS</span><strong>{participantCount} registered</strong>
+                </div>
+              </div>
+              <div className="admin-modal-warning admin-reject-warning">
+                <span>!</span>
+                <p>Please confirm that you have reviewed this registration before rejecting it.</p>
+              </div>
+            </div>
+
+            <div className="admin-modal-actions">
+              <button type="button" className="admin-modal-cancel" onClick={closeRejectModal} disabled={rejecting}>
+                CANCEL
+              </button>
+              <button
+                type="button"
+                className="admin-modal-confirm admin-modal-reject-confirm"
+                onClick={confirmRejection}
+                disabled={rejecting}
+              >
+                {rejecting ? "REJECTING..." : "REJECT TEAM"}
+                {!rejecting && <span>✕</span>}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
 
       {showApprovalModal && team && (
 
