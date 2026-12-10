@@ -82,15 +82,32 @@ function Partners() {
         </p>
 
         <div className="partners-grid" aria-label="Our sponsors and partners">
-          <div className="partners-track">
-            {sponsors.map((sponsor) => (
-              <SponsorCard sponsor={sponsor} key={sponsor.id} />
-            ))}
-            <div className="partner-card partner-more-card">
-              <span className="partner-more-plus">+</span>
-              <strong>MORE PARTNERS</strong>
+          {sponsors.length > 0 ? (
+            <div className="partners-track">
+              {[0, 1].map((copy) => (
+                <div
+                  className="partners-group"
+                  key={copy}
+                  aria-hidden={copy === 1 ? "true" : undefined}
+                  inert={copy === 1}
+                >
+                  {sponsors.map((sponsor) => (
+                    <SponsorCard
+                      sponsor={sponsor}
+                      key={`${copy}-${sponsor.id}`}
+                    />
+                  ))}
+                </div>
+              ))}
             </div>
-          </div>
+          ) : (
+            <div className="partners-track partners-track-static">
+              <div className="partner-card partner-more-card">
+                <span className="partner-more-plus">+</span>
+                <strong>MORE PARTNERS</strong>
+              </div>
+            </div>
+          )}
         </div>
 
         <div className="partners-bottom">
