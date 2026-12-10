@@ -4706,3 +4706,15 @@ input:focus-visible {
   .syn-admin-sidebar { width:220px; flex-basis:220px; }
   .syn-admin-content-area { margin-left:220px; }
 }
+
+/* Hide the native scrollbar in the approval dialog while keeping its content scrollable. */
+.admin-modal-content {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.admin-modal-content::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
