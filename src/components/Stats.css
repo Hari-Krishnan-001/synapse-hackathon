@@ -10,7 +10,7 @@
   margin: 0 auto;
   padding: 13px 18px;
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
   align-items: center;
   background: linear-gradient(135deg, rgba(20,16,30,.96), rgba(9,8,15,.98));
   border: 1px solid var(--border);
