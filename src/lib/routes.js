@@ -9,6 +9,7 @@ export const ROUTES = {
   faq: { hash: "f4q2", section: "faq" },
   contact: { hash: "c6t9", section: "contact" },
   register: { hash: "r3g8", section: "register" },
+  instructions: { hash: "i7k4" },
   admin: { hash: "ad7m2" },
 };
 
