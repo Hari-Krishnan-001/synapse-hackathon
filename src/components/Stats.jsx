@@ -91,7 +91,11 @@ function Stats() {
   return (
     <section className="stats-section" id="stats" ref={sectionRef} aria-label="Synapse event highlights">
       <div className={"stats-container " + (isVisible ? "stats-is-visible" : "")}>
-        {STAT_ITEMS.map((stat, index) => {
+        {STAT_ITEMS.filter((stat) => {
+          if (stat.key === "participants") return participantsCount !== null && participantsCount > 0;
+          if (stat.key === "teams") return teamsCount !== null && teamsCount > 0;
+          return true;
+        }).map((stat, index) => {
           const Icon = stat.icon;
           let title = "";
           let label = stat.label;
