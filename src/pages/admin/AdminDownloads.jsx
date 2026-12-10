@@ -118,7 +118,6 @@ function AdminDownloads({ refreshKey = 0 }) {
         const { data, error: queryError } = await supabase
           .from("registrations")
           .select("team_code, team_name, college_name, leader_name, leader_email, leader_phone, members, status")
-          .order("created_at", { ascending: true })
           .range(offset, offset + PAGE_SIZE - 1);
         if (queryError) throw queryError;
         const page = Array.isArray(data) ? data : [];
