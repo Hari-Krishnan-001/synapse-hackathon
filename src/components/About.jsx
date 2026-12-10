@@ -1,25 +1,31 @@
 import { useEffect, useState } from "react";
 import EventDetailsModal from "./EventDetailsModal";
+import ParticipantInstructionsModal from "./ParticipantInstructionsModal";
+import { ROUTES } from "../lib/routes";
 
 function About() {
-  const [activeInfo, setActiveInfo] = useState(null);
+  const [activeInfo, setActiveInfo] = useState(
+    window.location.hash === "#" + ROUTES.instructions.hash ? "instructions" : null
+  );
 
   useEffect(() => {
-    if (!activeInfo) return undefined;
-
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-
-    const handleKeyDown = (event) => {
-      if (event.key === "Escape") setActiveInfo(null);
+    const handleHashChange = () => {
+      if (window.location.hash === "#" + ROUTES.instructions.hash) {
+        setActiveInfo("instructions");
+      }
     };
+    handleHashChange();
+    window.addEventListener("hashchange", handleHashChange);
+    return () => window.removeEventListener("hashchange", handleHashChange);
+  }, []);
 
-    window.addEventListener("keydown", handleKeyDown);
-    return () => {
-      document.body.style.overflow = previousOverflow;
-      window.removeEventListener("keydown", handleKeyDown);
-    };
-  }, [activeInfo]);
+  const openInstructions = () => {
+    const nextHash = "#" + ROUTES.instructions.hash;
+    if (window.location.hash !== nextHash) {
+      window.history.pushState({ modal: "participant-instructions" }, "", nextHash);
+    }
+    setActiveInfo("instructions");
+  };
   return (
     <section className="about-section" id="about">
       <div className="about-container">
@@ -64,7 +70,7 @@ function About() {
               <button type="button" className="about-action-button about-action-primary" onClick={() => setActiveInfo("event")}>
                 Event Details <span aria-hidden="true">↗</span>
               </button>
-              <button type="button" className="about-action-button about-action-secondary" onClick={() => setActiveInfo("instructions")}>
+              <button type="button" className="about-action-button about-action-secondary" aria-haspopup="dialog" aria-expanded={activeInfo === "instructions"} onClick={openInstructions}>
                 Instructions and More <span aria-hidden="true">↗</span>
               </button>
             </div>
@@ -146,27 +152,7 @@ function About() {
         )}
 
         {activeInfo === "instructions" && (
-          <div
-            className="about-modal-backdrop"
-            onMouseDown={(event) => {
-              if (event.target === event.currentTarget) setActiveInfo(null);
-            }}
-          >
-            <section className="about-info-modal" role="dialog" aria-modal="true" aria-labelledby="about-modal-title">
-              <button className="about-modal-close" type="button" onClick={() => setActiveInfo(null)} aria-label="Close dialog">×</button>
-              <p className="about-modal-eyebrow">SYNAPSE HACKATHON 2027</p>
-              <h2 id="about-modal-title">Instructions and More</h2>
-              <p className="about-modal-intro">A few important points to help your team get ready.</p>
-              <ol className="about-modal-steps">
-                <li><span>01</span><div><h3>Form your team</h3><p>Register four or five members, including one team leader.</p></div></li>
-                <li><span>02</span><div><h3>Choose your problem</h3><p>Build around a real-world problem and keep your solution relevant to the hackathon.</p></div></li>
-                <li><span>03</span><div><h3>Build responsibly</h3><p>Use original work, respect intellectual property, and follow the event organisers’ instructions.</p></div></li>
-                <li><span>04</span><div><h3>Be presentation-ready</h3><p>Prepare a working demonstration and clearly explain your idea, implementation, and impact.</p></div></li>
-              </ol>
-              <p className="about-modal-note">These are placeholder details for now. Official dates, venue, submission rules, and detailed guidelines will be added when confirmed.</p>
-              <button className="about-modal-done" type="button" onClick={() => setActiveInfo(null)}>Got it <span aria-hidden="true">→</span></button>
-            </section>
-          </div>
+          <ParticipantInstructionsModal onClose={() => setActiveInfo(null)} />
         )}
 
         <style>{`
