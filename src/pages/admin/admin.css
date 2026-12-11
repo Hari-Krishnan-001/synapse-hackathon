@@ -4798,3 +4798,31 @@ input:focus-visible {
   .admin-approval-actions { flex-direction: column-reverse; }
   .admin-approval-actions > button { width: 100%; }
 }
+
+
+/* Coordinator access is deliberately read-only. */
+.admin-status.rejected {
+  border-color: rgba(255, 91, 91, 0.3);
+  background: rgba(255, 91, 91, 0.06);
+  color: #ff7777;
+}
+.admin-readonly-note {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 20px 22px;
+  border: 1px solid rgba(255, 181, 46, 0.24);
+  border-radius: 14px;
+  background: rgba(255, 181, 46, 0.045);
+  color: var(--admin-text, #f5f5f5);
+}
+.admin-readonly-note strong {
+  color: var(--admin-yellow, #ffbf47);
+  font-size: 11px;
+  letter-spacing: .12em;
+}
+.admin-readonly-note span {
+  color: var(--admin-muted, #aaa);
+  font-size: 13px;
+  line-height: 1.65;
+}

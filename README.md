@@ -14,15 +14,18 @@ A React-based event website and coordinator dashboard for **SYNAPSE Hackathon 20
 - Team registration modal
 
 ### Team Registration
-The registration interface collects team details for 3–4 participants, including contact information and ID proofs. It also includes payment instructions, transaction ID entry, and payment screenshot upload.
+The registration interface collects team details for 4–5 participants including the team leader, contact information, and ID proofs. It also includes payment instructions, transaction ID entry, and payment screenshot upload.
 
 The current code integrates with Supabase and expects a Storage bucket named registration-documents. Registration fee and payment details are configured in source code; verify them before reusing this project for another event.
 
 ### Coordinator Area
-- Coordinator sign-in through Supabase Auth
-- Authorization check through the is_authorized_coordinator Supabase RPC function
-- Admin dashboard and content-management interfaces
-- Announcement and mentor management screens
+- Admin and coordinator sign-in through Supabase Auth
+- Server-verified staff roles through the get_my_staff_role RPC
+- Admin: full dashboard, registration access, approval/rejection, exports, and content management
+- Coordinator: exact team-code lookup and read-only review of participant details, ID proofs, and payment evidence
+- Coordinators cannot list registrations, download data, manage content, approve, or reject teams
+- Public registration is handled by the submit-registration Edge Function; database writes are not granted directly to anon
+- Team email uniqueness is enforced across all registrations, and submission retries use an idempotency key
 
 ## Tech Stack
 - React 18
