@@ -98,7 +98,7 @@ Deno.serve(async (req: Request) => {
 
     const files = [
       { key: "leaderId", folder: "leader-id" },
-      ...payload.members.map((_: unknown, i: number) => ({ key: \`memberId\${i}\`, folder: \`member-\${i + 2}-id\` })),
+      ...payload.members.map((_: unknown, i: number) => ({ key: `memberId${i}`, folder: `member-${i + 2}-id` })),
       { key: "paymentScreenshot", folder: "payment" },
     ];
     for (const item of files) {
@@ -115,7 +115,7 @@ Deno.serve(async (req: Request) => {
     createdId = id;
     const upload = async (key: string, folder: string) => {
       const file = form.get(key) as File;
-      const path = \`\${id}/\${folder}/\${crypto.randomUUID()}.\${extensionByMime[file.type]}\`;
+      const path = `${id}/${folder}/${crypto.randomUUID()}.${extensionByMime[file.type]}`;
       const { error } = await admin.storage.from("registration-documents").upload(path, file, {
         contentType: file.type, cacheControl: "3600", upsert: false,
       });
@@ -127,7 +127,7 @@ Deno.serve(async (req: Request) => {
     const leaderIdPath = await upload("leaderId", "leader-id");
     const memberPaths: string[] = [];
     for (let i = 0; i < payload.members.length; i++) {
-      memberPaths.push(await upload(\`memberId\${i}\`, \`member-\${i + 2}-id\`));
+      memberPaths.push(await upload(`memberId${i}`, `member-${i + 2}-id`));
     }
     const paymentPath = await upload("paymentScreenshot", "payment");
 

@@ -50,7 +50,7 @@ Deno.serve(async (req: Request) => {
       .select("id, team_code, team_name, college_name, leader_name, leader_email, leader_phone, members, payment_transaction_id, payment_screenshot_path, status, submitted_at, updated_at")
       .eq("team_code", teamCode).maybeSingle();
     if (teamError) throw teamError;
-    if (!team) return json({ error: \`No team found with Team Code "\${teamCode}".\` }, 404);
+    if (!team) return json({ error: `No team found with Team Code "${teamCode}".` }, 404);
 
     const participants = Array.isArray(team.members) ? team.members : [];
     const leader = participants.find((person: Record<string, string>) => person.role === "leader");
