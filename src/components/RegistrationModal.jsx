@@ -1181,6 +1181,20 @@ function RegistrationModal({ isOpen, onClose }) {
           </>
         )}
       </div>
+
+      {loading && (
+        <div
+          className="registration-saving-overlay"
+          role="status"
+          aria-live="polite"
+          aria-label="Saving registration documents"
+        >
+          <div className="registration-saving-popup">
+            <span className="registration-saving-spinner" aria-hidden="true" />
+            <p>Please wait, we are saving your documents for future verifications.</p>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
