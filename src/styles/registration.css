@@ -2579,3 +2579,82 @@
     box-shadow: none;
   }
 }
+
+
+/* Registration document-saving message — responsive on desktop, tablet and mobile. */
+.registration-saving-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  padding: 18px;
+  background: rgba(0, 0, 0, 0.76);
+  -webkit-backdrop-filter: blur(7px);
+  backdrop-filter: blur(7px);
+}
+
+.registration-saving-popup {
+  display: flex;
+  width: min(100%, 390px);
+  box-sizing: border-box;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  padding: 28px 24px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 18px;
+  background: #171315;
+  box-shadow: 0 22px 70px rgba(0, 0, 0, 0.5), 0 0 28px rgba(255, 35, 112, 0.12);
+  text-align: center;
+  animation: registration-saving-enter 180ms ease-out both;
+}
+
+.registration-saving-popup p {
+  margin: 0;
+  color: #f5edf0;
+  font-size: clamp(14px, 2vw, 16px);
+  font-weight: 600;
+  line-height: 1.55;
+}
+
+.registration-saving-spinner {
+  width: 34px;
+  height: 34px;
+  box-sizing: border-box;
+  border: 3px solid rgba(255, 255, 255, 0.16);
+  border-top-color: #ff2878;
+  border-right-color: #ff743f;
+  border-radius: 50%;
+  animation: registration-saving-spin 850ms linear infinite;
+}
+
+@keyframes registration-saving-spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes registration-saving-enter {
+  from { opacity: 0; transform: translateY(8px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@media (max-width: 600px) {
+  .registration-saving-overlay {
+    padding: 16px;
+  }
+
+  .registration-saving-popup {
+    width: min(100%, 360px);
+    gap: 15px;
+    padding: 24px 20px;
+    border-radius: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .registration-saving-popup,
+  .registration-saving-spinner {
+    animation: none;
+  }
+}
