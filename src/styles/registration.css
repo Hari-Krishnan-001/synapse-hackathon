@@ -2560,47 +2560,22 @@
 }
 
 
-/* MOBILE ONLY — keep the final registration action reachable above the browser's
-   dynamic viewport edge while the long payment form is being scrolled. */
+/* MOBILE ONLY — keep registration footer in normal document flow. */
 @media (max-width: 760px) {
   .registration-modal:not(.registration-modal-success) {
-    max-height: calc(100dvh - 16px);
-    scroll-padding-bottom: 112px;
+    scroll-padding-bottom: 0;
   }
 
   .registration-modal:not(.registration-modal-success) .registration-footer {
-    position: sticky;
-    bottom: 0;
-    z-index: 5;
+    position: static;
+    bottom: auto;
+    z-index: auto;
     box-sizing: border-box;
     width: 100%;
-    margin-top: 2px;
-    padding: 14px 0 calc(12px + env(safe-area-inset-bottom));
-    border-top: 1px solid rgba(255, 255, 255, 0.09);
-    background: linear-gradient(
-      180deg,
-      rgba(9, 9, 12, 0.94) 0%,
-      #09090c 24%
-    );
-    box-shadow: 0 -12px 24px rgba(0, 0, 0, 0.24);
-  }
-
-  .registration-modal:not(.registration-modal-success) .registration-footer .registration-submit {
-    min-height: 52px;
-    flex: 0 0 auto;
-    width: 100%;
-    touch-action: manipulation;
-  }
-}
-
-@media (max-width: 480px) {
-  .registration-modal:not(.registration-modal-success) {
-    max-height: calc(100dvh - 16px);
-    padding-bottom: 8px;
-  }
-
-  .registration-modal:not(.registration-modal-success) .registration-footer {
-    gap: 10px;
-    padding-top: 12px;
+    margin-top: 4px;
+    padding: 4px 0 calc(16px + env(safe-area-inset-bottom));
+    border: 0;
+    background: transparent;
+    box-shadow: none;
   }
 }
