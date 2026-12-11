@@ -176,16 +176,28 @@ function AdminDashboard({ user, onLogout }) {
       if (authError || !["admin", "coordinator"].includes(staffRole)) {
         throw new Error("You are not authorized to access registration data.");
       }
-      const { data: teamData, error: teamError } = await supabase
-        .from("registrations").select("*").eq("team_code", code).maybeSingle();
-      if (teamError) throw teamError;
-      if (!teamData) throw new Error(`No team found with Team Code "${code}".`);
-
-      const participantData = Array.isArray(teamData.members) ? teamData.members : [];
-      const { leaderIdCardUrl, paymentScreenshotUrl, updatedMembers } =
-        await loadDocumentUrls(teamData, participantData);
-      setTeam({ ...teamData, leaderIdCardUrl, paymentScreenshotUrl });
-      setMembers(updatedMembers);
+      const { data, error: verificationError } = await supabase.functions.invoke(
+        "get-team-verification",
+        { body: { teamCode: code } }
+      );
+      if (verificationError) {
+        let message = verificationError.message || "Unable to retrieve this team.";
+        try {
+          const response = verificationError.context;
+          if (response && typeof response.json === "function") {
+            const body = await response.json();
+            if (body?.error) message = body.error;
+          }
+        } catch {
+          // Keep the original function error.
+        }
+        throw new Error(message);
+      }
+      if (!data?.success || !data.team) {
+        throw new Error(data?.error || `No team found with Team Code "${code}".`);
+      }
+      setTeam(data.team);
+      setMembers(Array.isArray(data.members) ? data.members : []);
     } catch (err) {
       console.error(err);
       setError(err.message || "Unable to search for the team.");
@@ -203,8 +215,8 @@ function AdminDashboard({ user, onLogout }) {
   const validateTeamForApproval = () => {
     if (!team || !user) return false;
     const participantCount = members.length + 1;
-    if (participantCount < 3 || participantCount > 4) {
-      setError("A team must have 3 or 4 participants before approval.");
+    if (participantCount < 4 || participantCount > 5) {
+      setError("A team must have 4 or 5 participants including the leader before approval.");
       return false;
     }
     if (!team.leaderIdCardUrl || members.some((member) => !member.idCardUrl)) {
@@ -354,8 +366,8 @@ function AdminDashboard({ user, onLogout }) {
     setApproving(true); setError(""); setSuccess("");
     try {
       const { data: staffRole, error: authError } = await supabase.rpc("get_my_staff_role");
-      if (authError || !["admin", "coordinator"].includes(staffRole)) {
-        throw new Error("You are not authorized to approve teams.");
+      if (authError || staffRole !== "admin") {
+        throw new Error("Only an administrator can approve teams.");
       }
       const { error: approvalError } = await supabase.rpc(
         "approve_synapse_team",
@@ -381,8 +393,8 @@ function AdminDashboard({ user, onLogout }) {
 
     try {
       const { data: staffRole, error: authError } = await supabase.rpc("get_my_staff_role");
-      if (authError || !["admin", "coordinator"].includes(staffRole)) {
-        throw new Error("You are not authorized to reject teams.");
+      if (authError || staffRole !== "admin") {
+        throw new Error("Only an administrator can reject teams.");
       }
 
       const { error: rejectionError } = await supabase.rpc(
@@ -663,12 +675,12 @@ function AdminDashboard({ user, onLogout }) {
                 className={`admin-status ${
                   team.status === "approved"
                     ? "approved"
+                    : team.status === "rejected"
+                    ? "rejected"
                     : ""
                 }`}
               >
-                {team.status === "approved"
-                  ? "APPROVED"
-                  : "PENDING"}
+                {(team.status || "pending").toUpperCase()}
               </div>
 
             </div>
@@ -1165,6 +1177,7 @@ function AdminDashboard({ user, onLogout }) {
                 FINAL APPROVAL
             ================================================= */}
 
+            {staffRole === "admin" ? (
             <div className="admin-approval">
 
               {team.status === "approved" ? (
@@ -1217,6 +1230,12 @@ function AdminDashboard({ user, onLogout }) {
               )}
 
             </div>
+            ) : (
+              <div className="admin-readonly-note" role="status">
+                <strong>READ-ONLY TEAM VERIFICATION</strong>
+                <span>You can review participant details, ID proofs and payment evidence. Only an administrator can approve or reject this team.</span>
+              </div>
+            )}
 
           </section>
         )}
@@ -1233,7 +1252,7 @@ function AdminDashboard({ user, onLogout }) {
           APPROVAL CONFIRMATION MODAL
       ===================================================== */}
 
-      {showRejectModal && team && (
+      {staffRole === "admin" && showRejectModal && team && (
         <div
           className="admin-modal-overlay"
           onMouseDown={(e) => {
@@ -1303,7 +1322,7 @@ function AdminDashboard({ user, onLogout }) {
         </div>
       )}
 
-      {showApprovalModal && team && (
+      {staffRole === "admin" && showApprovalModal && team && (
 
         <div
           className="admin-modal-overlay"

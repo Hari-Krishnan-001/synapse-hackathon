@@ -51,6 +51,7 @@ function RegistrationModal({ isOpen, onClose }) {
   const [copied, setCopied] = useState(false);
   const [siteConfig, setSiteConfig] = useState(null);
   const modalRef = useRef(null);
+  const submissionRef = useRef({ fingerprint: "", key: "" });
 
   useEffect(() => {
     if (success && modalRef.current) {
@@ -271,6 +272,7 @@ function RegistrationModal({ isOpen, onClose }) {
     setSuccess(false);
     setGeneratedTeamCode("");
     setCopied(false);
+    submissionRef.current = { fingerprint: "", key: "" };
   };
 
   const handleClose = () => {
@@ -364,6 +366,18 @@ function RegistrationModal({ isOpen, onClose }) {
       return;
     }
 
+    const participantEmails = [leader.email, ...activeMembers.map((member) => member.email)]
+      .map((email) => String(email || "").trim().toLowerCase());
+    const emailPattern = /^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i;
+    if (participantEmails.some((email) => !emailPattern.test(email))) {
+      setError("Please enter a valid email address for every participant.");
+      return;
+    }
+    if (new Set(participantEmails).size !== participantEmails.length) {
+      setError("Each participant must use a unique email address. Duplicate emails are not allowed.");
+      return;
+    }
+
     if (!paymentScreenshot) {
       setError(
         "Please upload the payment screenshot."
@@ -390,8 +404,7 @@ function RegistrationModal({ isOpen, onClose }) {
     setLoading(true);
 
     try {
-      const formData = new FormData();
-      formData.append("payload", JSON.stringify({
+      const registrationPayload = {
         teamName: teamName.trim(),
         college: college.trim(),
         leaderName: leader.name.trim(),
@@ -404,7 +417,17 @@ function RegistrationModal({ isOpen, onClose }) {
           email: email.trim(),
           phone: phone.trim(),
         })),
-      }));
+      };
+      const fileFingerprint = [leader.idCard, ...activeMembers.map((member) => member.idCard), paymentScreenshot]
+        .map((file) => file ? { name: file.name, size: file.size, type: file.type, lastModified: file.lastModified } : null);
+      const fingerprint = JSON.stringify({ ...registrationPayload, files: fileFingerprint });
+      if (!submissionRef.current.key || submissionRef.current.fingerprint !== fingerprint) {
+        submissionRef.current = { fingerprint, key: crypto.randomUUID() };
+      }
+
+      const formData = new FormData();
+      formData.append("payload", JSON.stringify(registrationPayload));
+      formData.append("idempotencyKey", submissionRef.current.key);
       formData.append("leaderId", leader.idCard);
       activeMembers.forEach((member, index) => {
         formData.append(`memberId${index}`, member.idCard);
@@ -435,6 +458,7 @@ function RegistrationModal({ isOpen, onClose }) {
       }
 
       setGeneratedTeamCode(data.teamCode);
+      submissionRef.current = { fingerprint: "", key: "" };
       setSuccess(true);
       window.dispatchEvent(new CustomEvent("registration-complete"));
     } catch (submissionError) {
@@ -486,11 +510,10 @@ function RegistrationModal({ isOpen, onClose }) {
                 Your team registration has been received successfully.
                 Get ready to build, innovate, and make an impact.
               </p>
-              <div className="registration-email-notice">
-                <span className="registration-email-icon"><Mail size={17} /></span>
+              <div className="registration-email-notice" role="status">
+                <span className="registration-email-icon"><ShieldCheck size={17} /></span>
                 <span>
-                  A confirmation email will be sent to
-                  <strong>{leader.email}</strong>
+                  Keep your team code safe. You will need it when contacting the SYNAPSE event team.
                 </span>
               </div>
             </div>
