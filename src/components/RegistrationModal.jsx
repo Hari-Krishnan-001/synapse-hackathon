@@ -273,6 +273,7 @@ function RegistrationModal({ isOpen, onClose }) {
     setGeneratedTeamCode("");
     setCopied(false);
     submissionRef.current = { fingerprint: "", key: "" };
+    try { sessionStorage.removeItem("synapse-registration-idempotency"); } catch {}
   };
 
   const handleClose = () => {
@@ -420,9 +421,24 @@ function RegistrationModal({ isOpen, onClose }) {
       };
       const fileFingerprint = [leader.idCard, ...activeMembers.map((member) => member.idCard), paymentScreenshot]
         .map((file) => file ? { name: file.name, size: file.size, type: file.type, lastModified: file.lastModified } : null);
-      const fingerprint = JSON.stringify({ ...registrationPayload, files: fileFingerprint });
-      if (!submissionRef.current.key || submissionRef.current.fingerprint !== fingerprint) {
+      const fingerprintSource = JSON.stringify({ ...registrationPayload, files: fileFingerprint });
+      const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(fingerprintSource));
+      const fingerprint = Array.from(new Uint8Array(digest), (byte) => byte.toString(16).padStart(2, "0")).join("");
+      let savedSubmission = null;
+      try {
+        savedSubmission = JSON.parse(sessionStorage.getItem("synapse-registration-idempotency") || "null");
+      } catch {
+        savedSubmission = null;
+      }
+      if (savedSubmission?.fingerprint === fingerprint && savedSubmission?.key) {
+        submissionRef.current = savedSubmission;
+      } else if (!submissionRef.current.key || submissionRef.current.fingerprint !== fingerprint) {
         submissionRef.current = { fingerprint, key: crypto.randomUUID() };
+      }
+      try {
+        sessionStorage.setItem("synapse-registration-idempotency", JSON.stringify(submissionRef.current));
+      } catch {
+        // The in-memory key still protects retries when session storage is unavailable.
       }
 
       const formData = new FormData();
@@ -459,6 +475,7 @@ function RegistrationModal({ isOpen, onClose }) {
 
       setGeneratedTeamCode(data.teamCode);
       submissionRef.current = { fingerprint: "", key: "" };
+      try { sessionStorage.removeItem("synapse-registration-idempotency"); } catch {}
       setSuccess(true);
       window.dispatchEvent(new CustomEvent("registration-complete"));
     } catch (submissionError) {
